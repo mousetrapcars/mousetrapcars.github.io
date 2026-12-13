@@ -468,6 +468,9 @@ details.help[open]{padding-bottom:10px}
 
   <h3>Lever arm</h3>
   <p>For a lever arm, the force on the line is inversely related to the arm's length. A well-designed lever arm scales exceptionally well: its only loss is the weight of the arm itself. Because of this, the lever arm is usually the first thing to be maxed out for the size of the car.</p>
+
+  <h3>Reduction</h3>
+  <p>The scaling of reduction and its various methods is covered in the Reduction section.</p>
 </template>
 
 <template id="t-cam">
@@ -854,8 +857,8 @@ details.help[open]{padding-bottom:10px}
     {t:"Cam", log:[["2026-12-10","Wrote the lever arm problems, the half-circle cam and the stretched-cam equations."],["2026-12-11","Added inertia and the start boost, with a force graph."]]},
     {t:"Cars", log:[["2026-12-10","Section created."]]},
     {t:"Overall geometry", log:[["2026-12-10","Section created."],["2026-12-11","Wrote the two-wheeled design, its drawbacks and the side and front view drawing."]]},
+    {t:"Scaling", log:[["2026-12-10","Section created."],["2026-12-13","Wrote what scaling is, and the scaling of wheels and the lever arm."],["2026-12-13","Added the driven axle."],["2026-12-13","Added a note pointing to the Reduction section."]]},
     {t:"Reduction", log:[["2026-12-10","Section created."],["2026-12-11","Wrote gears (involute and cycloidal teeth), belts and cord drives, with five drawings."]]},
-    {t:"Scaling", log:[["2026-12-10","Section created."],["2026-12-13","Wrote what scaling is, and the scaling of wheels and the lever arm."],["2026-12-13","Added the driven axle."]]},
     {t:"Test Rig", log:[["2026-12-10","Section created."]]},
     {t:"Wheels", log:[["2026-12-10","Section created."]]}
   ];
@@ -866,7 +869,7 @@ details.help[open]{padding-bottom:10px}
   const logHtml = l => `<div class="log"><h4>Change log</h4><ul>${l.map(([d,n]) => `<li><time datetime="${d}">${fmt(d)}</time><span>${n}</span></li>`).join("")}</ul></div>`;
   const TOP = ["Project intro","Cars"], OPEN = ["Cars"];
   const topS = TOP.map(t => sections.find(s => s.t === t)), subS = sections.filter(s => !TOP.includes(s.t));
-  const subsLog = [["2026-12-11","Created to group the subsystem sections."]];
+  const subsLog = [["2026-12-11","Created to group the subsystem sections."],["2026-12-13","Moved Scaling ahead of Reduction."]];
   const subN = topS.length + 1;
   document.getElementById("secs").innerHTML = topS.map((s,i) =>
     `<section class="sec" id="${id(s.t)}"><details class="fold"${OPEN.includes(s.t) ? " open" : ""}><summary><span class="num">${i + 1}</span><h2>${s.t}</h2></summary><div class="body">${body(s.t)}</div>${logHtml(s.log)}</details></section>`
