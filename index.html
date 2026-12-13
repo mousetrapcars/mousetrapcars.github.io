@@ -89,6 +89,8 @@ h1,h2,h3,h4,h5{font-family:var(--head);font-weight:650;margin:0;line-height:1.15
 .body p,.body ol,.body ul,.body dl{max-width:66ch}
 .body p{margin:0 0 1em}
 .body h3{font-size:21px;margin:1.8em 0 .5em}
+.body>h3:first-child{margin-top:.2em}
+.body h3+.note{margin-top:-.2em}
 .rules{margin:0 0 1em;padding-left:1.5em}
 .rules li{margin-bottom:.45em;padding-left:.3em}
 .rules li::marker{font:500 16px var(--sans);color:var(--mute)}
@@ -284,6 +286,47 @@ details.help[open]{padding-bottom:10px}
   <h3>AI use</h3>
   <p>I do use AI in this project, mainly for formatting this website, generating ideas and help with coding. I also rely on it heavily to generate the graphics.</p>
   <p>I make sure I understand every aspect of this project. AI is a tool I use, and this is my own work.</p>
+</template>
+
+<template id="t-cars">
+  <h3>Car 1</h3>
+  <p class="note">*M1, initial car</p>
+  <p>This car weighs xx&nbsp;g and goes about xx&nbsp;m. This was my first design, and it has a simple cord drive for its reduction. Its main flaw is its weight. Its geometry is simple: several components slid onto an aluminum rail.</p>
+
+  <h3>Car 2</h3>
+  <p class="note">*M2, 3 wheel belt car</p>
+  <p>This car is much more complicated than Car 1. It is my one and only belt drive car, and it weighs xx&nbsp;g. This car has never run. The original plan was to try a belt drive. I used an O-ring for the belt, but I never fixed the slippage issue, and I moved on from this design quickly. I still believe a belt drive is viable, but I have not attempted one since.</p>
+
+  <h3>Car 3</h3>
+  <p class="note">*M3, 3 wheel gear car</p>
+  <p>This car is very similar to Car 2. It weighs xx&nbsp;g and goes about xx&nbsp;m. It is basically Car 2 with gears instead of belts. The car ran, but much slower than expected. Several flaws in the construction led to the later designs:</p>
+  <ol class="rules">
+    <li>Every component was overbuilt; the car could have weighed 50% of what it did.</li>
+    <li>The third wheel is not necessary if I make the first two bigger.</li>
+    <li>There was a ton of friction in the reduction.</li>
+  </ol>
+
+  <h3>Car 4</h3>
+  <p class="note">*M5, 2 wheel clip car</p>
+  <p>This car was the first two-wheeled design. It weighs xx&nbsp;g and goes about xx&nbsp;m. It is a clip-on design that conforms to the trap, and it fixed all the issues from the previous design. It was also the first car to use nylon gears, which significantly lowered the friction. The new issue I noticed was the line wrapping around the outside of the trap. I believed this was the main source of friction, which led to my next design.</p>
+
+  <h3>Car 5</h3>
+  <p class="note">*M6, surround car</p>
+  <p>This car is very similar to Car 4. It weighs xx&nbsp;g and goes about xx&nbsp;m. Compared with Car 4, the mass has been trimmed down, the top gear stage sits on top of the trap so the line doesn't have to wrap around it, and an almost-cam has been added. The almost-cam was my attempt to even out the line tension by catching the line and keeping it from lying flat. It worked, but it was not as effective as an actual cam would have been.</p>
+
+  <h3>Car 6</h3>
+  <p class="note">*M11, already assembled</p>
+  <p>This car was the first to get rid of the trap body completely. It weighs about xx&nbsp;g and goes 450&nbsp;m. Its construction is a square box with axle holes and a small gearbox on one side. This car was very optimized and worked very well, but I do have a few critiques of it:</p>
+  <ol class="rules">
+    <li>The gear friction was high.</li>
+    <li>The wheels needed to be small to get the car to run.</li>
+    <li>There was slight torsional flexing in the body due to the high torque from the short cam.</li>
+  </ol>
+  <p>Overall, the car was tuned and at a low mass, but its main issue was scaling.</p>
+
+  <h3>Car 7</h3>
+  <p class="note">* new design</p>
+  <p>Coming soon!</p>
 </template>
 
 <template id="t-overall-geometry">
@@ -855,7 +898,7 @@ details.help[open]{padding-bottom:10px}
   const sections = [
     {t:"Project intro", log:[["2026-12-10","Wrote the background, goal and rules."],["2026-12-11","Added a description of what a mousetrap car is."]]},
     {t:"Cam", log:[["2026-12-10","Wrote the lever arm problems, the half-circle cam and the stretched-cam equations."],["2026-12-11","Added inertia and the start boost, with a force graph."]]},
-    {t:"Cars", log:[["2026-12-10","Section created."]]},
+    {t:"Cars", log:[["2026-12-10","Section created."],["2026-12-13","Wrote Cars 1 to 6 and added Car 7 as coming soon."]]},
     {t:"Overall geometry", log:[["2026-12-10","Section created."],["2026-12-11","Wrote the two-wheeled design, its drawbacks and the side and front view drawing."]]},
     {t:"Scaling", log:[["2026-12-10","Section created."],["2026-12-13","Wrote what scaling is, and the scaling of wheels and the lever arm."],["2026-12-13","Added the driven axle."],["2026-12-13","Added a note pointing to the Reduction section."]]},
     {t:"Reduction", log:[["2026-12-10","Section created."],["2026-12-11","Wrote gears (involute and cycloidal teeth), belts and cord drives, with five drawings."]]},
