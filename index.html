@@ -913,7 +913,7 @@ details.help[open]{padding-bottom:10px}
   const id = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-");
   const body = s => { const t = document.getElementById("t-" + id(s)); return t ? t.innerHTML : ""; };
   const logHtml = l => `<div class="log"><h4>Change log</h4><ul>${l.map(([d,n]) => `<li><time datetime="${d}">${fmt(d)}</time><span>${n}</span></li>`).join("")}</ul></div>`;
-  const TOP = ["Project intro","Cars"], OPEN = ["Cars"];
+  const TOP = ["Project intro","Cars"], OPEN = [];
   const topS = TOP.map(t => sections.find(s => s.t === t)), subS = sections.filter(s => !TOP.includes(s.t));
   const subsLog = [["2026-12-11","Created to group the subsystem sections."],["2026-12-13","Moved Scaling ahead of Reduction."]];
   const subN = topS.length + 1;
