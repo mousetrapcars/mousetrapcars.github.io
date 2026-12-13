@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mousetrap Car Project</title>
+<meta name="description" content="Engineering build log for a long-distance mousetrap car aiming for the world record: constant-tension cam design, gear, belt and cord-drive reduction, scaling, wheels, and free calculators for cam profiles, run time and drive distance.">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#fbfaf7">
+<link rel="canonical" href="https://mousetrapcars.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='27' fill='none' stroke='%233a5a8f' stroke-width='6'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%233a5a8f'/%3E%3Cpath d='M32 8v48M8 32h48' stroke='%233a5a8f' stroke-width='3'/%3E%3C/svg%3E">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mousetrap Cars">
+<meta property="og:title" content="Mousetrap Car Project: long-distance build log">
+<meta property="og:description" content="Engineering build log for a long-distance mousetrap car aiming for the world record: constant-tension cam design, gear, belt and cord-drive reduction, scaling, wheels, and free calculators for cam profiles, run time and drive distance.">
+<meta property="og:url" content="https://mousetrapcars.github.io/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Mousetrap Car Project", "name": "Mousetrap Car Project: long-distance mousetrap car build log", "description": "Engineering build log for a long-distance mousetrap car aiming for the world record: constant-tension cam design, gear, belt and cord-drive reduction, scaling, wheels, and free calculators for cam profiles, run time and drive distance.", "url": "https://mousetrapcars.github.io/", "inLanguage": "en", "dateCreated": "2026-12-10", "about": ["Mousetrap car", "Constant-tension cam", "Gear reduction", "Cord drive"], "isPartOf": {"@type": "WebSite", "name": "Mousetrap Cars", "url": "https://mousetrapcars.github.io/"}}</script>
+<meta name="claude:search" content="An engineering build log for a long-distance mousetrap car, set like a workshop manual in slab-serif headings with numbered collapsible sections, figure plates and space for a photo of the car. It opens with a project intro (rules and a note on AI use) and a cars section, then a subsystems group holding the cam, overall geometry, reduction, scaling, test rig and wheels, each collapsible with a dated change log. A second Calculation Tools tab has a constant-tension cam designer with XYZ and DXF export, a run tuner and a drive distance calculator with charts. The cam section explains lever arm losses with diagrams, a tension chart, typeset equations and an interactive constant-tension cam profile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&family=Roboto+Slab:wght@400..700&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<style>
+/* VOICE  a printed engineering report: calm, specific, typeset rather than "designed"
+   IDEA   a bound lab notebook / technical report: numbered sections, figure plates, tables
+   PICTURE figure plates on white with the light blue grid the drawings already use
+   COLOR  warm off-white paper, near-black ink, one muted blue accent, red only inside figures
+   TYPE   Roboto Slab for the title and headings, Roboto Flex for reading, Roboto Condensed for labels, tables and tools
+   LAYOUT left-aligned masthead, one reading column (66ch), wider figure plates, no cards */
+:root,:root[data-theme=light],:root[data-theme=dark]{color-scheme:light;
+  --paper:#fbfaf7;--bg:#ffffff;--ink:#1d1d1b;--mute:#5d5b55;--rule:#dcd9d0;--rule2:#ebe8e1;
+  --blue:#3a5a8f;--grid:#dde6f2;--soft:#eef2f8;--red:#d62828;--warn:#c1272d;--black:#151515;
+  --serif:"Roboto Flex",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --head:"Roboto Slab",Rockwell,Georgia,serif;
+  --sans:"Roboto Condensed","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{text-decoration-thickness:2px}
+h1,h2,h3,h4,h5{font-family:var(--head);font-weight:650;margin:0;line-height:1.15}
+.wrap{max-width:980px;margin:0 auto;padding-inline:max(5vw,18px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* masthead */
+.mast{padding-top:clamp(36px,6vw,72px)}
+.mast h1{font-size:clamp(36px,5.2vw,54px);font-weight:700;letter-spacing:-.01em;line-height:1.05}
+.meta{display:flex;flex-wrap:wrap;gap:4px 22px;margin:14px 0 0;font:16px/1.4 var(--sans);color:var(--mute)}
+.meta div{display:flex;gap:6px}
+.meta dt{font-weight:400}
+.meta dd{margin:0;color:var(--ink);font-weight:500}
+.tabs{display:flex;gap:28px;margin-top:clamp(26px,4vw,40px);border-bottom:1px solid var(--rule)}
+.tabs a{font:500 17px var(--sans);color:var(--mute);text-decoration:none;padding:10px 0 12px;min-height:44px;display:flex;align-items:center;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tabs a:hover{color:var(--ink)}
+.tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* photo plate */
+.photo{margin:clamp(28px,4vw,44px) 0 8px;padding:0}
+.slot{display:flex;align-items:center;justify-content:center;height:clamp(190px,36vw,380px);background:var(--bg);border:1px solid var(--rule);color:var(--mute);font:15px var(--sans)}
+.slot img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* sections */
+#secs{padding-bottom:24px}
+.sec{border-top:1px solid var(--rule);margin-top:28px}
+.sec:first-child{margin-top:clamp(28px,4vw,40px)}
+.fold>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;align-items:baseline;gap:0 4px;padding:18px 0 14px}
+.fold>summary::-webkit-details-marker{display:none}
+.fold>summary .num{font:500 15px var(--sans);color:var(--mute);font-variant-numeric:tabular-nums}
+.fold>summary::after{content:"+";font:300 26px/1 var(--sans);color:var(--mute);width:1em;text-align:center}
+.fold[open]>summary::after{content:"\2212"}
+.fold>summary:hover h2,.fold>summary:hover h3{color:var(--blue)}
+.fold>summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+.sec h2{font-size:clamp(25px,3vw,30px);letter-spacing:-.005em}
+.subs{margin-top:4px}
+.sub{border-top:1px solid var(--rule2)}
+.sub .fold>summary{padding:14px 0 12px}
+.sub .fold>summary .num{font-size:14px}
+.sub h3{font-size:clamp(21px,2.4vw,24px);font-weight:600}
+.fold>.body,.fold>.subs,.fold>.log{margin-left:2.2em}
+@media(max-width:640px){.fold>.body,.fold>.subs,.fold>.log{margin-left:0}.fold>summary{grid-template-columns:1.7em minmax(0,1fr) auto}.sub .fold>summary{grid-template-columns:2.4em minmax(0,1fr) auto}}
+.sub .fold>.body,.sub .fold>.log{margin-left:0}
+.body{padding-bottom:8px}
+.body:empty{display:none}
+.body p,.body ol,.body ul,.body dl{max-width:66ch}
+.body p{margin:0 0 1em}
+.body h3{font-size:21px;margin:1.8em 0 .5em}
+.rules{margin:0 0 1em;padding-left:1.5em}
+.rules li{margin-bottom:.45em;padding-left:.3em}
+.rules li::marker{font:500 16px var(--sans);color:var(--mute)}
+
+/* change log */
+.log{max-width:66ch;margin:22px 0 26px;font:15px/1.5 var(--sans);color:var(--mute)}
+.log h4{font:500 14px var(--sans);color:var(--ink);margin:0 0 4px}
+.log ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule2)}
+.log li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:5px 0;border-bottom:1px solid var(--rule2)}
+.log time{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
+
+/* figure plates */
+.figure{margin:1.6em 0 1.9em;max-width:860px}
+.frame{background-color:var(--bg);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:24px 24px;background-position:-1px -1px;border:1px solid var(--rule);padding:14px}
+.figure figcaption{font:15px/1.5 var(--sans);color:var(--mute);margin-top:10px;max-width:70ch}
+.figure figcaption b{color:var(--ink);font-weight:600}
+.dia{display:block;width:100%;height:auto}
+.dia .l{fill:none;stroke:var(--black);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dia .b{fill:none;stroke:var(--blue);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.dia .k{fill:none;stroke:var(--red);stroke-width:1.8;stroke-linecap:round}
+.dia .r{fill:none;stroke:var(--red);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.dia .a{fill:none;stroke:var(--black);stroke-width:1.6;stroke-linecap:round}
+.dia .t{fill:none;stroke:var(--black);stroke-width:1.1}
+.dia .s{fill:none;stroke:var(--blue);stroke-width:1.5;stroke-dasharray:6 5}
+.dia .sk{fill:none;stroke:var(--black);stroke-width:1.3;stroke-dasharray:6 5}
+.dia .f{fill:var(--bg);stroke:var(--black);stroke-width:2.5;stroke-linejoin:round}
+.dia .fb{fill:var(--soft);stroke:var(--blue);stroke-width:2.5;stroke-linejoin:round}
+.dia .solid{fill:var(--black)}
+.dia .ah{fill:var(--black)}
+.dia text{fill:var(--mute);font:400 17px var(--sans);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
+.dia text.big{fill:var(--ink);font-weight:600;font-size:17px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.pair figure{margin:0}
+.pair figcaption{font:14px var(--sans);color:var(--ink);margin-top:4px;text-align:center}
+@media(max-width:600px){.pair{grid-template-columns:minmax(0,1fr)}}
+.fig{position:relative;min-height:340px}
+.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.fig text{font:400 14px var(--sans);fill:var(--mute);paint-order:stroke;stroke:var(--bg);stroke-width:4px;stroke-linejoin:round}
+.fig text.ink,.fig tspan.ink{fill:var(--ink);font-weight:600}
+.key{display:flex;flex-wrap:wrap;gap:4px 20px;font:14px var(--sans);color:var(--mute);margin-top:8px}
+.key span::before{content:"";display:inline-block;width:18px;height:0;border-top:3px solid var(--blue);vertical-align:middle;margin-right:7px}
+.key .dash::before{border-top:2px dashed var(--blue)}
+.key .fill::before{height:11px;border:0;background:color-mix(in srgb,var(--red) 28%,transparent)}
+.key .tune::before{border-top-color:var(--black)}
+
+/* equations and notes */
+.math{margin:1em 0 1.3em;max-width:760px;overflow-x:auto;border-top:1px solid var(--rule2);border-bottom:1px solid var(--rule2)}
+.math .eq{display:grid;grid-template-columns:minmax(10em,auto) minmax(0,1fr);gap:2px 24px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule2)}
+.math .eq:last-child{border-bottom:0}
+.math .eq>span{font:14px var(--sans);color:var(--mute)}
+.math>.tex{padding:10px 0}
+.math .tex{overflow-x:auto;overflow-y:hidden}
+.math .katex-display{margin:0;text-align:left}
+.math .katex-display>.katex{text-align:left}
+@media(max-width:600px){.math .eq{grid-template-columns:minmax(0,1fr)}}
+.vars{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 18px;font-size:15.5px;margin:.6em 0 1em}
+.vars dt{text-align:right}
+.vars dd{margin:0;color:var(--mute)}
+.note{font-style:italic;color:var(--mute);font-size:16px}
+.credit{max-width:66ch}
+.credit p{margin:0}
+.credit p::before{content:"Credit. ";font-weight:600;font-style:normal;color:var(--ink)}
+.credit a{overflow-wrap:anywhere}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:0;align-items:stretch;border:1px solid var(--rule)}
+.tool>.frame{border:0}
+.ctl{display:flex;flex-direction:column;gap:12px;padding:16px;background:var(--bg);border-left:1px solid var(--rule);font-family:var(--sans)}
+.ctl label{font-size:14px;font-weight:500}
+.ctl input[type=range]{width:100%;height:40px;accent-color:var(--ink)}
+.ctl .val{font:600 28px/1 var(--head);font-variant-numeric:tabular-nums lining-nums}
+.ctl .out{font-size:14px;color:var(--mute)}
+.ctl .out b{color:var(--ink);font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ctl button{align-self:flex-start;min-height:40px;border:0;background:none;color:var(--blue);padding:0;font:500 15px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ctl button:focus-visible,.ctl input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+@media(max-width:720px){.tool{grid-template-columns:minmax(0,1fr)}.ctl{border-left:0;border-top:1px solid var(--rule)}}
+
+/* calculation tools */
+.calcv{padding:clamp(28px,4vw,40px) 0 48px}
+.calcv>.wrap{max-width:1240px}
+#view-calculator~.foot .wrap{max-width:980px}
+.calcv h2{font-size:clamp(28px,3.4vw,34px)}
+.lead{max-width:66ch;margin:12px 0 26px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:0 24px}
+.seg button{min-height:44px;padding:0;border:0;border-bottom:2px solid transparent;background:none;color:var(--mute);font:500 16px var(--sans);cursor:pointer}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-pressed=true]{color:var(--ink);border-bottom-color:var(--ink)}
+.seg button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.seg.sm{gap:0;border:1px solid #b8b5ad;border-radius:3px;overflow:hidden}
+.seg.sm button{min-height:38px;padding:0 14px;font-size:14px;border:0;color:var(--ink);background:var(--bg)}
+.seg.sm button+button{border-left:1px solid #b8b5ad}
+.seg.sm button[aria-pressed=true]{background:var(--ink);color:#fff}
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:26px;border-bottom:1px solid var(--rule)}
+.calc{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:0;align-items:start}
+@media(min-width:861px){.calc>.res{position:sticky;top:16px}}
+@media(max-width:860px){.calc{grid-template-columns:minmax(0,1fr)}}
+.form{padding:0 28px 8px 0;display:flex;flex-direction:column;gap:14px;font-family:var(--sans)}
+.form h4{margin:12px 0 0;padding-top:12px;border-top:1px solid var(--rule2);font:600 15px var(--sans);color:var(--ink)}
+.form h4:first-child{margin-top:0;padding-top:0;border-top:0}
+.form .cap{font-size:13.5px;line-height:1.45;color:var(--mute);margin:-6px 0 0}
+.field label{display:block;font-weight:500;font-size:15px;margin-bottom:5px}
+.field input{width:100%;font:16px var(--serif);font-variant-numeric:tabular-nums;padding:9px 11px;min-height:44px;border:1px solid #b8b5ad;border-radius:3px;background:var(--bg);color:var(--ink)}
+.field input::placeholder{color:#a3a098}
+.field input:focus{outline:2px solid var(--blue);outline-offset:0;border-color:var(--blue)}
+.field.bad input{border-color:var(--warn);outline-color:var(--warn)}
+.field .hint{font-size:13.5px;line-height:1.45;color:var(--mute);margin-top:5px}
+.res{padding:0 0 8px 28px;border-left:1px solid var(--rule);font-family:var(--sans)}
+@media(max-width:860px){.form{padding-right:0}.res{border-left:0;padding-left:0;border-top:1px solid var(--rule);padding-top:20px;margin-top:10px}}
+.res .kicker{font-size:14px;color:var(--mute);margin:0}
+.res .head{font:650 clamp(36px,5vw,50px)/1.05 var(--head);letter-spacing:-.01em;margin:4px 0 4px;font-variant-numeric:tabular-nums lining-nums}
+.res .sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.res table{width:100%;border-collapse:collapse;font-size:15px}
+.res th{text-align:left;font-weight:400;color:var(--mute);padding:8px 12px 8px 0;border-top:1px solid var(--rule2)}
+.res td{text-align:right;padding:8px 0;border-top:1px solid var(--rule2);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.status{font:14px/1.5 var(--sans);margin:14px 0 0;color:var(--mute)}
+.status.bad{color:var(--warn);font-weight:500}
+.empty{color:var(--mute);padding:10px 0 18px}
+.empty b{display:block;color:var(--ink);font:600 22px var(--head);margin-bottom:4px}
+.actions{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px}
+.btn{min-height:42px;padding:0 16px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);border-radius:3px;font:500 15px var(--sans);cursor:pointer}
+.btn:hover{background:var(--paper)}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:#000}
+.btn.link{border:0;background:none;padding:0;min-height:42px;color:var(--blue);text-decoration:underline;text-underline-offset:3px}
+.btn.link:hover{text-decoration-thickness:2px}
+.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.btn.sm{min-height:36px;font-size:14px;padding:0 12px}
+.toast{font-size:14px;color:var(--mute)}
+.charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:28px}
+@media(max-width:720px){.charts{grid-template-columns:minmax(0,1fr)}}
+.chart h4{margin:0 0 8px;font:600 15px var(--sans)}
+.chart .fig{min-height:290px}
+.kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:0 28px;margin:18px 0 0}
+.kv div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--rule2);font-size:15px}
+.kv dt{color:var(--mute)}
+.kv dd{margin:0;font-weight:500;text-align:right;font-variant-numeric:tabular-nums}
+.check{display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500;min-height:44px;cursor:pointer}
+.check input{width:20px;height:20px;accent-color:var(--ink)}
+#tool-cam .charts{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:0}
+@media(max-width:1100px){#tool-cam .charts{grid-template-columns:minmax(0,1fr)}}
+.res .fine{font-size:13.5px;line-height:1.5}
+details.help{margin-top:34px;border-top:1px solid var(--rule);max-width:860px}
+details.help summary{cursor:pointer;min-height:48px;display:flex;align-items:center;gap:10px;font:500 16px var(--sans);color:var(--ink)}
+details.help summary::marker{color:var(--mute)}
+details.help[open]{padding-bottom:10px}
+.help h5{font-size:19px;margin:1.4em 0 .4em}
+.help p,.help ul,.help dl{max-width:66ch;margin:0 0 .9em}
+.help dt{font-weight:600}
+.help dd{margin:0 0 .6em;color:var(--mute)}
+.calcv .log{margin-top:40px}
+
+.foot{border-top:1px solid var(--rule);padding:22px 0 40px;font:14px var(--sans);color:var(--mute)}
+</style>
+</head>
+<body>
+
+<header class="mast">
+  <div class="wrap">
+    <h1>Mousetrap Car Project</h1>
+    <dl class="meta">
+      <div><dt>Started project</dt><dd>Aug 10, 2025</dd></div>
+      <div><dt>Log started</dt><dd><span id="d">Dec 10, 2026</span></dd></div>
+    </dl>
+    <nav class="tabs" aria-label="Page tabs">
+      <a href="#log" id="tab-log" aria-current="page">Build log</a>
+      <a href="#calculator" id="tab-calculator">Calculation Tools</a>
+    </nav>
+  </div>
+</header>
+
+<div id="view-log">
+<div class="wrap">
+  <figure class="photo" aria-label="Photo of the car">
+    <div class="slot" id="photo">Photo of the car goes here</div>
+  </figure>
+  <main id="secs"></main>
+</div>
+</div>
+
+<template id="t-project-intro">
+  <p>I began this project in August 2025 for a physics lab, and I have since taken it much further. My goal is to set the world record.</p>
+  <p>A mousetrap car is a small car designed to travel as far as possible. As the name suggests, it is powered by a mousetrap.</p>
+  <p>This page documents my design process and shows what I have learned and achieved. I started it long after the project began, so much of the early design documentation is incomplete.</p>
+  <h3>My rules</h3>
+  <p>There is a lot of debate in the mousetrap car community over which rules should be used. These are the rules I follow:</p>
+  <ol class="rules">
+    <li>All energy must come from the spring of a standard mousetrap.</li>
+    <li>The spring may not be modified in any way.</li>
+    <li>The body of the trap may be modified in any way, as long as the total potential energy of the system does not change. This means the spring still rotates only 180°.</li>
+    <li>The car must start entirely on its own.</li>
+    <li>If needed, the car may be turned around.</li>
+    <li>When the car is turned around, it may be pushed slightly if it cannot start on its own.</li>
+    <li>The car must be able to travel down the test surface and back up it, so that its net vertical displacement is zero.</li>
+  </ol>
+  <h3>AI use</h3>
+  <p>I do use AI in this project, mainly for formatting this website, generating ideas and help with coding. I also rely on it heavily to generate the graphics.</p>
+  <p>I make sure I understand every aspect of this project. AI is a tool I use, and this is my own work.</p>
+</template>
+
+<template id="t-overall-geometry">
+  <p>Most mousetrap cars use a three- or four-wheeled design. For every car except my first, I chose a two-wheeled design instead.</p>
+  <p>In my two-wheeled designs, the wheels are larger than the rest of the car, so the car simply hangs from the axle.</p>
+
+  <figure class="figure">
+    <div class="frame">
+      <svg class="dia" viewBox="0 0 760 280" role="img" aria-label="Side and front views of a two-wheeled car whose body hangs from the axle between two large wheels">
+        <line class="t" x1="30" y1="240" x2="330" y2="240"/>
+        <circle class="l" cx="170" cy="130" r="110"/>
+        <circle class="t" cx="170" cy="130" r="100"/>
+        <g class="t"><line x1="170" y1="30" x2="170" y2="118"/><line x1="83.4" y1="80" x2="160" y2="124"/><line x1="256.6" y1="80" x2="180" y2="124"/></g>
+        <g transform="rotate(14 170 130)"><rect class="sk" x="125" y="145" width="90" height="60" rx="4"/></g>
+        <path class="a" d="M170 130 V145"/>
+        <rect class="f" x="125" y="145" width="90" height="60" rx="4"/>
+        <circle class="solid" cx="170" cy="130" r="7"/>
+        <path class="t" d="M170 208 V237 M164 214 L170 208 L176 214 M164 231 L170 237 L176 231"/>
+        <path class="t" d="M176 224 L232 224"/>
+        <path class="t" d="M94 208 L107 195"/>
+        <path class="t" d="M216 172 L290 168"/>
+        <text x="170" y="13" text-anchor="middle">wheel</text>
+        <text x="182" y="125">axle</text>
+        <text class="big" x="296" y="174">body</text>
+        <text x="238" y="229">clearance</text>
+        <text x="90" y="222" text-anchor="end">swing</text>
+        <text class="big" x="170" y="270" text-anchor="middle">side view</text>
+        <line class="t" x1="420" y1="240" x2="720" y2="240"/>
+        <rect class="f" x="470" y="20" width="14" height="220" rx="7"/>
+        <rect class="f" x="636" y="20" width="14" height="220" rx="7"/>
+        <path class="l" d="M484 130 H636" style="stroke-width:4"/>
+        <path class="a" d="M560 130 V145"/>
+        <rect class="f" x="515" y="145" width="90" height="60" rx="4"/>
+        <text x="477" y="13" text-anchor="middle">wheel</text>
+        <text x="643" y="13" text-anchor="middle">wheel</text>
+        <text x="560" y="120" text-anchor="middle">axle</text>
+        <text x="560" y="228" text-anchor="middle">body</text>
+        <text class="big" x="560" y="270" text-anchor="middle">front view</text>
+      </svg>
+    </div>
+    <figcaption><b>Figure 1.</b> My two-wheeled layout. The wheels are larger than the rest of the car, so the body (trap, cam and gearbox) hangs below the axle with clearance above the ground. The dashed outline shows the body swinging on the axle.</figcaption>
+  </figure>
+
+  <p>However, this design has a few drawbacks and complications:</p>
+  <ol class="rules">
+    <li>I sometimes notice the car body oscillating as it hangs from the axle. This is a small energy loss, but not a significant one.</li>
+    <li>The whole car must fit within the two wheels, so the wheels must be fairly large. Unless the wheels are carefully tuned and made from a very rigid, light material, they typically scale poorly.</li>
+    <li>The second scaling problem is that a two-wheeled design only has room for a smaller lever arm or cam. Cams scale very well, so being limited to a small one gives up distance.</li>
+  </ol>
+  <p>Overall, two-wheeled designs have a higher distance ceiling because they save weight, but their constraints severely complicate the design process.</p>
+</template>
+
+<template id="t-reduction">
+  <p>With any mousetrap car, the goal is to put the car at the greatest mechanical disadvantage at which it still moves. This can be done in a variety of ways. Typically, mechanical disadvantage comes from a long lever arm or large wheels. However, with wheels and a lever arm alone it is difficult to build a car that goes further than a few hundred feet, because they scale poorly. For longer distances, a reduction must be used. I have used several types of reduction in this project, and I will go through them now.</p>
+
+  <h3>Gears</h3>
+  <p>Gears are the main reduction method I have used in this project. Gears create a reduction by transmitting torque from one gear to another. When two meshing gears have different radii, their torques (mechanical advantages) differ in proportion to their radii. This is called the gear ratio.</p>
+  <figure class="figure">
+    <div class="frame">
+      <svg class="dia" viewBox="0 0 760 340" role="img" aria-label="A large gear meshing with a small gear, with their pitch radii and directions of rotation"><defs><marker id="ahg" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<path class="fb" d="M375.2 177.1 L377.8 177.3 L379.7 177.2 L381.5 176.9 L383.4 176.4 L385.2 175.9 L387.1 175.3 L388.9 174.5 L390.8 173.7 L392.6 172.8 L392.7 171.4 L392.7 170.0 L392.7 168.6 L392.6 167.2 L390.8 166.3 L388.9 165.5 L387.1 164.7 L385.2 164.1 L383.4 163.6 L381.5 163.1 L379.7 162.8 L377.8 162.7 L375.2 162.9 L375.0 160.9 L374.8 159.0 L374.6 157.0 L374.4 155.1 L377.0 154.7 L378.7 154.2 L380.5 153.5 L382.2 152.7 L383.9 151.8 L385.6 150.8 L387.3 149.7 L388.9 148.5 L390.5 147.3 L390.3 145.9 L390.0 144.5 L389.7 143.1 L389.4 141.7 L387.4 141.2 L385.4 140.8 L383.4 140.5 L381.5 140.3 L379.5 140.1 L377.6 140.1 L375.8 140.2 L374.0 140.5 L371.4 141.2 L370.8 139.3 L370.3 137.4 L369.6 135.6 L369.0 133.7 L371.5 132.8 L373.1 131.9 L374.7 130.9 L376.2 129.8 L377.7 128.5 L379.1 127.2 L380.5 125.8 L381.9 124.3 L383.2 122.7 L382.6 121.4 L382.1 120.1 L381.5 118.8 L380.9 117.5 L378.8 117.5 L376.8 117.5 L374.8 117.6 L372.9 117.7 L370.9 118.0 L369.1 118.4 L367.3 118.9 L365.5 119.5 L363.2 120.7 L362.3 119.0 L361.3 117.3 L360.3 115.6 L359.3 113.9 L361.5 112.5 L362.9 111.3 L364.2 110.0 L365.5 108.6 L366.7 107.1 L367.8 105.4 L368.9 103.8 L369.9 102.0 L370.9 100.2 L370.1 99.0 L369.2 97.9 L368.4 96.8 L367.6 95.6 L365.5 96.0 L363.5 96.4 L361.6 96.9 L359.7 97.5 L357.9 98.2 L356.2 98.9 L354.5 99.8 L353.0 100.7 L350.9 102.4 L349.6 100.9 L348.3 99.5 L347.0 98.0 L345.6 96.6 L347.5 94.7 L348.7 93.3 L349.7 91.7 L350.6 90.1 L351.5 88.3 L352.3 86.5 L353.0 84.7 L353.6 82.7 L354.2 80.8 L353.1 79.8 L352.1 78.8 L351.0 77.9 L350.0 77.0 L348.1 77.7 L346.2 78.6 L344.4 79.5 L342.7 80.4 L341.1 81.4 L339.5 82.5 L338.1 83.7 L336.7 85.0 L335.1 87.1 L333.5 85.9 L332.0 84.7 L330.4 83.6 L328.7 82.5 L330.2 80.3 L331.0 78.6 L331.7 76.9 L332.3 75.0 L332.7 73.2 L333.1 71.2 L333.4 69.3 L333.6 67.3 L333.8 65.2 L332.6 64.5 L331.3 63.8 L330.1 63.1 L328.9 62.4 L327.2 63.5 L325.5 64.7 L324.0 66.0 L322.5 67.3 L321.1 68.6 L319.8 70.0 L318.6 71.5 L317.6 73.0 L316.5 75.4 L314.7 74.5 L312.9 73.7 L311.1 72.9 L309.2 72.2 L310.2 69.7 L310.7 67.9 L311.0 66.1 L311.2 64.2 L311.2 62.2 L311.2 60.3 L311.1 58.3 L310.9 56.3 L310.6 54.2 L309.2 53.8 L307.9 53.3 L306.6 52.9 L305.2 52.5 L303.8 54.0 L302.4 55.5 L301.2 57.0 L300.0 58.6 L298.9 60.2 L297.9 61.8 L297.1 63.5 L296.4 65.2 L295.8 67.8 L293.8 67.3 L291.9 66.9 L290.0 66.5 L288.0 66.1 L288.5 63.5 L288.6 61.7 L288.5 59.8 L288.3 57.9 L287.9 56.0 L287.5 54.1 L286.9 52.2 L286.3 50.3 L285.6 48.3 L284.2 48.2 L282.8 48.0 L281.4 47.9 L280.0 47.7 L278.9 49.5 L277.9 51.2 L277.0 53.0 L276.2 54.8 L275.4 56.6 L274.8 58.4 L274.3 60.2 L274.0 62.0 L273.9 64.7 L272.0 64.6 L270.0 64.6 L268.0 64.6 L266.1 64.7 L266.0 62.0 L265.7 60.2 L265.2 58.4 L264.6 56.6 L263.8 54.8 L263.0 53.0 L262.1 51.2 L261.1 49.5 L260.0 47.7 L258.6 47.9 L257.2 48.0 L255.8 48.2 L254.4 48.3 L253.7 50.3 L253.1 52.2 L252.5 54.1 L252.1 56.0 L251.7 57.9 L251.5 59.8 L251.4 61.7 L251.5 63.5 L252.0 66.1 L250.0 66.5 L248.1 66.9 L246.2 67.3 L244.2 67.8 L243.6 65.2 L242.9 63.5 L242.1 61.8 L241.1 60.2 L240.0 58.6 L238.8 57.0 L237.6 55.5 L236.2 54.0 L234.8 52.5 L233.4 52.9 L232.1 53.3 L230.8 53.8 L229.4 54.2 L229.1 56.3 L228.9 58.3 L228.8 60.3 L228.8 62.2 L228.8 64.2 L229.0 66.1 L229.3 67.9 L229.8 69.7 L230.8 72.2 L228.9 72.9 L227.1 73.7 L225.3 74.5 L223.5 75.4 L222.4 73.0 L221.4 71.5 L220.2 70.0 L218.9 68.6 L217.5 67.3 L216.0 66.0 L214.5 64.7 L212.8 63.5 L211.1 62.4 L209.9 63.1 L208.7 63.8 L207.4 64.5 L206.2 65.2 L206.4 67.3 L206.6 69.3 L206.9 71.2 L207.3 73.2 L207.7 75.0 L208.3 76.9 L209.0 78.6 L209.8 80.3 L211.3 82.5 L209.6 83.6 L208.0 84.7 L206.5 85.9 L204.9 87.1 L203.3 85.0 L201.9 83.7 L200.5 82.5 L198.9 81.4 L197.3 80.4 L195.6 79.5 L193.8 78.6 L191.9 77.7 L190.0 77.0 L189.0 77.9 L187.9 78.8 L186.9 79.8 L185.8 80.8 L186.4 82.7 L187.0 84.7 L187.7 86.5 L188.5 88.3 L189.4 90.1 L190.3 91.7 L191.3 93.3 L192.5 94.7 L194.4 96.6 L193.0 98.0 L191.7 99.5 L190.4 100.9 L189.1 102.4 L187.0 100.7 L185.5 99.8 L183.8 98.9 L182.1 98.2 L180.3 97.5 L178.4 96.9 L176.5 96.4 L174.5 96.0 L172.4 95.6 L171.6 96.8 L170.8 97.9 L169.9 99.0 L169.1 100.2 L170.1 102.0 L171.1 103.8 L172.2 105.4 L173.3 107.1 L174.5 108.6 L175.8 110.0 L177.1 111.3 L178.5 112.5 L180.7 113.9 L179.7 115.6 L178.7 117.3 L177.7 119.0 L176.8 120.7 L174.5 119.5 L172.7 118.9 L170.9 118.4 L169.1 118.0 L167.1 117.7 L165.2 117.6 L163.2 117.5 L161.2 117.5 L159.1 117.5 L158.5 118.8 L157.9 120.1 L157.4 121.4 L156.8 122.7 L158.1 124.3 L159.5 125.8 L160.9 127.2 L162.3 128.5 L163.8 129.8 L165.3 130.9 L166.9 131.9 L168.5 132.8 L171.0 133.7 L170.4 135.6 L169.7 137.4 L169.2 139.3 L168.6 141.2 L166.0 140.5 L164.2 140.2 L162.4 140.1 L160.5 140.1 L158.5 140.3 L156.6 140.5 L154.6 140.8 L152.6 141.2 L150.6 141.7 L150.3 143.1 L150.0 144.5 L149.7 145.9 L149.5 147.3 L151.1 148.5 L152.7 149.7 L154.4 150.8 L156.1 151.8 L157.8 152.7 L159.5 153.5 L161.3 154.2 L163.0 154.7 L165.6 155.1 L165.4 157.0 L165.2 159.0 L165.0 160.9 L164.8 162.9 L162.2 162.7 L160.3 162.8 L158.5 163.1 L156.6 163.6 L154.8 164.1 L152.9 164.7 L151.1 165.5 L149.2 166.3 L147.4 167.2 L147.3 168.6 L147.3 170.0 L147.3 171.4 L147.4 172.8 L149.2 173.7 L151.1 174.5 L152.9 175.3 L154.8 175.9 L156.6 176.4 L158.5 176.9 L160.3 177.2 L162.2 177.3 L164.8 177.1 L165.0 179.1 L165.2 181.0 L165.4 183.0 L165.6 184.9 L163.0 185.3 L161.3 185.8 L159.5 186.5 L157.8 187.3 L156.1 188.2 L154.4 189.2 L152.7 190.3 L151.1 191.5 L149.5 192.7 L149.7 194.1 L150.0 195.5 L150.3 196.9 L150.6 198.3 L152.6 198.8 L154.6 199.2 L156.6 199.5 L158.5 199.7 L160.5 199.9 L162.4 199.9 L164.2 199.8 L166.0 199.5 L168.6 198.8 L169.2 200.7 L169.7 202.6 L170.4 204.4 L171.0 206.3 L168.5 207.2 L166.9 208.1 L165.3 209.1 L163.8 210.2 L162.3 211.5 L160.9 212.8 L159.5 214.2 L158.1 215.7 L156.8 217.3 L157.4 218.6 L157.9 219.9 L158.5 221.2 L159.1 222.5 L161.2 222.5 L163.2 222.5 L165.2 222.4 L167.1 222.3 L169.1 222.0 L170.9 221.6 L172.7 221.1 L174.5 220.5 L176.8 219.3 L177.7 221.0 L178.7 222.7 L179.7 224.4 L180.7 226.1 L178.5 227.5 L177.1 228.7 L175.8 230.0 L174.5 231.4 L173.3 232.9 L172.2 234.6 L171.1 236.2 L170.1 238.0 L169.1 239.8 L169.9 241.0 L170.8 242.1 L171.6 243.2 L172.4 244.4 L174.5 244.0 L176.5 243.6 L178.4 243.1 L180.3 242.5 L182.1 241.8 L183.8 241.1 L185.5 240.2 L187.0 239.3 L189.1 237.6 L190.4 239.1 L191.7 240.5 L193.0 242.0 L194.4 243.4 L192.5 245.3 L191.3 246.7 L190.3 248.3 L189.4 249.9 L188.5 251.7 L187.7 253.5 L187.0 255.3 L186.4 257.3 L185.8 259.2 L186.9 260.2 L187.9 261.2 L189.0 262.1 L190.0 263.0 L191.9 262.3 L193.8 261.4 L195.6 260.5 L197.3 259.6 L198.9 258.6 L200.5 257.5 L201.9 256.3 L203.3 255.0 L204.9 252.9 L206.5 254.1 L208.0 255.3 L209.6 256.4 L211.3 257.5 L209.8 259.7 L209.0 261.4 L208.3 263.1 L207.7 265.0 L207.3 266.8 L206.9 268.8 L206.6 270.7 L206.4 272.7 L206.2 274.8 L207.4 275.5 L208.7 276.2 L209.9 276.9 L211.1 277.6 L212.8 276.5 L214.5 275.3 L216.0 274.0 L217.5 272.7 L218.9 271.4 L220.2 270.0 L221.4 268.5 L222.4 267.0 L223.5 264.6 L225.3 265.5 L227.1 266.3 L228.9 267.1 L230.8 267.8 L229.8 270.3 L229.3 272.1 L229.0 273.9 L228.8 275.8 L228.8 277.8 L228.8 279.7 L228.9 281.7 L229.1 283.7 L229.4 285.8 L230.8 286.2 L232.1 286.7 L233.4 287.1 L234.8 287.5 L236.2 286.0 L237.6 284.5 L238.8 283.0 L240.0 281.4 L241.1 279.8 L242.1 278.2 L242.9 276.5 L243.6 274.8 L244.2 272.2 L246.2 272.7 L248.1 273.1 L250.0 273.5 L252.0 273.9 L251.5 276.5 L251.4 278.3 L251.5 280.2 L251.7 282.1 L252.1 284.0 L252.5 285.9 L253.1 287.8 L253.7 289.7 L254.4 291.7 L255.8 291.8 L257.2 292.0 L258.6 292.1 L260.0 292.3 L261.1 290.5 L262.1 288.8 L263.0 287.0 L263.8 285.2 L264.6 283.4 L265.2 281.6 L265.7 279.8 L266.0 278.0 L266.1 275.3 L268.0 275.4 L270.0 275.4 L272.0 275.4 L273.9 275.3 L274.0 278.0 L274.3 279.8 L274.8 281.6 L275.4 283.4 L276.2 285.2 L277.0 287.0 L277.9 288.8 L278.9 290.5 L280.0 292.3 L281.4 292.1 L282.8 292.0 L284.2 291.8 L285.6 291.7 L286.3 289.7 L286.9 287.8 L287.5 285.9 L287.9 284.0 L288.3 282.1 L288.5 280.2 L288.6 278.3 L288.5 276.5 L288.0 273.9 L290.0 273.5 L291.9 273.1 L293.8 272.7 L295.8 272.2 L296.4 274.8 L297.1 276.5 L297.9 278.2 L298.9 279.8 L300.0 281.4 L301.2 283.0 L302.4 284.5 L303.8 286.0 L305.2 287.5 L306.6 287.1 L307.9 286.7 L309.2 286.2 L310.6 285.8 L310.9 283.7 L311.1 281.7 L311.2 279.7 L311.2 277.8 L311.2 275.8 L311.0 273.9 L310.7 272.1 L310.2 270.3 L309.2 267.8 L311.1 267.1 L312.9 266.3 L314.7 265.5 L316.5 264.6 L317.6 267.0 L318.6 268.5 L319.8 270.0 L321.1 271.4 L322.5 272.7 L324.0 274.0 L325.5 275.3 L327.2 276.5 L328.9 277.6 L330.1 276.9 L331.3 276.2 L332.6 275.5 L333.8 274.8 L333.6 272.7 L333.4 270.7 L333.1 268.8 L332.7 266.8 L332.3 265.0 L331.7 263.1 L331.0 261.4 L330.2 259.7 L328.7 257.5 L330.4 256.4 L332.0 255.3 L333.5 254.1 L335.1 252.9 L336.7 255.0 L338.1 256.3 L339.5 257.5 L341.1 258.6 L342.7 259.6 L344.4 260.5 L346.2 261.4 L348.1 262.3 L350.0 263.0 L351.0 262.1 L352.1 261.2 L353.1 260.2 L354.2 259.2 L353.6 257.3 L353.0 255.3 L352.3 253.5 L351.5 251.7 L350.6 249.9 L349.7 248.3 L348.7 246.7 L347.5 245.3 L345.6 243.4 L347.0 242.0 L348.3 240.5 L349.6 239.1 L350.9 237.6 L353.0 239.3 L354.5 240.2 L356.2 241.1 L357.9 241.8 L359.7 242.5 L361.6 243.1 L363.5 243.6 L365.5 244.0 L367.6 244.4 L368.4 243.2 L369.2 242.1 L370.1 241.0 L370.9 239.8 L369.9 238.0 L368.9 236.2 L367.8 234.6 L366.7 232.9 L365.5 231.4 L364.2 230.0 L362.9 228.7 L361.5 227.5 L359.3 226.1 L360.3 224.4 L361.3 222.7 L362.3 221.0 L363.2 219.3 L365.5 220.5 L367.3 221.1 L369.1 221.6 L370.9 222.0 L372.9 222.3 L374.8 222.4 L376.8 222.5 L378.8 222.5 L380.9 222.5 L381.5 221.2 L382.1 219.9 L382.6 218.6 L383.2 217.3 L381.9 215.7 L380.5 214.2 L379.1 212.8 L377.7 211.5 L376.2 210.2 L374.7 209.1 L373.1 208.1 L371.5 207.2 L369.0 206.3 L369.6 204.4 L370.3 202.6 L370.8 200.7 L371.4 198.8 L374.0 199.5 L375.8 199.8 L377.6 199.9 L379.5 199.9 L381.5 199.7 L383.4 199.5 L385.4 199.2 L387.4 198.8 L389.4 198.3 L389.7 196.9 L390.0 195.5 L390.3 194.1 L390.5 192.7 L388.9 191.5 L387.3 190.3 L385.6 189.2 L383.9 188.2 L382.2 187.3 L380.5 186.5 L378.7 185.8 L377.0 185.3 L374.4 184.9 L374.6 183.0 L374.8 181.0 L375.0 179.1 Z"/><path class="fb" d="M394.8 174.2 L388.1 175.0 L386.8 175.4 L385.5 175.9 L384.3 176.6 L383.1 177.4 L381.9 178.3 L380.8 179.3 L379.7 180.4 L378.6 181.6 L378.9 182.7 L379.2 183.9 L379.5 185.0 L379.8 186.2 L381.4 186.7 L382.9 187.0 L384.4 187.3 L385.8 187.5 L387.3 187.6 L388.7 187.6 L390.0 187.5 L391.3 187.1 L397.6 184.4 L398.5 186.3 L399.5 188.2 L400.6 190.0 L401.8 191.7 L396.3 195.8 L395.4 196.8 L394.6 197.9 L393.9 199.1 L393.2 200.4 L392.7 201.7 L392.2 203.2 L391.8 204.7 L391.4 206.2 L392.2 207.1 L393.1 207.9 L393.9 208.8 L394.8 209.6 L396.3 209.2 L397.8 208.8 L399.3 208.3 L400.6 207.8 L401.9 207.1 L403.1 206.4 L404.2 205.6 L405.2 204.7 L409.3 199.2 L411.0 200.4 L412.8 201.5 L414.7 202.5 L416.6 203.4 L413.9 209.7 L413.5 211.0 L413.4 212.3 L413.4 213.7 L413.5 215.2 L413.7 216.6 L414.0 218.1 L414.3 219.6 L414.8 221.2 L416.0 221.5 L417.1 221.8 L418.3 222.1 L419.4 222.4 L420.6 221.3 L421.7 220.2 L422.7 219.1 L423.6 217.9 L424.4 216.7 L425.1 215.5 L425.6 214.2 L426.0 212.9 L426.8 206.2 L428.9 206.4 L431.0 206.4 L433.1 206.4 L435.2 206.2 L436.0 212.9 L436.4 214.2 L436.9 215.5 L437.6 216.7 L438.4 217.9 L439.3 219.1 L440.3 220.2 L441.4 221.3 L442.6 222.4 L443.7 222.1 L444.9 221.8 L446.0 221.5 L447.2 221.2 L447.7 219.6 L448.0 218.1 L448.3 216.6 L448.5 215.2 L448.6 213.7 L448.6 212.3 L448.5 211.0 L448.1 209.7 L445.4 203.4 L447.3 202.5 L449.2 201.5 L451.0 200.4 L452.7 199.2 L456.8 204.7 L457.8 205.6 L458.9 206.4 L460.1 207.1 L461.4 207.8 L462.7 208.3 L464.2 208.8 L465.7 209.2 L467.2 209.6 L468.1 208.8 L468.9 207.9 L469.8 207.1 L470.6 206.2 L470.2 204.7 L469.8 203.2 L469.3 201.7 L468.8 200.4 L468.1 199.1 L467.4 197.9 L466.6 196.8 L465.7 195.8 L460.2 191.7 L461.4 190.0 L462.5 188.2 L463.5 186.3 L464.4 184.4 L470.7 187.1 L472.0 187.5 L473.3 187.6 L474.7 187.6 L476.2 187.5 L477.6 187.3 L479.1 187.0 L480.6 186.7 L482.2 186.2 L482.5 185.0 L482.8 183.9 L483.1 182.7 L483.4 181.6 L482.3 180.4 L481.2 179.3 L480.1 178.3 L478.9 177.4 L477.7 176.6 L476.5 175.9 L475.2 175.4 L473.9 175.0 L467.2 174.2 L467.4 172.1 L467.4 170.0 L467.4 167.9 L467.2 165.8 L473.9 165.0 L475.2 164.6 L476.5 164.1 L477.7 163.4 L478.9 162.6 L480.1 161.7 L481.2 160.7 L482.3 159.6 L483.4 158.4 L483.1 157.3 L482.8 156.1 L482.5 155.0 L482.2 153.8 L480.6 153.3 L479.1 153.0 L477.6 152.7 L476.2 152.5 L474.7 152.4 L473.3 152.4 L472.0 152.5 L470.7 152.9 L464.4 155.6 L463.5 153.7 L462.5 151.8 L461.4 150.0 L460.2 148.3 L465.7 144.2 L466.6 143.2 L467.4 142.1 L468.1 140.9 L468.8 139.6 L469.3 138.3 L469.8 136.8 L470.2 135.3 L470.6 133.8 L469.8 132.9 L468.9 132.1 L468.1 131.2 L467.2 130.4 L465.7 130.8 L464.2 131.2 L462.7 131.7 L461.4 132.2 L460.1 132.9 L458.9 133.6 L457.8 134.4 L456.8 135.3 L452.7 140.8 L451.0 139.6 L449.2 138.5 L447.3 137.5 L445.4 136.6 L448.1 130.3 L448.5 129.0 L448.6 127.7 L448.6 126.3 L448.5 124.8 L448.3 123.4 L448.0 121.9 L447.7 120.4 L447.2 118.8 L446.0 118.5 L444.9 118.2 L443.7 117.9 L442.6 117.6 L441.4 118.7 L440.3 119.8 L439.3 120.9 L438.4 122.1 L437.6 123.3 L436.9 124.5 L436.4 125.8 L436.0 127.1 L435.2 133.8 L433.1 133.6 L431.0 133.6 L428.9 133.6 L426.8 133.8 L426.0 127.1 L425.6 125.8 L425.1 124.5 L424.4 123.3 L423.6 122.1 L422.7 120.9 L421.7 119.8 L420.6 118.7 L419.4 117.6 L418.3 117.9 L417.1 118.2 L416.0 118.5 L414.8 118.8 L414.3 120.4 L414.0 121.9 L413.7 123.4 L413.5 124.8 L413.4 126.3 L413.4 127.7 L413.5 129.0 L413.9 130.3 L416.6 136.6 L414.7 137.5 L412.8 138.5 L411.0 139.6 L409.3 140.8 L405.2 135.3 L404.2 134.4 L403.1 133.6 L401.9 132.9 L400.6 132.2 L399.3 131.7 L397.8 131.2 L396.3 130.8 L394.8 130.4 L393.9 131.2 L393.1 132.1 L392.2 132.9 L391.4 133.8 L391.8 135.3 L392.2 136.8 L392.7 138.3 L393.2 139.6 L393.9 140.9 L394.6 142.1 L395.4 143.2 L396.3 144.2 L401.8 148.3 L400.6 150.0 L399.5 151.8 L398.5 153.7 L397.6 155.6 L391.3 152.9 L390.0 152.5 L388.7 152.4 L387.3 152.4 L385.8 152.5 L384.4 152.7 L382.9 153.0 L381.4 153.3 L379.8 153.8 L379.5 155.0 L379.2 156.1 L378.9 157.3 L378.6 158.4 L379.7 159.6 L380.8 160.7 L381.9 161.7 L383.1 162.6 L384.3 163.4 L385.5 164.1 L386.8 164.6 L388.1 165.0 L394.8 165.8 L394.6 167.9 L394.6 170.0 L394.6 172.1 Z"/>
+<circle class="s" cx="270" cy="170" r="115"/><circle class="s" cx="431" cy="170" r="46"/>
+<path class="a" d="M270 170 L188.7 88.7"/>
+<path class="a" d="M431 170 L463.5 137.5"/>
+<circle class="solid" cx="270" cy="170" r="6"/><circle class="solid" cx="431" cy="170" r="5"/>
+<circle cx="385" cy="170" r="5" fill="var(--red)"/>
+<path class="a" d="M137.5 218.2 L136.2 214.4 L134.9 210.4 L133.8 206.5 L132.8 202.5 L131.9 198.5 L131.1 194.5 L130.5 190.4 L130.0 186.4 L129.5 182.3 L129.2 178.2 L129.1 174.1 L129.0 170.0 L129.1 165.9 L129.2 161.8 L129.5 157.7 L130.0 153.6 L130.5 149.6 L131.1 145.5 L131.9 141.5 L132.8 137.5 L133.8 133.5 L134.9 129.6 L136.2 125.6 L137.5 121.8" marker-end="url(#ahg)"/>
+<path class="a" d="M496.8 193.9 L497.4 192.0 L498.1 190.1 L498.6 188.1 L499.1 186.1 L499.6 184.2 L499.9 182.2 L500.3 180.1 L500.5 178.1 L500.7 176.1 L500.9 174.1 L501.0 172.0 L501.0 170.0 L501.0 168.0 L500.9 165.9 L500.7 163.9 L500.5 161.9 L500.3 159.9 L499.9 157.8 L499.6 155.8 L499.1 153.9 L498.6 151.9 L498.1 149.9 L497.4 148.0 L496.8 146.1" marker-end="url(#ahg)"/>
+<text class="big" x="215.8" y="123.8" text-anchor="end">r₁</text>
+<text class="big" x="457.1" y="145.9">r₂</text>
+<text x="115" y="176" text-anchor="end">slow,</text><text x="115" y="196" text-anchor="end">high torque</text>
+<text x="517" y="176">fast,</text><text x="517" y="196">low torque</text>
+<text x="385" y="325" text-anchor="middle">teeth meet at the pitch circles</text>
+<path class="t" d="M385 309 L385 180"/>
+</svg>
+    </div>
+    <figcaption><b>Figure 1.</b> A large gear driving a small one. The teeth push on each other with the same force where the pitch circles meet, so the torque on each gear is that force times its radius, and the speeds are the other way round.</figcaption>
+  </figure>
+  <div class="math"><div class="tex" data-tex="\text{gear ratio} = \frac{r_1}{r_2} = \frac{\tau_1}{\tau_2} = \frac{\omega_2}{\omega_1}" data-display>gear ratio = r₁ / r₂ = τ₁ / τ₂ = ω₂ / ω₁</div></div>
+  <p>Another important aspect of gears is their tooth profile. Most gears are involute gears. What makes involute gears powerful is their ability to transmit constant torque and speed.</p>
+  <figure class="figure">
+    <div class="frame">
+      <svg class="dia" viewBox="0 0 760 300" role="img" aria-label="Involute gear teeth with the base circle, pitch circle and the line that unwinds from the base circle to trace the involute flank">
+<clipPath id="cpInv"><rect x="0" y="0" width="760" height="300"/></clipPath>
+<g clip-path="url(#cpInv)">
+<path class="fb" d="M10.7 533.2 L-23.0 530.8 L-26.1 530.3 L-29.1 529.6 L-32.1 528.8 L-35.1 527.9 L-38.1 526.8 L-41.1 525.7 L-44.1 524.4 L-47.0 523.1 L-50.0 521.7 L-53.0 520.3 L-55.9 518.8 L-58.8 517.2 L-61.8 515.5 L-64.7 513.8 L-67.6 512.0 L-70.5 510.1 L-73.3 508.2 L-76.2 506.2 L-79.0 504.2 L-81.9 502.1 L-84.7 499.9 L-87.5 497.7 L-90.3 495.4 L-93.1 493.1 L-92.3 487.7 L-91.4 482.4 L-90.5 477.0 L-89.5 471.7 L-88.5 466.4 L-87.4 461.0 L-84.0 459.8 L-80.6 458.6 L-77.2 457.5 L-73.8 456.5 L-70.5 455.5 L-67.1 454.5 L-63.7 453.6 L-60.4 452.8 L-57.0 452.1 L-53.7 451.4 L-50.3 450.7 L-47.0 450.2 L-43.7 449.7 L-40.4 449.2 L-37.2 448.9 L-33.9 448.6 L-30.7 448.4 L-27.4 448.2 L-24.2 448.2 L-21.1 448.2 L-17.9 448.4 L-14.8 448.6 L-11.7 449.0 L-8.7 449.6 L23.8 458.8 L26.4 450.3 L29.1 441.8 L32.1 433.4 L35.2 425.0 L38.6 416.7 L42.1 408.5 L11.3 394.7 L8.6 393.2 L6.0 391.5 L3.4 389.7 L0.9 387.8 L-1.5 385.8 L-4.0 383.7 L-6.3 381.5 L-8.7 379.3 L-11.0 377.0 L-13.3 374.6 L-15.5 372.2 L-17.7 369.6 L-19.9 367.1 L-22.0 364.5 L-24.1 361.8 L-26.2 359.0 L-28.3 356.3 L-30.3 353.4 L-32.3 350.5 L-34.2 347.6 L-36.1 344.6 L-38.0 341.6 L-39.9 338.5 L-41.7 335.3 L-39.1 330.6 L-36.5 325.8 L-33.8 321.1 L-31.0 316.4 L-28.2 311.8 L-25.4 307.2 L-21.8 307.2 L-18.2 307.2 L-14.6 307.3 L-11.1 307.5 L-7.5 307.7 L-4.0 308.0 L-0.6 308.3 L2.9 308.7 L6.3 309.1 L9.6 309.6 L13.0 310.1 L16.3 310.7 L19.6 311.4 L22.8 312.1 L26.0 312.9 L29.2 313.7 L32.3 314.7 L35.3 315.6 L38.4 316.7 L41.3 317.8 L44.3 319.0 L47.1 320.3 L49.9 321.7 L52.5 323.3 L79.9 343.1 L85.2 335.9 L90.7 328.9 L96.4 322.0 L102.2 315.2 L108.2 308.6 L114.3 302.1 L90.1 278.6 L88.0 276.3 L86.1 273.8 L84.4 271.2 L82.7 268.5 L81.0 265.8 L79.5 263.0 L78.0 260.2 L76.6 257.3 L75.2 254.3 L73.9 251.3 L72.6 248.2 L71.4 245.1 L70.2 241.9 L69.1 238.7 L68.0 235.5 L67.0 232.2 L66.0 228.9 L65.1 225.6 L64.2 222.2 L63.4 218.7 L62.6 215.3 L61.9 211.8 L61.2 208.2 L60.6 204.7 L64.7 201.1 L68.8 197.5 L72.9 194.0 L77.1 190.5 L81.3 187.1 L85.5 183.7 L88.9 185.0 L92.3 186.3 L95.6 187.6 L98.9 189.0 L102.1 190.4 L105.3 191.8 L108.5 193.3 L111.6 194.8 L114.6 196.4 L117.6 198.0 L120.6 199.7 L123.5 201.4 L126.3 203.1 L129.1 204.9 L131.9 206.7 L134.5 208.6 L137.2 210.5 L139.7 212.5 L142.2 214.5 L144.6 216.6 L146.9 218.7 L149.2 220.9 L151.3 223.2 L153.2 225.6 L172.2 253.6 L179.6 248.6 L187.2 243.9 L194.9 239.3 L202.6 235.0 L210.5 230.8 L218.5 226.8 L203.8 196.4 L202.7 193.5 L201.8 190.5 L201.0 187.5 L200.3 184.4 L199.7 181.3 L199.2 178.2 L198.8 175.0 L198.4 171.7 L198.1 168.5 L197.9 165.2 L197.8 161.9 L197.7 158.5 L197.7 155.2 L197.7 151.8 L197.8 148.4 L198.0 144.9 L198.2 141.5 L198.5 138.0 L198.8 134.5 L199.2 131.0 L199.7 127.5 L200.2 124.0 L200.8 120.4 L201.4 116.9 L206.4 114.9 L211.5 112.9 L216.6 111.0 L221.7 109.2 L226.8 107.4 L232.0 105.7 L234.8 108.1 L237.5 110.4 L240.1 112.8 L242.7 115.2 L245.3 117.6 L247.8 120.1 L250.2 122.6 L252.6 125.1 L255.0 127.6 L257.2 130.1 L259.5 132.7 L261.6 135.3 L263.7 137.9 L265.7 140.5 L267.7 143.2 L269.5 145.8 L271.3 148.5 L273.1 151.3 L274.7 154.0 L276.3 156.8 L277.7 159.6 L279.0 162.4 L280.3 165.3 L281.2 168.2 L289.5 201.0 L298.2 198.9 L306.9 197.0 L315.7 195.3 L324.5 193.9 L333.4 192.7 L342.2 191.7 L338.8 158.0 L338.7 155.0 L338.9 151.9 L339.2 148.7 L339.6 145.6 L340.1 142.5 L340.7 139.3 L341.4 136.2 L342.2 133.0 L343.0 129.9 L343.9 126.7 L344.9 123.6 L346.0 120.4 L347.1 117.2 L348.3 114.1 L349.6 110.9 L350.9 107.7 L352.3 104.6 L353.8 101.4 L355.3 98.2 L356.8 95.1 L358.5 91.9 L360.2 88.8 L361.9 85.6 L363.7 82.5 L369.1 82.3 L374.6 82.3 L380.0 82.2 L385.4 82.3 L390.9 82.3 L396.3 82.5 L398.1 85.6 L399.8 88.8 L401.5 91.9 L403.2 95.1 L404.7 98.2 L406.2 101.4 L407.7 104.6 L409.1 107.7 L410.4 110.9 L411.7 114.1 L412.9 117.2 L414.0 120.4 L415.1 123.6 L416.1 126.7 L417.0 129.9 L417.8 133.0 L418.6 136.2 L419.3 139.3 L419.9 142.5 L420.4 145.6 L420.8 148.7 L421.1 151.9 L421.3 155.0 L421.2 158.0 L417.8 191.7 L426.6 192.7 L435.5 193.9 L444.3 195.3 L453.1 197.0 L461.8 198.9 L470.5 201.0 L478.8 168.2 L479.7 165.3 L481.0 162.4 L482.3 159.6 L483.7 156.8 L485.3 154.0 L486.9 151.3 L488.7 148.5 L490.5 145.8 L492.3 143.2 L494.3 140.5 L496.3 137.9 L498.4 135.3 L500.5 132.7 L502.8 130.1 L505.0 127.6 L507.4 125.1 L509.8 122.6 L512.2 120.1 L514.7 117.6 L517.3 115.2 L519.9 112.8 L522.5 110.4 L525.2 108.1 L528.0 105.7 L533.2 107.4 L538.3 109.2 L543.4 111.0 L548.5 112.9 L553.6 114.9 L558.6 116.9 L559.2 120.4 L559.8 124.0 L560.3 127.5 L560.8 131.0 L561.2 134.5 L561.5 138.0 L561.8 141.5 L562.0 144.9 L562.2 148.4 L562.3 151.8 L562.3 155.2 L562.3 158.5 L562.2 161.9 L562.1 165.2 L561.9 168.5 L561.6 171.7 L561.2 175.0 L560.8 178.2 L560.3 181.3 L559.7 184.4 L559.0 187.5 L558.2 190.5 L557.3 193.5 L556.2 196.4 L541.5 226.8 L549.5 230.8 L557.4 235.0 L565.1 239.3 L572.8 243.9 L580.4 248.6 L587.8 253.6 L606.8 225.6 L608.7 223.2 L610.8 220.9 L613.1 218.7 L615.4 216.6 L617.8 214.5 L620.3 212.5 L622.8 210.5 L625.5 208.6 L628.1 206.7 L630.9 204.9 L633.7 203.1 L636.5 201.4 L639.4 199.7 L642.4 198.0 L645.4 196.4 L648.4 194.8 L651.5 193.3 L654.7 191.8 L657.9 190.4 L661.1 189.0 L664.4 187.6 L667.7 186.3 L671.1 185.0 L674.5 183.7 L678.7 187.1 L682.9 190.5 L687.1 194.0 L691.2 197.5 L695.3 201.1 L699.4 204.7 L698.8 208.2 L698.1 211.8 L697.4 215.3 L696.6 218.7 L695.8 222.2 L694.9 225.6 L694.0 228.9 L693.0 232.2 L692.0 235.5 L690.9 238.7 L689.8 241.9 L688.6 245.1 L687.4 248.2 L686.1 251.3 L684.8 254.3 L683.4 257.3 L682.0 260.2 L680.5 263.0 L679.0 265.8 L677.3 268.5 L675.6 271.2 L673.9 273.8 L672.0 276.3 L669.9 278.6 L645.7 302.1 L651.8 308.6 L657.8 315.2 L663.6 322.0 L669.3 328.9 L674.8 335.9 L680.1 343.1 L707.5 323.3 L710.1 321.7 L712.9 320.3 L715.7 319.0 L718.7 317.8 L721.6 316.7 L724.7 315.6 L727.7 314.7 L730.8 313.7 L734.0 312.9 L737.2 312.1 L740.4 311.4 L743.7 310.7 L747.0 310.1 L750.4 309.6 L753.7 309.1 L757.1 308.7 L760.6 308.3 L764.0 308.0 L767.5 307.7 L771.1 307.5 L774.6 307.3 L778.2 307.2 L781.8 307.2 L785.4 307.2 L788.2 311.8 L791.0 316.4 L793.8 321.1 L796.5 325.8 L799.1 330.6 L801.7 335.3 L799.9 338.5 L798.0 341.6 L796.1 344.6 L794.2 347.6 L792.3 350.5 L790.3 353.4 L788.3 356.3 L786.2 359.0 L784.1 361.8 L782.0 364.5 L779.9 367.1 L777.7 369.6 L775.5 372.2 L773.3 374.6 L771.0 377.0 L768.7 379.3 L766.3 381.5 L764.0 383.7 L761.5 385.8 L759.1 387.8 L756.6 389.7 L754.0 391.5 L751.4 393.2 L748.7 394.7 L717.9 408.5 L721.4 416.7 L724.8 425.0 L727.9 433.4 L730.9 441.8 L733.6 450.3 L736.2 458.8 L768.7 449.6 L771.7 449.0 L774.8 448.6 L777.9 448.4 L781.1 448.2 L784.2 448.2 L787.4 448.2 L790.7 448.4 L793.9 448.6 L797.2 448.9 L800.4 449.2 L803.7 449.7 L807.0 450.2 L810.3 450.7 L813.7 451.4 L817.0 452.1 L820.4 452.8 L823.7 453.6 L827.1 454.5 L830.5 455.5 L833.8 456.5 L837.2 457.5 L840.6 458.6 L844.0 459.8 L847.4 461.0 L848.5 466.4 L849.5 471.7 L850.5 477.0 L851.4 482.4 L852.3 487.7 L853.1 493.1 L850.3 495.4 L847.5 497.7 L844.7 499.9 L841.9 502.1 L839.0 504.2 L836.2 506.2 L833.3 508.2 L830.5 510.1 L827.6 512.0 L824.7 513.8 L821.8 515.5 L818.8 517.2 L815.9 518.8 L813.0 520.3 L810.0 521.7 L807.0 523.1 L804.1 524.4 L801.1 525.7 L798.1 526.8 L795.1 527.9 L792.1 528.8 L789.1 529.6 L786.1 530.3 L783.0 530.8 L749.3 533.2 L749.8 542.1 L750.2 551.1 L750.3 560.0 L750.2 568.9 L749.8 577.9 L630.0 572.1 L630.0 572.1 L630.2 552.6 L628.8 533.1 L626.0 513.8 L621.6 494.8 L615.8 476.2 L608.6 458.1 L600.0 440.6 L590.0 423.8 L578.8 407.9 L566.3 392.9 L552.7 378.9 L538.1 366.0 L522.5 354.3 L506.1 343.8 L488.9 334.6 L471.0 326.8 L452.6 320.5 L433.7 315.5 L414.5 312.1 L395.1 310.2 L375.6 309.8 L356.1 310.9 L336.8 313.5 L317.7 317.6 L299.0 323.2 L280.9 330.2 L263.3 338.6 L246.4 348.4 L230.3 359.4 L215.1 371.7 L201.0 385.1 L187.9 399.6 L176.0 415.0 L165.3 431.3 L156.0 448.4 L148.0 466.2 L141.4 484.6 L136.2 503.4 L132.5 522.5 L130.4 541.9 Z"/>
+<path class="sk" d="M617.5 233.1 L610.6 228.2 L603.6 223.4 L596.5 218.8 L589.3 214.4 L582.0 210.1 L574.7 205.9 L567.2 201.9 L559.7 198.1 L552.0 194.4 L544.3 190.9 L536.6 187.5 L528.7 184.3 L520.8 181.3 L512.9 178.4 L504.9 175.7 L496.8 173.2 L488.7 170.8 L480.5 168.6 L472.3 166.6 L464.0 164.8 L455.7 163.1 L447.4 161.6 L439.0 160.3 L430.6 159.1 L422.2 158.1 L413.8 157.3 L405.4 156.7 L396.9 156.3 L388.5 156.0 L380.0 155.9 L371.5 156.0 L363.1 156.3 L354.6 156.7 L346.2 157.3 L337.8 158.1 L329.4 159.1 L321.0 160.3 L312.6 161.6 L304.3 163.1 L296.0 164.8 L287.7 166.6 L279.5 168.6 L271.3 170.8 L263.2 173.2 L255.1 175.7 L247.1 178.4 L239.2 181.3 L231.3 184.3 L223.4 187.5 L215.7 190.9 L208.0 194.4 L200.3 198.1 L192.8 201.9 L185.3 205.9 L178.0 210.1 L170.7 214.4 L163.5 218.8 L156.4 223.4 L149.4 228.2 L142.5 233.1"/>
+<path class="s" d="M632.7 212.1 L625.4 206.9 L618.0 201.8 L610.4 196.9 L602.8 192.2 L595.0 187.6 L587.2 183.2 L579.2 178.9 L571.2 174.8 L563.1 170.9 L554.9 167.2 L546.6 163.6 L538.3 160.2 L529.9 157.0 L521.4 153.9 L512.9 151.0 L504.3 148.4 L495.6 145.8 L486.9 143.5 L478.2 141.4 L469.4 139.4 L460.6 137.6 L451.7 136.0 L442.8 134.6 L433.9 133.4 L424.9 132.4 L416.0 131.5 L407.0 130.8 L398.0 130.4 L389.0 130.1 L380.0 130.0 L371.0 130.1 L362.0 130.4 L353.0 130.8 L344.0 131.5 L335.1 132.4 L326.1 133.4 L317.2 134.6 L308.3 136.0 L299.4 137.6 L290.6 139.4 L281.8 141.4 L273.1 143.5 L264.4 145.8 L255.7 148.4 L247.1 151.0 L238.6 153.9 L230.1 157.0 L221.7 160.2 L213.4 163.6 L205.1 167.2 L196.9 170.9 L188.8 174.8 L180.8 178.9 L172.8 183.2 L165.0 187.6 L157.2 192.2 L149.6 196.9 L142.0 201.8 L134.6 206.9 L127.3 212.1"/>
+<path class="b" d="M421.2 158.0 L421.3 155.6 L421.2 153.1 L421.0 150.6 L420.8 148.1 L420.4 145.6 L420.0 143.1 L419.6 140.6 L419.0 138.1 L418.5 135.6 L417.8 133.0 L417.2 130.5 L416.4 128.0 L415.7 125.5 L414.9 122.9 L414.0 120.4 L413.1 117.9 L412.2 115.3 L411.2 112.8 L410.1 110.3 L409.1 107.7 L408.0 105.2 L406.8 102.7 L405.6 100.1 L404.4 97.6 L403.2 95.1 L401.9 92.6 L400.5 90.0 L399.1 87.5 L397.7 85.0 L396.3 82.5" style="stroke-width:4.5"/>
+<path class="k" d="M583.8 211.1 L409.8 109.5" style="stroke-width:2.2"/>
+<circle cx="583.8" cy="211.1" r="5" fill="var(--red)"/><circle cx="409.8" cy="109.5" r="5" fill="var(--red)"/>
+</g>
+<text x="40" y="232.1">base circle</text>
+<text x="720" y="179.6" text-anchor="end">pitch circle</text>
+<text class="big" x="427.8" y="79.5">involute flank</text>
+<path class="t" d="M425.8 83.5 L407.4 97.6"/>
+<text x="569.8" y="241.1" text-anchor="end">line unwinding from the base circle</text>
+</svg>
+    </div>
+    <figcaption><b>Figure 2.</b> Involute teeth. Each flank is the curve traced by the end of a line unwinding from the base circle, which keeps the push between meshing teeth along one fixed line, so torque and speed stay constant as the teeth roll through mesh.</figcaption>
+  </figure>
+  <p>There is a second type of gear that may be better than the involute for this application. Cycloidal gears are much rarer than involute gears, but they have some distinct advantages. First, meshing cycloidal teeth have only one point of contact, which minimizes friction. Second, the friction between meshing teeth is only rolling friction, which is significantly lower than the sliding friction that occurs in involute gears. Overall, cycloidal gears are the clear winner; however, I have not yet found a good place to buy them, as they are usually only found in watches and clocks.</p>
+  <figure class="figure">
+    <div class="frame">
+      <svg class="dia" viewBox="0 0 760 300" role="img" aria-label="Cycloidal gear teeth: the tip is an epicycloid traced by a circle rolling outside the pitch circle, and the root is a hypocycloid traced by a circle rolling inside it">
+<clipPath id="cpCyc"><rect x="0" y="0" width="760" height="300"/></clipPath>
+<g clip-path="url(#cpCyc)">
+<path class="fb" d="M51.9 705.5 L49.8 705.0 L47.7 704.5 L45.7 704.0 L43.6 703.6 L41.6 703.2 L39.6 702.8 L37.7 702.4 L35.7 702.0 L33.8 701.7 L31.9 701.4 L30.0 701.1 L28.1 700.8 L26.3 700.6 L24.5 700.4 L22.7 700.2 L21.0 700.0 L19.2 699.8 L17.5 699.6 L15.9 699.5 L14.2 699.4 L12.6 699.3 L11.0 699.2 L9.5 699.1 L8.0 699.0 L6.5 699.0 L5.0 698.9 L3.6 698.9 L2.2 698.9 L0.8 698.9 L-0.5 698.9 L-1.8 698.9 L-3.1 699.0 L-4.4 699.0 L-5.6 699.1 L-6.7 699.1 L-7.9 699.2 L-9.0 699.3 L-10.1 699.4 L-11.1 699.4 L-12.1 699.5 L-13.1 699.6 L-14.0 699.7 L-14.9 699.9 L-15.8 700.0 L-16.6 700.1 L-17.4 700.2 L-18.1 700.3 L-18.9 700.4 L-19.6 700.5 L-20.2 700.7 L-20.8 700.8 L-21.4 700.9 L-21.9 701.0 L-22.5 701.1 L-22.9 701.2 L-23.4 701.3 L-23.8 701.4 L-24.1 701.5 L-24.5 701.6 L-24.8 701.7 L-25.0 701.8 L-25.2 701.8 L-25.4 701.9 L-25.6 701.9 L-25.7 702.0 L-25.8 702.0 L-25.9 702.0 L-25.9 702.0 L-25.9 702.0 L-25.9 702.0 L-26.0 702.1 L-26.1 702.1 L-26.3 702.1 L-26.5 702.2 L-26.7 702.3 L-27.0 702.3 L-27.4 702.4 L-27.8 702.5 L-28.3 702.6 L-28.8 702.7 L-29.4 702.7 L-30.0 702.8 L-30.7 702.9 L-31.4 703.0 L-32.1 703.0 L-33.0 703.1 L-33.8 703.1 L-34.7 703.2 L-35.7 703.2 L-36.7 703.2 L-37.8 703.2 L-38.9 703.1 L-40.0 703.1 L-41.2 703.0 L-42.5 702.9 L-43.8 702.7 L-45.1 702.6 L-46.5 702.4 L-47.9 702.2 L-49.4 701.9 L-50.9 701.7 L-52.4 701.3 L-54.0 701.0 L-55.6 700.6 L-57.3 700.2 L-59.0 699.7 L-60.7 699.2 L-62.5 698.7 L-64.3 698.1 L-66.1 697.5 L-68.0 696.8 L-69.9 696.1 L-71.8 695.3 L-73.7 694.5 L-75.7 693.6 L-77.7 692.7 L-79.7 691.7 L-81.7 690.7 L-83.8 689.7 L-85.8 688.5 L-87.9 687.4 L-90.0 686.1 L-92.1 684.8 L-93.5 679.5 L-94.9 674.1 L-96.1 668.7 L-97.3 663.3 L-98.5 657.8 L-99.6 652.4 L-98.2 650.3 L-96.8 648.3 L-95.5 646.3 L-94.1 644.4 L-92.7 642.6 L-91.3 640.8 L-89.9 639.0 L-88.5 637.3 L-87.1 635.7 L-85.7 634.1 L-84.3 632.6 L-83.0 631.1 L-81.6 629.7 L-80.2 628.3 L-78.8 627.0 L-77.5 625.8 L-76.1 624.6 L-74.8 623.4 L-73.5 622.3 L-72.2 621.3 L-70.9 620.3 L-69.7 619.3 L-68.4 618.4 L-67.2 617.6 L-66.0 616.7 L-64.9 616.0 L-63.7 615.3 L-62.6 614.6 L-61.5 614.0 L-60.5 613.4 L-59.5 612.8 L-58.5 612.3 L-57.6 611.8 L-56.7 611.4 L-55.8 611.0 L-54.9 610.6 L-54.1 610.3 L-53.4 609.9 L-52.7 609.7 L-52.0 609.4 L-51.4 609.2 L-50.8 609.0 L-50.2 608.8 L-49.7 608.7 L-49.3 608.6 L-48.9 608.5 L-48.5 608.4 L-48.2 608.3 L-47.9 608.2 L-47.7 608.2 L-47.5 608.2 L-47.4 608.2 L-47.3 608.1 L-47.3 608.1 L-47.3 608.1 L-47.3 608.1 L-47.2 608.1 L-47.1 608.1 L-47.0 608.1 L-46.8 608.1 L-46.7 608.1 L-46.4 608.0 L-46.2 608.0 L-45.9 607.9 L-45.5 607.8 L-45.1 607.8 L-44.7 607.7 L-44.3 607.6 L-43.8 607.5 L-43.3 607.4 L-42.8 607.2 L-42.2 607.1 L-41.6 606.9 L-41.0 606.7 L-40.3 606.5 L-39.6 606.3 L-38.9 606.1 L-38.1 605.9 L-37.3 605.6 L-36.5 605.3 L-35.6 605.0 L-34.7 604.7 L-33.8 604.4 L-32.9 604.1 L-31.9 603.7 L-30.9 603.3 L-29.9 602.9 L-28.8 602.5 L-27.7 602.0 L-26.6 601.5 L-25.5 601.0 L-24.3 600.5 L-23.1 600.0 L-21.9 599.4 L-20.7 598.8 L-19.4 598.2 L-18.1 597.5 L-16.8 596.9 L-15.5 596.2 L-14.2 595.5 L-12.8 594.7 L-11.4 593.9 L-10.0 593.1 L-8.6 592.3 L-7.1 591.5 L-5.7 590.6 L-4.2 589.7 L-2.7 588.7 L-1.2 587.8 L0.3 586.8 L1.9 585.8 L3.4 584.7 L5.0 583.6 L6.6 582.5 L8.2 581.4 L9.8 580.2 L11.4 579.1 L13.0 577.8 L14.7 576.6 L16.3 575.3 L18.0 574.0 L19.6 572.7 L21.3 571.3 L21.2 567.5 L21.1 563.8 L21.1 560.0 L21.1 556.2 L21.2 552.5 L21.3 548.7 L19.6 547.3 L18.0 546.0 L16.3 544.7 L14.7 543.4 L13.0 542.2 L11.4 540.9 L9.8 539.8 L8.2 538.6 L6.6 537.5 L5.0 536.4 L3.4 535.3 L1.9 534.2 L0.3 533.2 L-1.2 532.2 L-2.7 531.3 L-4.2 530.3 L-5.7 529.4 L-7.1 528.5 L-8.6 527.7 L-10.0 526.9 L-11.4 526.1 L-12.8 525.3 L-14.2 524.5 L-15.5 523.8 L-16.8 523.1 L-18.1 522.5 L-19.4 521.8 L-20.7 521.2 L-21.9 520.6 L-23.1 520.0 L-24.3 519.5 L-25.5 519.0 L-26.6 518.5 L-27.7 518.0 L-28.8 517.5 L-29.9 517.1 L-30.9 516.7 L-31.9 516.3 L-32.9 515.9 L-33.8 515.6 L-34.7 515.3 L-35.6 515.0 L-36.5 514.7 L-37.3 514.4 L-38.1 514.1 L-38.9 513.9 L-39.6 513.7 L-40.3 513.5 L-41.0 513.3 L-41.6 513.1 L-42.2 512.9 L-42.8 512.8 L-43.3 512.6 L-43.8 512.5 L-44.3 512.4 L-44.7 512.3 L-45.1 512.2 L-45.5 512.2 L-45.9 512.1 L-46.2 512.0 L-46.4 512.0 L-46.7 511.9 L-46.8 511.9 L-47.0 511.9 L-47.1 511.9 L-47.2 511.9 L-47.3 511.9 L-47.3 511.9 L-47.3 511.9 L-47.3 511.9 L-47.4 511.8 L-47.5 511.8 L-47.7 511.8 L-47.9 511.8 L-48.2 511.7 L-48.5 511.6 L-48.9 511.5 L-49.3 511.4 L-49.7 511.3 L-50.2 511.2 L-50.8 511.0 L-51.4 510.8 L-52.0 510.6 L-52.7 510.3 L-53.4 510.1 L-54.1 509.7 L-54.9 509.4 L-55.8 509.0 L-56.7 508.6 L-57.6 508.2 L-58.5 507.7 L-59.5 507.2 L-60.5 506.6 L-61.5 506.0 L-62.6 505.4 L-63.7 504.7 L-64.9 504.0 L-66.0 503.3 L-67.2 502.4 L-68.4 501.6 L-69.7 500.7 L-70.9 499.7 L-72.2 498.7 L-73.5 497.7 L-74.8 496.6 L-76.1 495.4 L-77.5 494.2 L-78.8 493.0 L-80.2 491.7 L-81.6 490.3 L-83.0 488.9 L-84.3 487.4 L-85.7 485.9 L-87.1 484.3 L-88.5 482.7 L-89.9 481.0 L-91.3 479.2 L-92.7 477.4 L-94.1 475.6 L-95.5 473.7 L-96.8 471.7 L-98.2 469.7 L-99.6 467.6 L-98.5 462.2 L-97.3 456.7 L-96.1 451.3 L-94.9 445.9 L-93.5 440.5 L-92.1 435.2 L-90.0 433.9 L-87.9 432.6 L-85.8 431.5 L-83.8 430.3 L-81.7 429.3 L-79.7 428.3 L-77.7 427.3 L-75.7 426.4 L-73.7 425.5 L-71.8 424.7 L-69.9 423.9 L-68.0 423.2 L-66.1 422.5 L-64.3 421.9 L-62.5 421.3 L-60.7 420.8 L-59.0 420.3 L-57.3 419.8 L-55.6 419.4 L-54.0 419.0 L-52.4 418.7 L-50.9 418.3 L-49.4 418.1 L-47.9 417.8 L-46.5 417.6 L-45.1 417.4 L-43.8 417.3 L-42.5 417.1 L-41.2 417.0 L-40.0 416.9 L-38.9 416.9 L-37.8 416.8 L-36.7 416.8 L-35.7 416.8 L-34.7 416.8 L-33.8 416.9 L-33.0 416.9 L-32.1 417.0 L-31.4 417.0 L-30.7 417.1 L-30.0 417.2 L-29.4 417.3 L-28.8 417.3 L-28.3 417.4 L-27.8 417.5 L-27.4 417.6 L-27.0 417.7 L-26.7 417.7 L-26.5 417.8 L-26.3 417.9 L-26.1 417.9 L-26.0 417.9 L-25.9 418.0 L-25.9 418.0 L-25.9 418.0 L-25.9 418.0 L-25.8 418.0 L-25.7 418.0 L-25.6 418.1 L-25.4 418.1 L-25.2 418.2 L-25.0 418.2 L-24.8 418.3 L-24.5 418.4 L-24.1 418.5 L-23.8 418.6 L-23.4 418.7 L-22.9 418.8 L-22.5 418.9 L-21.9 419.0 L-21.4 419.1 L-20.8 419.2 L-20.2 419.3 L-19.6 419.5 L-18.9 419.6 L-18.1 419.7 L-17.4 419.8 L-16.6 419.9 L-15.8 420.0 L-14.9 420.1 L-14.0 420.3 L-13.1 420.4 L-12.1 420.5 L-11.1 420.6 L-10.1 420.6 L-9.0 420.7 L-7.9 420.8 L-6.7 420.9 L-5.6 420.9 L-4.4 421.0 L-3.1 421.0 L-1.8 421.1 L-0.5 421.1 L0.8 421.1 L2.2 421.1 L3.6 421.1 L5.0 421.1 L6.5 421.0 L8.0 421.0 L9.5 420.9 L11.0 420.8 L12.6 420.7 L14.2 420.6 L15.9 420.5 L17.5 420.4 L19.2 420.2 L21.0 420.0 L22.7 419.8 L24.5 419.6 L26.3 419.4 L28.1 419.2 L30.0 418.9 L31.9 418.6 L33.8 418.3 L35.7 418.0 L37.7 417.6 L39.6 417.2 L41.6 416.8 L43.6 416.4 L45.7 416.0 L47.7 415.5 L49.8 415.0 L51.9 414.5 L53.5 411.1 L55.0 407.7 L56.7 404.3 L58.3 400.9 L60.0 397.5 L61.7 394.2 L60.8 392.2 L59.9 390.3 L59.0 388.4 L58.0 386.5 L57.1 384.7 L56.2 382.9 L55.2 381.1 L54.3 379.4 L53.3 377.7 L52.4 376.0 L51.4 374.3 L50.5 372.7 L49.6 371.1 L48.6 369.6 L47.7 368.1 L46.7 366.6 L45.8 365.1 L44.8 363.7 L43.9 362.3 L43.0 360.9 L42.1 359.6 L41.2 358.3 L40.2 357.0 L39.3 355.8 L38.5 354.6 L37.6 353.4 L36.7 352.3 L35.8 351.2 L35.0 350.1 L34.1 349.1 L33.3 348.1 L32.5 347.1 L31.7 346.2 L30.9 345.3 L30.1 344.4 L29.3 343.5 L28.6 342.7 L27.9 341.9 L27.1 341.2 L26.4 340.4 L25.8 339.8 L25.1 339.1 L24.4 338.5 L23.8 337.8 L23.2 337.3 L22.6 336.7 L22.1 336.2 L21.5 335.7 L21.0 335.2 L20.5 334.8 L20.0 334.4 L19.6 334.0 L19.1 333.7 L18.7 333.3 L18.4 333.0 L18.0 332.8 L17.7 332.5 L17.4 332.3 L17.1 332.1 L16.9 331.9 L16.6 331.7 L16.4 331.6 L16.3 331.5 L16.1 331.4 L16.0 331.3 L16.0 331.3 L15.9 331.2 L15.9 331.2 L15.9 331.2 L15.9 331.2 L15.8 331.2 L15.7 331.1 L15.6 331.0 L15.4 330.9 L15.2 330.7 L14.9 330.5 L14.6 330.3 L14.3 330.0 L14.0 329.7 L13.6 329.3 L13.2 328.9 L12.7 328.5 L12.2 328.0 L11.7 327.5 L11.2 327.0 L10.7 326.4 L10.1 325.7 L9.5 325.0 L8.9 324.3 L8.3 323.5 L7.6 322.6 L6.9 321.7 L6.3 320.8 L5.6 319.8 L4.9 318.8 L4.2 317.7 L3.5 316.5 L2.8 315.3 L2.0 314.1 L1.3 312.8 L0.6 311.5 L-0.1 310.0 L-0.8 308.6 L-1.5 307.1 L-2.2 305.5 L-2.9 303.9 L-3.6 302.2 L-4.3 300.5 L-5.0 298.7 L-5.6 296.9 L-6.2 295.1 L-6.9 293.1 L-7.5 291.1 L-8.0 289.1 L-8.6 287.0 L-9.1 284.9 L-9.6 282.7 L-10.1 280.5 L-10.5 278.2 L-10.9 275.9 L-11.3 273.6 L-11.7 271.2 L-12.0 268.7 L-8.6 264.3 L-5.3 259.9 L-1.8 255.5 L1.7 251.2 L5.2 246.9 L8.8 242.7 L11.2 242.4 L13.7 242.2 L16.1 242.1 L18.4 242.0 L20.7 241.9 L23.0 241.9 L25.2 241.9 L27.4 241.9 L29.6 242.0 L31.7 242.1 L33.7 242.2 L35.7 242.4 L37.7 242.6 L39.6 242.8 L41.5 243.1 L43.3 243.3 L45.1 243.6 L46.8 244.0 L48.5 244.3 L50.2 244.7 L51.7 245.0 L53.3 245.4 L54.7 245.8 L56.2 246.2 L57.5 246.7 L58.9 247.1 L60.1 247.5 L61.4 248.0 L62.5 248.4 L63.6 248.9 L64.7 249.3 L65.7 249.8 L66.7 250.2 L67.6 250.6 L68.5 251.1 L69.3 251.5 L70.0 251.9 L70.7 252.3 L71.4 252.7 L72.0 253.1 L72.6 253.4 L73.1 253.8 L73.6 254.1 L74.0 254.4 L74.4 254.7 L74.7 254.9 L75.0 255.1 L75.3 255.4 L75.5 255.5 L75.6 255.7 L75.8 255.8 L75.9 255.9 L75.9 255.9 L75.9 255.9 L75.9 255.9 L76.0 256.0 L76.0 256.0 L76.1 256.1 L76.2 256.1 L76.3 256.3 L76.4 256.4 L76.6 256.5 L76.8 256.7 L77.0 256.9 L77.3 257.1 L77.6 257.4 L77.9 257.7 L78.2 257.9 L78.6 258.2 L79.0 258.6 L79.5 258.9 L80.0 259.2 L80.5 259.6 L81.0 260.0 L81.6 260.4 L82.2 260.8 L82.8 261.3 L83.5 261.7 L84.2 262.2 L84.9 262.7 L85.6 263.1 L86.4 263.6 L87.3 264.2 L88.1 264.7 L89.0 265.2 L90.0 265.7 L90.9 266.3 L91.9 266.9 L93.0 267.4 L94.0 268.0 L95.1 268.6 L96.2 269.1 L97.4 269.7 L98.6 270.3 L99.8 270.9 L101.1 271.5 L102.4 272.1 L103.8 272.7 L105.1 273.3 L106.5 273.9 L108.0 274.5 L109.4 275.1 L110.9 275.7 L112.5 276.3 L114.0 276.9 L115.6 277.5 L117.2 278.1 L118.9 278.7 L120.6 279.3 L122.3 279.9 L124.1 280.4 L125.9 281.0 L127.7 281.6 L129.5 282.1 L131.4 282.6 L133.3 283.2 L135.3 283.7 L137.2 284.2 L139.2 284.7 L141.3 285.2 L143.3 285.7 L145.4 286.1 L147.5 286.6 L150.4 284.2 L153.3 281.8 L156.2 279.4 L159.2 277.1 L162.2 274.8 L165.2 272.5 L165.2 270.4 L165.2 268.2 L165.2 266.1 L165.2 264.0 L165.1 262.0 L165.1 259.9 L165.0 257.9 L164.9 255.9 L164.8 254.0 L164.7 252.1 L164.5 250.2 L164.4 248.3 L164.2 246.5 L164.0 244.6 L163.9 242.9 L163.7 241.1 L163.4 239.4 L163.2 237.7 L163.0 236.0 L162.7 234.4 L162.5 232.8 L162.2 231.3 L162.0 229.7 L161.7 228.2 L161.4 226.8 L161.1 225.3 L160.8 223.9 L160.5 222.5 L160.2 221.2 L159.9 219.9 L159.6 218.6 L159.3 217.4 L158.9 216.2 L158.6 215.0 L158.3 213.9 L158.0 212.8 L157.7 211.8 L157.3 210.7 L157.0 209.7 L156.7 208.8 L156.4 207.9 L156.1 207.0 L155.8 206.1 L155.5 205.3 L155.2 204.5 L154.9 203.8 L154.6 203.1 L154.3 202.4 L154.1 201.7 L153.8 201.1 L153.6 200.6 L153.3 200.0 L153.1 199.5 L152.9 199.0 L152.7 198.6 L152.5 198.2 L152.3 197.8 L152.1 197.5 L151.9 197.2 L151.8 196.9 L151.7 196.7 L151.6 196.5 L151.5 196.3 L151.4 196.2 L151.3 196.0 L151.3 196.0 L151.2 195.9 L151.2 195.9 L151.2 195.9 L151.2 195.9 L151.2 195.8 L151.1 195.7 L151.0 195.6 L150.9 195.4 L150.8 195.1 L150.7 194.8 L150.5 194.5 L150.3 194.1 L150.1 193.7 L149.9 193.2 L149.7 192.7 L149.5 192.1 L149.3 191.4 L149.1 190.8 L148.8 190.0 L148.6 189.2 L148.4 188.4 L148.1 187.5 L147.9 186.6 L147.7 185.6 L147.5 184.6 L147.3 183.5 L147.1 182.3 L146.9 181.1 L146.7 179.9 L146.5 178.6 L146.4 177.3 L146.3 175.9 L146.2 174.5 L146.1 173.0 L146.0 171.5 L146.0 169.9 L146.0 168.3 L146.0 166.6 L146.0 164.9 L146.1 163.1 L146.2 161.3 L146.3 159.5 L146.5 157.6 L146.7 155.7 L147.0 153.7 L147.2 151.7 L147.6 149.7 L147.9 147.6 L148.3 145.5 L148.8 143.3 L149.3 141.2 L149.8 138.9 L150.4 136.7 L151.0 134.4 L151.7 132.1 L152.4 129.8 L153.2 127.5 L158.2 124.9 L163.1 122.4 L168.1 120.0 L173.1 117.6 L178.2 115.3 L183.2 113.0 L185.5 113.9 L187.8 114.8 L190.0 115.7 L192.2 116.6 L194.3 117.5 L196.4 118.5 L198.4 119.4 L200.4 120.4 L202.3 121.4 L204.1 122.4 L205.9 123.5 L207.6 124.5 L209.3 125.5 L211.0 126.6 L212.5 127.6 L214.1 128.6 L215.5 129.7 L217.0 130.7 L218.3 131.7 L219.6 132.8 L220.9 133.8 L222.1 134.8 L223.3 135.8 L224.4 136.8 L225.4 137.8 L226.4 138.7 L227.4 139.7 L228.3 140.6 L229.1 141.5 L230.0 142.4 L230.7 143.3 L231.4 144.1 L232.1 144.9 L232.8 145.7 L233.3 146.5 L233.9 147.2 L234.4 147.9 L234.9 148.6 L235.3 149.2 L235.7 149.8 L236.0 150.4 L236.4 150.9 L236.7 151.4 L236.9 151.9 L237.1 152.3 L237.3 152.7 L237.5 153.0 L237.6 153.3 L237.7 153.6 L237.8 153.8 L237.9 153.9 L237.9 154.0 L238.0 154.1 L238.0 154.1 L238.0 154.1 L238.0 154.1 L238.0 154.2 L238.0 154.3 L238.1 154.4 L238.1 154.6 L238.2 154.7 L238.3 155.0 L238.4 155.2 L238.5 155.5 L238.7 155.8 L238.8 156.1 L239.0 156.5 L239.2 156.9 L239.4 157.4 L239.6 157.8 L239.9 158.3 L240.2 158.8 L240.5 159.4 L240.8 160.0 L241.1 160.6 L241.5 161.2 L241.8 161.9 L242.2 162.6 L242.7 163.3 L243.1 164.1 L243.6 164.8 L244.1 165.6 L244.6 166.4 L245.2 167.3 L245.8 168.2 L246.4 169.0 L247.0 170.0 L247.6 170.9 L248.3 171.8 L249.0 172.8 L249.8 173.8 L250.5 174.8 L251.3 175.9 L252.2 176.9 L253.0 178.0 L253.9 179.1 L254.8 180.2 L255.8 181.3 L256.7 182.4 L257.7 183.6 L258.8 184.8 L259.8 185.9 L260.9 187.1 L262.0 188.3 L263.2 189.6 L264.4 190.8 L265.6 192.0 L266.8 193.3 L268.1 194.5 L269.4 195.8 L270.7 197.1 L272.1 198.4 L273.5 199.7 L274.9 201.0 L276.4 202.3 L277.9 203.6 L279.4 204.9 L281.0 206.2 L282.5 207.5 L284.1 208.8 L285.8 210.2 L287.5 211.5 L289.2 212.8 L292.8 211.9 L296.5 211.0 L300.1 210.1 L303.8 209.3 L307.5 208.5 L311.2 207.8 L312.2 205.8 L313.1 203.9 L314.0 202.0 L314.9 200.1 L315.7 198.3 L316.6 196.4 L317.4 194.6 L318.1 192.7 L318.9 190.9 L319.6 189.1 L320.3 187.4 L321.0 185.6 L321.6 183.9 L322.3 182.2 L322.9 180.5 L323.4 178.8 L324.0 177.2 L324.5 175.6 L325.0 174.0 L325.5 172.4 L326.0 170.8 L326.4 169.3 L326.9 167.8 L327.3 166.3 L327.6 164.9 L328.0 163.5 L328.3 162.1 L328.7 160.7 L329.0 159.4 L329.2 158.1 L329.5 156.8 L329.8 155.6 L330.0 154.3 L330.2 153.2 L330.4 152.0 L330.6 150.9 L330.8 149.8 L330.9 148.7 L331.1 147.7 L331.2 146.7 L331.3 145.7 L331.4 144.8 L331.5 143.9 L331.6 143.0 L331.7 142.2 L331.7 141.4 L331.8 140.6 L331.8 139.9 L331.9 139.2 L331.9 138.5 L331.9 137.9 L332.0 137.3 L332.0 136.8 L332.0 136.2 L332.0 135.7 L332.0 135.3 L332.0 134.9 L332.0 134.5 L331.9 134.2 L331.9 133.9 L331.9 133.6 L331.9 133.4 L331.9 133.2 L331.9 133.0 L331.9 132.9 L331.9 132.8 L331.9 132.7 L331.9 132.7 L331.9 132.7 L331.9 132.7 L331.8 132.6 L331.8 132.5 L331.8 132.3 L331.8 132.1 L331.8 131.8 L331.8 131.5 L331.8 131.1 L331.8 130.7 L331.8 130.2 L331.9 129.7 L331.9 129.1 L332.0 128.5 L332.1 127.8 L332.1 127.1 L332.3 126.4 L332.4 125.6 L332.5 124.7 L332.7 123.8 L332.9 122.9 L333.1 121.9 L333.4 120.9 L333.7 119.8 L334.0 118.7 L334.3 117.5 L334.7 116.3 L335.1 115.1 L335.6 113.8 L336.1 112.5 L336.6 111.2 L337.2 109.8 L337.8 108.4 L338.4 107.0 L339.1 105.5 L339.9 104.0 L340.6 102.5 L341.5 100.9 L342.3 99.4 L343.3 97.8 L344.2 96.1 L345.3 94.5 L346.3 92.8 L347.4 91.1 L348.6 89.4 L349.8 87.7 L351.1 86.0 L352.5 84.3 L353.9 82.5 L355.3 80.8 L356.8 79.0 L358.4 77.2 L360.0 75.5 L361.6 73.7 L363.4 71.9 L368.9 71.8 L374.5 71.7 L380.0 71.6 L385.5 71.7 L391.1 71.8 L396.6 71.9 L398.4 73.7 L400.0 75.5 L401.6 77.2 L403.2 79.0 L404.7 80.8 L406.1 82.5 L407.5 84.3 L408.9 86.0 L410.2 87.7 L411.4 89.4 L412.6 91.1 L413.7 92.8 L414.7 94.5 L415.8 96.1 L416.7 97.8 L417.7 99.4 L418.5 100.9 L419.4 102.5 L420.1 104.0 L420.9 105.5 L421.6 107.0 L422.2 108.4 L422.8 109.8 L423.4 111.2 L423.9 112.5 L424.4 113.8 L424.9 115.1 L425.3 116.3 L425.7 117.5 L426.0 118.7 L426.3 119.8 L426.6 120.9 L426.9 121.9 L427.1 122.9 L427.3 123.8 L427.5 124.7 L427.6 125.6 L427.7 126.4 L427.9 127.1 L427.9 127.8 L428.0 128.5 L428.1 129.1 L428.1 129.7 L428.2 130.2 L428.2 130.7 L428.2 131.1 L428.2 131.5 L428.2 131.8 L428.2 132.1 L428.2 132.3 L428.2 132.5 L428.2 132.6 L428.1 132.7 L428.1 132.7 L428.1 132.7 L428.1 132.7 L428.1 132.8 L428.1 132.9 L428.1 133.0 L428.1 133.2 L428.1 133.4 L428.1 133.6 L428.1 133.9 L428.1 134.2 L428.0 134.5 L428.0 134.9 L428.0 135.3 L428.0 135.7 L428.0 136.2 L428.0 136.8 L428.0 137.3 L428.1 137.9 L428.1 138.5 L428.1 139.2 L428.2 139.9 L428.2 140.6 L428.3 141.4 L428.3 142.2 L428.4 143.0 L428.5 143.9 L428.6 144.8 L428.7 145.7 L428.8 146.7 L428.9 147.7 L429.1 148.7 L429.2 149.8 L429.4 150.9 L429.6 152.0 L429.8 153.2 L430.0 154.3 L430.2 155.6 L430.5 156.8 L430.8 158.1 L431.0 159.4 L431.3 160.7 L431.7 162.1 L432.0 163.5 L432.4 164.9 L432.7 166.3 L433.1 167.8 L433.6 169.3 L434.0 170.8 L434.5 172.4 L435.0 174.0 L435.5 175.6 L436.0 177.2 L436.6 178.8 L437.1 180.5 L437.7 182.2 L438.4 183.9 L439.0 185.6 L439.7 187.4 L440.4 189.1 L441.1 190.9 L441.9 192.7 L442.6 194.6 L443.4 196.4 L444.3 198.3 L445.1 200.1 L446.0 202.0 L446.9 203.9 L447.8 205.8 L448.8 207.8 L452.5 208.5 L456.2 209.3 L459.9 210.1 L463.5 211.0 L467.2 211.9 L470.8 212.8 L472.5 211.5 L474.2 210.2 L475.9 208.8 L477.5 207.5 L479.0 206.2 L480.6 204.9 L482.1 203.6 L483.6 202.3 L485.1 201.0 L486.5 199.7 L487.9 198.4 L489.3 197.1 L490.6 195.8 L491.9 194.5 L493.2 193.3 L494.4 192.0 L495.6 190.8 L496.8 189.6 L498.0 188.3 L499.1 187.1 L500.2 185.9 L501.2 184.8 L502.3 183.6 L503.3 182.4 L504.2 181.3 L505.2 180.2 L506.1 179.1 L507.0 178.0 L507.8 176.9 L508.7 175.9 L509.5 174.8 L510.2 173.8 L511.0 172.8 L511.7 171.8 L512.4 170.9 L513.0 170.0 L513.6 169.0 L514.2 168.2 L514.8 167.3 L515.4 166.4 L515.9 165.6 L516.4 164.8 L516.9 164.1 L517.3 163.3 L517.8 162.6 L518.2 161.9 L518.5 161.2 L518.9 160.6 L519.2 160.0 L519.5 159.4 L519.8 158.8 L520.1 158.3 L520.4 157.8 L520.6 157.4 L520.8 156.9 L521.0 156.5 L521.2 156.1 L521.3 155.8 L521.5 155.5 L521.6 155.2 L521.7 155.0 L521.8 154.7 L521.9 154.6 L521.9 154.4 L522.0 154.3 L522.0 154.2 L522.0 154.1 L522.0 154.1 L522.0 154.1 L522.0 154.1 L522.1 154.0 L522.1 153.9 L522.2 153.8 L522.3 153.6 L522.4 153.3 L522.5 153.0 L522.7 152.7 L522.9 152.3 L523.1 151.9 L523.3 151.4 L523.6 150.9 L524.0 150.4 L524.3 149.8 L524.7 149.2 L525.1 148.6 L525.6 147.9 L526.1 147.2 L526.7 146.5 L527.2 145.7 L527.9 144.9 L528.6 144.1 L529.3 143.3 L530.0 142.4 L530.9 141.5 L531.7 140.6 L532.6 139.7 L533.6 138.7 L534.6 137.8 L535.6 136.8 L536.7 135.8 L537.9 134.8 L539.1 133.8 L540.4 132.8 L541.7 131.7 L543.0 130.7 L544.5 129.7 L545.9 128.6 L547.5 127.6 L549.0 126.6 L550.7 125.5 L552.4 124.5 L554.1 123.5 L555.9 122.4 L557.7 121.4 L559.6 120.4 L561.6 119.4 L563.6 118.5 L565.7 117.5 L567.8 116.6 L570.0 115.7 L572.2 114.8 L574.5 113.9 L576.8 113.0 L581.8 115.3 L586.9 117.6 L591.9 120.0 L596.9 122.4 L601.8 124.9 L606.8 127.5 L607.6 129.8 L608.3 132.1 L609.0 134.4 L609.6 136.7 L610.2 138.9 L610.7 141.2 L611.2 143.3 L611.7 145.5 L612.1 147.6 L612.4 149.7 L612.8 151.7 L613.0 153.7 L613.3 155.7 L613.5 157.6 L613.7 159.5 L613.8 161.3 L613.9 163.1 L614.0 164.9 L614.0 166.6 L614.0 168.3 L614.0 169.9 L614.0 171.5 L613.9 173.0 L613.8 174.5 L613.7 175.9 L613.6 177.3 L613.5 178.6 L613.3 179.9 L613.1 181.1 L612.9 182.3 L612.7 183.5 L612.5 184.6 L612.3 185.6 L612.1 186.6 L611.9 187.5 L611.6 188.4 L611.4 189.2 L611.2 190.0 L610.9 190.8 L610.7 191.4 L610.5 192.1 L610.3 192.7 L610.1 193.2 L609.9 193.7 L609.7 194.1 L609.5 194.5 L609.3 194.8 L609.2 195.1 L609.1 195.4 L609.0 195.6 L608.9 195.7 L608.8 195.8 L608.8 195.9 L608.8 195.9 L608.8 195.9 L608.8 195.9 L608.7 196.0 L608.7 196.0 L608.6 196.2 L608.5 196.3 L608.4 196.5 L608.3 196.7 L608.2 196.9 L608.1 197.2 L607.9 197.5 L607.7 197.8 L607.5 198.2 L607.3 198.6 L607.1 199.0 L606.9 199.5 L606.7 200.0 L606.4 200.6 L606.2 201.1 L605.9 201.7 L605.7 202.4 L605.4 203.1 L605.1 203.8 L604.8 204.5 L604.5 205.3 L604.2 206.1 L603.9 207.0 L603.6 207.9 L603.3 208.8 L603.0 209.7 L602.7 210.7 L602.3 211.8 L602.0 212.8 L601.7 213.9 L601.4 215.0 L601.1 216.2 L600.7 217.4 L600.4 218.6 L600.1 219.9 L599.8 221.2 L599.5 222.5 L599.2 223.9 L598.9 225.3 L598.6 226.8 L598.3 228.2 L598.0 229.7 L597.8 231.3 L597.5 232.8 L597.3 234.4 L597.0 236.0 L596.8 237.7 L596.6 239.4 L596.3 241.1 L596.1 242.9 L596.0 244.6 L595.8 246.5 L595.6 248.3 L595.5 250.2 L595.3 252.1 L595.2 254.0 L595.1 255.9 L595.0 257.9 L594.9 259.9 L594.9 262.0 L594.8 264.0 L594.8 266.1 L594.8 268.2 L594.8 270.4 L594.8 272.5 L597.8 274.8 L600.8 277.1 L603.8 279.4 L606.7 281.8 L609.6 284.2 L612.5 286.6 L614.6 286.1 L616.7 285.7 L618.7 285.2 L620.8 284.7 L622.8 284.2 L624.7 283.7 L626.7 283.2 L628.6 282.6 L630.5 282.1 L632.3 281.6 L634.1 281.0 L635.9 280.4 L637.7 279.9 L639.4 279.3 L641.1 278.7 L642.8 278.1 L644.4 277.5 L646.0 276.9 L647.5 276.3 L649.1 275.7 L650.6 275.1 L652.0 274.5 L653.5 273.9 L654.9 273.3 L656.2 272.7 L657.6 272.1 L658.9 271.5 L660.2 270.9 L661.4 270.3 L662.6 269.7 L663.8 269.1 L664.9 268.6 L666.0 268.0 L667.0 267.4 L668.1 266.9 L669.1 266.3 L670.0 265.7 L671.0 265.2 L671.9 264.7 L672.7 264.2 L673.6 263.6 L674.4 263.1 L675.1 262.7 L675.8 262.2 L676.5 261.7 L677.2 261.3 L677.8 260.8 L678.4 260.4 L679.0 260.0 L679.5 259.6 L680.0 259.2 L680.5 258.9 L681.0 258.6 L681.4 258.2 L681.8 257.9 L682.1 257.7 L682.4 257.4 L682.7 257.1 L683.0 256.9 L683.2 256.7 L683.4 256.5 L683.6 256.4 L683.7 256.3 L683.8 256.1 L683.9 256.1 L684.0 256.0 L684.0 256.0 L684.1 255.9 L684.1 255.9 L684.1 255.9 L684.1 255.9 L684.2 255.8 L684.4 255.7 L684.5 255.5 L684.7 255.4 L685.0 255.1 L685.3 254.9 L685.6 254.7 L686.0 254.4 L686.4 254.1 L686.9 253.8 L687.4 253.4 L688.0 253.1 L688.6 252.7 L689.3 252.3 L690.0 251.9 L690.7 251.5 L691.5 251.1 L692.4 250.6 L693.3 250.2 L694.3 249.8 L695.3 249.3 L696.4 248.9 L697.5 248.4 L698.6 248.0 L699.9 247.5 L701.1 247.1 L702.5 246.7 L703.8 246.2 L705.3 245.8 L706.7 245.4 L708.3 245.0 L709.8 244.7 L711.5 244.3 L713.2 244.0 L714.9 243.6 L716.7 243.3 L718.5 243.1 L720.4 242.8 L722.3 242.6 L724.3 242.4 L726.3 242.2 L728.3 242.1 L730.4 242.0 L732.6 241.9 L734.8 241.9 L737.0 241.9 L739.3 241.9 L741.6 242.0 L743.9 242.1 L746.3 242.2 L748.8 242.4 L751.2 242.7 L754.8 246.9 L758.3 251.2 L761.8 255.5 L765.3 259.9 L768.6 264.3 L772.0 268.7 L771.7 271.2 L771.3 273.6 L770.9 275.9 L770.5 278.2 L770.1 280.5 L769.6 282.7 L769.1 284.9 L768.6 287.0 L768.0 289.1 L767.5 291.1 L766.9 293.1 L766.2 295.1 L765.6 296.9 L765.0 298.7 L764.3 300.5 L763.6 302.2 L762.9 303.9 L762.2 305.5 L761.5 307.1 L760.8 308.6 L760.1 310.0 L759.4 311.5 L758.7 312.8 L758.0 314.1 L757.2 315.3 L756.5 316.5 L755.8 317.7 L755.1 318.8 L754.4 319.8 L753.7 320.8 L753.1 321.7 L752.4 322.6 L751.7 323.5 L751.1 324.3 L750.5 325.0 L749.9 325.7 L749.3 326.4 L748.8 327.0 L748.3 327.5 L747.8 328.0 L747.3 328.5 L746.8 328.9 L746.4 329.3 L746.0 329.7 L745.7 330.0 L745.4 330.3 L745.1 330.5 L744.8 330.7 L744.6 330.9 L744.4 331.0 L744.3 331.1 L744.2 331.2 L744.1 331.2 L744.1 331.2 L744.1 331.2 L744.1 331.2 L744.0 331.3 L744.0 331.3 L743.9 331.4 L743.7 331.5 L743.6 331.6 L743.4 331.7 L743.1 331.9 L742.9 332.1 L742.6 332.3 L742.3 332.5 L742.0 332.8 L741.6 333.0 L741.3 333.3 L740.9 333.7 L740.4 334.0 L740.0 334.4 L739.5 334.8 L739.0 335.2 L738.5 335.7 L737.9 336.2 L737.4 336.7 L736.8 337.3 L736.2 337.8 L735.6 338.5 L734.9 339.1 L734.2 339.8 L733.6 340.4 L732.9 341.2 L732.1 341.9 L731.4 342.7 L730.7 343.5 L729.9 344.4 L729.1 345.3 L728.3 346.2 L727.5 347.1 L726.7 348.1 L725.9 349.1 L725.0 350.1 L724.2 351.2 L723.3 352.3 L722.4 353.4 L721.5 354.6 L720.7 355.8 L719.8 357.0 L718.8 358.3 L717.9 359.6 L717.0 360.9 L716.1 362.3 L715.2 363.7 L714.2 365.1 L713.3 366.6 L712.3 368.1 L711.4 369.6 L710.4 371.1 L709.5 372.7 L708.6 374.3 L707.6 376.0 L706.7 377.7 L705.7 379.4 L704.8 381.1 L703.8 382.9 L702.9 384.7 L702.0 386.5 L701.0 388.4 L700.1 390.3 L699.2 392.2 L698.3 394.2 L700.0 397.5 L701.7 400.9 L703.3 404.3 L705.0 407.7 L706.5 411.1 L708.1 414.5 L710.2 415.0 L712.3 415.5 L714.3 416.0 L716.4 416.4 L718.4 416.8 L720.4 417.2 L722.3 417.6 L724.3 418.0 L726.2 418.3 L728.1 418.6 L730.0 418.9 L731.9 419.2 L733.7 419.4 L735.5 419.6 L737.3 419.8 L739.0 420.0 L740.8 420.2 L742.5 420.4 L744.1 420.5 L745.8 420.6 L747.4 420.7 L749.0 420.8 L750.5 420.9 L752.0 421.0 L753.5 421.0 L755.0 421.1 L756.4 421.1 L757.8 421.1 L759.2 421.1 L760.5 421.1 L761.8 421.1 L763.1 421.0 L764.4 421.0 L765.6 420.9 L766.7 420.9 L767.9 420.8 L769.0 420.7 L770.1 420.6 L771.1 420.6 L772.1 420.5 L773.1 420.4 L774.0 420.3 L774.9 420.1 L775.8 420.0 L776.6 419.9 L777.4 419.8 L778.1 419.7 L778.9 419.6 L779.6 419.5 L780.2 419.3 L780.8 419.2 L781.4 419.1 L781.9 419.0 L782.5 418.9 L782.9 418.8 L783.4 418.7 L783.8 418.6 L784.1 418.5 L784.5 418.4 L784.8 418.3 L785.0 418.2 L785.2 418.2 L785.4 418.1 L785.6 418.1 L785.7 418.0 L785.8 418.0 L785.9 418.0 L785.9 418.0 L785.9 418.0 L785.9 418.0 L786.0 417.9 L786.1 417.9 L786.3 417.9 L786.5 417.8 L786.7 417.7 L787.0 417.7 L787.4 417.6 L787.8 417.5 L788.3 417.4 L788.8 417.3 L789.4 417.3 L790.0 417.2 L790.7 417.1 L791.4 417.0 L792.1 417.0 L793.0 416.9 L793.8 416.9 L794.7 416.8 L795.7 416.8 L796.7 416.8 L797.8 416.8 L798.9 416.9 L800.0 416.9 L801.2 417.0 L802.5 417.1 L803.8 417.3 L805.1 417.4 L806.5 417.6 L807.9 417.8 L809.4 418.1 L810.9 418.3 L812.4 418.7 L814.0 419.0 L815.6 419.4 L817.3 419.8 L819.0 420.3 L820.7 420.8 L822.5 421.3 L824.3 421.9 L826.1 422.5 L828.0 423.2 L829.9 423.9 L831.8 424.7 L833.7 425.5 L835.7 426.4 L837.7 427.3 L839.7 428.3 L841.7 429.3 L843.8 430.3 L845.8 431.5 L847.9 432.6 L850.0 433.9 L852.1 435.2 L853.5 440.5 L854.9 445.9 L856.1 451.3 L857.3 456.7 L858.5 462.2 L859.6 467.6 L858.2 469.7 L856.8 471.7 L855.5 473.7 L854.1 475.6 L852.7 477.4 L851.3 479.2 L849.9 481.0 L848.5 482.7 L847.1 484.3 L845.7 485.9 L844.3 487.4 L843.0 488.9 L841.6 490.3 L840.2 491.7 L838.8 493.0 L837.5 494.2 L836.1 495.4 L834.8 496.6 L833.5 497.7 L832.2 498.7 L830.9 499.7 L829.7 500.7 L828.4 501.6 L827.2 502.4 L826.0 503.3 L824.9 504.0 L823.7 504.7 L822.6 505.4 L821.5 506.0 L820.5 506.6 L819.5 507.2 L818.5 507.7 L817.6 508.2 L816.7 508.6 L815.8 509.0 L814.9 509.4 L814.1 509.7 L813.4 510.1 L812.7 510.3 L812.0 510.6 L811.4 510.8 L810.8 511.0 L810.2 511.2 L809.7 511.3 L809.3 511.4 L808.9 511.5 L808.5 511.6 L808.2 511.7 L807.9 511.8 L807.7 511.8 L807.5 511.8 L807.4 511.8 L807.3 511.9 L807.3 511.9 L807.3 511.9 L807.3 511.9 L807.2 511.9 L807.1 511.9 L807.0 511.9 L806.8 511.9 L806.7 511.9 L806.4 512.0 L806.2 512.0 L805.9 512.1 L805.5 512.2 L805.1 512.2 L804.7 512.3 L804.3 512.4 L803.8 512.5 L803.3 512.6 L802.8 512.8 L802.2 512.9 L801.6 513.1 L801.0 513.3 L800.3 513.5 L799.6 513.7 L798.9 513.9 L798.1 514.1 L797.3 514.4 L796.5 514.7 L795.6 515.0 L794.7 515.3 L793.8 515.6 L792.9 515.9 L791.9 516.3 L790.9 516.7 L789.9 517.1 L788.8 517.5 L787.7 518.0 L786.6 518.5 L785.5 519.0 L784.3 519.5 L783.1 520.0 L781.9 520.6 L780.7 521.2 L779.4 521.8 L778.1 522.5 L776.8 523.1 L775.5 523.8 L774.2 524.5 L772.8 525.3 L771.4 526.1 L770.0 526.9 L768.6 527.7 L767.1 528.5 L765.7 529.4 L764.2 530.3 L762.7 531.3 L761.2 532.2 L759.7 533.2 L758.1 534.2 L756.6 535.3 L755.0 536.4 L753.4 537.5 L751.8 538.6 L750.2 539.8 L748.6 540.9 L747.0 542.2 L745.3 543.4 L743.7 544.7 L742.0 546.0 L740.4 547.3 L738.7 548.7 L738.8 552.5 L738.9 556.2 L738.9 560.0 L738.9 563.8 L738.8 567.5 L738.7 571.3 L740.4 572.7 L742.0 574.0 L743.7 575.3 L745.3 576.6 L747.0 577.8 L748.6 579.1 L750.2 580.2 L751.8 581.4 L753.4 582.5 L755.0 583.6 L756.6 584.7 L758.1 585.8 L759.7 586.8 L761.2 587.8 L762.7 588.7 L764.2 589.7 L765.7 590.6 L767.1 591.5 L768.6 592.3 L770.0 593.1 L771.4 593.9 L772.8 594.7 L774.2 595.5 L775.5 596.2 L776.8 596.9 L778.1 597.5 L779.4 598.2 L780.7 598.8 L781.9 599.4 L783.1 600.0 L784.3 600.5 L785.5 601.0 L786.6 601.5 L787.7 602.0 L788.8 602.5 L789.9 602.9 L790.9 603.3 L791.9 603.7 L792.9 604.1 L793.8 604.4 L794.7 604.7 L795.6 605.0 L796.5 605.3 L797.3 605.6 L798.1 605.9 L798.9 606.1 L799.6 606.3 L800.3 606.5 L801.0 606.7 L801.6 606.9 L802.2 607.1 L802.8 607.2 L803.3 607.4 L803.8 607.5 L804.3 607.6 L804.7 607.7 L805.1 607.8 L805.5 607.8 L805.9 607.9 L806.2 608.0 L806.4 608.0 L806.7 608.1 L806.8 608.1 L807.0 608.1 L807.1 608.1 L807.2 608.1 L807.3 608.1 L807.3 608.1 L807.3 608.1 L807.3 608.1 L807.4 608.2 L807.5 608.2 L807.7 608.2 L807.9 608.2 L808.2 608.3 L808.5 608.4 L808.9 608.5 L809.3 608.6 L809.7 608.7 L810.2 608.8 L810.8 609.0 L811.4 609.2 L812.0 609.4 L812.7 609.7 L813.4 609.9 L814.1 610.3 L814.9 610.6 L815.8 611.0 L816.7 611.4 L817.6 611.8 L818.5 612.3 L819.5 612.8 L820.5 613.4 L821.5 614.0 L822.6 614.6 L823.7 615.3 L824.9 616.0 L826.0 616.7 L827.2 617.6 L828.4 618.4 L829.7 619.3 L830.9 620.3 L832.2 621.3 L833.5 622.3 L834.8 623.4 L836.1 624.6 L837.5 625.8 L838.8 627.0 L840.2 628.3 L841.6 629.7 L843.0 631.1 L844.3 632.6 L845.7 634.1 L847.1 635.7 L848.5 637.3 L849.9 639.0 L851.3 640.8 L852.7 642.6 L854.1 644.4 L855.5 646.3 L856.8 648.3 L858.2 650.3 L859.6 652.4 L858.5 657.8 L857.3 663.3 L856.1 668.7 L854.9 674.1 L853.5 679.5 L852.1 684.8 L850.0 686.1 L847.9 687.4 L845.8 688.5 L843.8 689.7 L841.7 690.7 L839.7 691.7 L837.7 692.7 L835.7 693.6 L833.7 694.5 L831.8 695.3 L829.9 696.1 L828.0 696.8 L826.1 697.5 L824.3 698.1 L822.5 698.7 L820.7 699.2 L819.0 699.7 L817.3 700.2 L815.6 700.6 L814.0 701.0 L812.4 701.3 L810.9 701.7 L809.4 701.9 L807.9 702.2 L806.5 702.4 L805.1 702.6 L803.8 702.7 L802.5 702.9 L801.2 703.0 L800.0 703.1 L798.9 703.1 L797.8 703.2 L796.7 703.2 L795.7 703.2 L794.7 703.2 L793.8 703.1 L793.0 703.1 L792.1 703.0 L791.4 703.0 L790.7 702.9 L790.0 702.8 L789.4 702.7 L788.8 702.7 L788.3 702.6 L787.8 702.5 L787.4 702.4 L787.0 702.3 L786.7 702.3 L786.5 702.2 L786.3 702.1 L786.1 702.1 L786.0 702.1 L785.9 702.0 L785.9 702.0 L785.9 702.0 L785.9 702.0 L785.8 702.0 L785.7 702.0 L785.6 701.9 L785.4 701.9 L785.2 701.8 L785.0 701.8 L784.8 701.7 L784.5 701.6 L784.1 701.5 L783.8 701.4 L783.4 701.3 L782.9 701.2 L782.5 701.1 L781.9 701.0 L781.4 700.9 L780.8 700.8 L780.2 700.7 L779.6 700.5 L778.9 700.4 L778.1 700.3 L777.4 700.2 L776.6 700.1 L775.8 700.0 L774.9 699.9 L774.0 699.7 L773.1 699.6 L772.1 699.5 L771.1 699.4 L770.1 699.4 L769.0 699.3 L767.9 699.2 L766.7 699.1 L765.6 699.1 L764.4 699.0 L763.1 699.0 L761.8 698.9 L760.5 698.9 L759.2 698.9 L757.8 698.9 L756.4 698.9 L755.0 698.9 L753.5 699.0 L752.0 699.0 L750.5 699.1 L749.0 699.2 L747.4 699.3 L745.8 699.4 L744.1 699.5 L742.5 699.6 L740.8 699.8 L739.0 700.0 L737.3 700.2 L735.5 700.4 L733.7 700.6 L731.9 700.8 L730.0 701.1 L728.1 701.4 L726.2 701.7 L724.3 702.0 L722.3 702.4 L720.4 702.8 L718.4 703.2 L716.4 703.6 L714.3 704.0 L712.3 704.5 L710.2 705.0 L708.1 705.5 L599.9 657.5 L608.5 635.2 L614.8 612.1 L618.8 588.6 L620.5 564.7 L619.8 540.8 L616.7 517.1 L611.3 493.9 L603.6 471.2 L593.6 449.5 L581.6 428.8 L567.6 409.5 L551.7 391.6 L534.2 375.4 L515.1 361.0 L494.7 348.6 L473.1 338.2 L450.7 330.1 L427.5 324.2 L403.9 320.7 L380.0 319.5 L356.1 320.7 L332.5 324.2 L309.3 330.1 L286.9 338.2 L265.3 348.6 L244.9 361.0 L225.8 375.4 L208.3 391.6 L192.4 409.5 L178.4 428.8 L166.4 449.5 L156.4 471.2 L148.7 493.9 L143.3 517.1 L140.2 540.8 L139.5 564.7 L141.2 588.6 L145.2 612.1 L151.5 635.2 L160.1 657.5 Z"/>
+<path class="s" d="M656.4 230.6 L648.7 224.3 L640.8 218.1 L632.7 212.1 L624.6 206.3 L616.3 200.7 L607.9 195.3 L599.3 190.1 L590.7 185.1 L581.9 180.3 L573.0 175.7 L564.0 171.4 L554.9 167.2 L545.7 163.2 L536.4 159.5 L527.1 155.9 L517.6 152.6 L508.1 149.5 L498.5 146.7 L488.9 144.0 L479.2 141.6 L469.4 139.4 L459.6 137.4 L449.7 135.7 L439.8 134.2 L429.9 132.9 L420.0 131.9 L410.0 131.0 L400.0 130.5 L390.0 130.1 L380.0 130.0 L370.0 130.1 L360.0 130.5 L350.0 131.0 L340.0 131.9 L330.1 132.9 L320.2 134.2 L310.3 135.7 L300.4 137.4 L290.6 139.4 L280.8 141.6 L271.1 144.0 L261.5 146.7 L251.9 149.5 L242.4 152.6 L232.9 155.9 L223.6 159.5 L214.3 163.2 L205.1 167.2 L196.0 171.4 L187.0 175.7 L178.1 180.3 L169.3 185.1 L160.7 190.1 L152.1 195.3 L143.7 200.7 L135.4 206.3 L127.3 212.1 L119.2 218.1 L111.3 224.3 L103.6 230.6"/>
+<circle cx="376.1" cy="61.2" r="68.8" fill="none" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="478.5" cy="212.5" r="68.8" fill="none" stroke="var(--red)" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="423.4" cy="111.2" r="5" fill="var(--red)"/><circle cx="431.7" cy="162.1" r="5" fill="var(--red)"/>
+</g>
+<text x="720" y="187.3" text-anchor="end">pitch circle</text>
+<text class="big" x="458.9" y="55.2">epicycloid tip</text>
+<text x="458.9" y="75.2">circle rolling outside</text>
+<text class="big" x="561.3" y="212.5">hypocycloid root</text>
+<text x="561.3" y="232.5">circle rolling inside</text>
+</svg>
+    </div>
+    <figcaption><b>Figure 3.</b> Cycloidal teeth. Above the pitch circle the tooth is an epicycloid, traced by a point on a circle rolling around the outside; below it, a hypocycloid traced by a circle rolling around the inside.</figcaption>
+  </figure>
+
+  <h3>Belts</h3>
+  <p>Belts are similar to gears in concept. They also rely on two spinning discs of different radii, but instead of interacting directly, the discs move a belt through friction.</p>
+  <figure class="figure">
+    <div class="frame">
+      <svg class="dia" viewBox="0 0 760 320" role="img" aria-label="A belt drive: a large pulley and a small pulley joined by a belt"><defs><marker id="ahb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<circle class="fb" cx="220" cy="160" r="100"/><circle class="fb" cx="560" cy="160" r="38"/>
+<path d="M566.9 122.6 L238.2 61.7 A100 100 0 1 0 238.2 258.3 L566.9 197.4 A38 38 0 0 0 566.9 122.6 Z" fill="none" stroke="var(--red)" stroke-width="5" stroke-linejoin="round"/>
+<circle class="solid" cx="220" cy="160" r="6"/><circle class="solid" cx="560" cy="160" r="5"/>
+<path class="a" d="M220 160 L160.0 240.0"/><path class="a" d="M560 160 L582.8 190.4"/>
+<text class="big" x="176.0" y="206.0" text-anchor="end">r₁</text><text class="big" x="583.4" y="183.2">r₂</text>
+<path class="a" d="M112.6 98.0 L114.5 94.9 L116.4 91.9 L118.4 88.9 L120.5 86.0 L122.7 83.1 L125.0 80.3 L127.4 77.6 L129.8 74.9 L132.3 72.3 L134.9 69.8 L137.6 67.4 L140.3 65.0 L143.1 62.7 L146.0 60.5 L148.9 58.4 L151.9 56.4 L154.9 54.5 L158.0 52.6 L161.1 50.9 L164.3 49.2 L167.6 47.6 L170.9 46.1 L174.2 44.8 L177.6 43.5" marker-end="url(#ahb)"/><path class="a" d="M570.4 100.9 L572.1 101.2 L573.8 101.6 L575.5 102.0 L577.2 102.5 L578.9 103.0 L580.5 103.6 L582.2 104.2 L583.8 104.9 L585.4 105.6 L586.9 106.4 L588.5 107.2 L590.0 108.0 L591.5 108.9 L593.0 109.9 L594.4 110.9 L595.8 111.9 L597.2 112.9 L598.6 114.0 L599.9 115.2 L601.2 116.4 L602.4 117.6 L603.6 118.8 L604.8 120.1 L606.0 121.4" marker-end="url(#ahb)"/>
+<text x="402.6" y="76.2" text-anchor="middle">belt, driven by friction</text>
+<text x="220" y="298" text-anchor="middle">large pulley</text><text x="560" y="236" text-anchor="middle">small pulley</text>
+</svg>
+    </div>
+    <figcaption><b>Figure 4.</b> A belt drive. The belt moves at the same speed around both pulleys, so the ratio is set by their radii, as with gears, and both pulleys turn the same direction.</figcaption>
+  </figure>
+  <p>In theory, belts can have lower losses than gears, but this is very difficult to achieve in practice, and I have not tried them since the early stages of this project.</p>
+
+  <h3>Cord drives</h3>
+  <p>Cord drives are very similar to belt drives. In a cord drive, one spool spins and winds up a cord, which causes another spool to unwind. What makes cord drives powerful is how easy it is to get a very high reduction ratio in a single stage, so I do not need more than one set of spools. This is the reduction method I am trying in my newest design.</p>
+  <figure class="figure">
+    <div class="frame">
+      <svg class="dia" viewBox="0 0 760 330" role="img" aria-label="A cord drive: a large spool winds up a cord that unwinds from a small spool, spinning it quickly"><defs><marker id="ahc" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+<circle class="fb" cx="230" cy="170" r="105"/>
+<circle class="fb" cx="560" cy="170" r="23"/>
+<circle cx="560" cy="170" r="11.0" fill="none" stroke="var(--red)" stroke-width="2"/><circle cx="560" cy="170" r="13.6" fill="none" stroke="var(--red)" stroke-width="2"/><circle cx="560" cy="170" r="16.2" fill="none" stroke="var(--red)" stroke-width="2"/><circle cx="560" cy="170" r="18.8" fill="none" stroke="var(--red)" stroke-width="2"/>
+<circle class="f" cx="560" cy="170" r="8"/>
+<path d="M260.8 66.5 L255.5 65.0 L250.1 63.9 L244.7 63.0 L239.2 62.4 L233.7 62.1 L228.2 62.0 L222.7 62.2 L217.2 62.8 L211.8 63.5 L206.4 64.6 L201.1 65.9 L195.8 67.6 L190.7 69.4 L185.6 71.6 L180.6 73.9 L175.8 76.6 L171.1 79.5 L166.6 82.6 L162.2 85.9 L158.0 89.5 L154.0 93.2 L150.2 97.2 L146.6 101.4 L143.2 105.7" fill="none" stroke="var(--red)" stroke-width="5" stroke-linecap="round"/>
+<path class="k" d="M259.9 69.3 L565.4 152.0" style="stroke-width:2.4"/>
+<circle class="solid" cx="230" cy="170" r="6"/><circle class="solid" cx="560" cy="170" r="3"/>
+<path class="a" d="M230 170 L167.0 254.0"/>
+<text class="big" x="184.5" y="218.0" text-anchor="end">D</text>
+<path class="a" d="M328.8 87.1 L326.4 84.2 L323.8 81.5 L321.2 78.8 L318.5 76.2 L315.8 73.6 L312.9 71.2 L310.0 68.8 L307.0 66.5 L304.0 64.3 L300.9 62.2 L297.7 60.2 L294.5 58.3 L291.2 56.5 L287.9 54.7 L284.5 53.1 L281.1 51.6 L277.6 50.1 L274.1 48.8 L270.6 47.5 L267.0 46.4 L263.4 45.4 L259.7 44.5 L256.1 43.7 L252.4 43.0" marker-end="url(#ahc)"/>
+<path class="a" d="M602.3 154.6 L600.6 150.7 L598.6 146.9 L596.3 143.4 L593.6 140.1 L590.6 137.0 L587.4 134.3 L583.9 131.9 L580.2 129.8 L576.3 128.1 L572.3 126.7 L568.1 125.7 L563.9 125.2 L559.7 125.0 L555.4 125.2 L551.2 125.9 L547.1 126.9 L543.1 128.3 L539.2 130.1 L535.5 132.2 L532.1 134.7 L528.9 137.5 L526.0 140.6 L523.3 143.9 L521.0 147.5" marker-end="url(#ahc)"/>
+<text x="411.5" y="96.4" text-anchor="middle">cord</text>
+<text x="230" y="311" text-anchor="middle">large spool winds up the cord</text>
+<text x="560" y="241" text-anchor="middle">small spool (diameter d) unwinds</text>
+<text x="560" y="261" text-anchor="middle">and spins fast</text>
+</svg>
+    </div>
+    <figcaption><b>Figure 5.</b> A cord drive. Each turn of the large spool winds up its own circumference of cord and pulls the same length off the small spool, so the small spool turns D ÷ d times as fast. A small spool only a few millimeters across gives a large ratio in one stage.</figcaption>
+  </figure>
+</template>
+
+<template id="t-scaling">
+  <p>The goal of any distance mousetrap car is to give the spring the greatest mechanical disadvantage possible while the car still moves. Increasing the mechanical disadvantage makes the car go further with less torque over that distance, but every method of increasing it loses some energy. The amount of energy lost as the mechanical disadvantage increases is the scaling, and every method of increasing mechanical disadvantage has its own distinct scaling.</p>
+
+  <h3>Wheels</h3>
+  <p>For wheels, the driving force at the ground is inversely related to the radius, so doubling the radius also doubles the distance. Wheels generally scale poorly, for two reasons:</p>
+  <ol class="rules">
+    <li>The area of a wheel, <span data-tex="A = \pi r^2">A = πr²</span>, has a squared <span data-tex="r">r</span> term, and area is directly related to mass, so if <span data-tex="r">r</span> doubles, the mass quadruples. This assumes the wheels are flat discs; the more tuned and refined the wheels are, the more this effect is reduced.</li>
+    <li>The rotational inertia, <span data-tex="I = m r^2">I = mr²</span>, also has a squared <span data-tex="r">r</span> term, so even if the wheel's mass stays the same, doubling the radius quadruples the rotational inertia.</li>
+  </ol>
+  <p>The scaling of wheels depends heavily on the manufacturing methods and materials available. I have found the sweet spot for my wheels to be about 255&nbsp;mm.</p>
+
+  <h3>Lever arm</h3>
+  <p>For a lever arm, the force on the line is inversely related to the arm's length. A well-designed lever arm scales exceptionally well: its only loss is the weight of the arm itself. Because of this, the lever arm is usually the first thing to be maxed out for the size of the car.</p>
+</template>
+
+<template id="t-cam">
+  <p>Most mousetrap cars are built in much the same way. A long lever arm is mounted to the trap's arm, and the lever arm pulls a line that is wound around the drive axle. As the lever rotates, it turns the axle and the car moves forward.</p>
+
+  <figure class="figure">
+    <div class="frame">
+      <svg class="dia" viewBox="0 -14 760 290" role="img" aria-label="Side view of a typical mousetrap car: a lever arm on the trap pulls a line wound around the rear drive axle">
+        <defs><marker id="ah1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+        <line class="t" x1="20" y1="245" x2="740" y2="245"/>
+        <circle class="l" cx="600" cy="175" r="70"/>
+        <circle class="t" cx="600" cy="175" r="58"/>
+        <circle class="l" cx="120" cy="222" r="23"/>
+        <circle class="solid" cx="120" cy="222" r="4"/>
+        <path class="l" d="M120 222 L132 180"/>
+        <rect class="f" x="110" y="170" width="500" height="10" rx="2"/>
+        <rect class="f" x="250" y="148" width="130" height="22" rx="3"/>
+        <circle class="f" cx="300" cy="159" r="9"/>
+        <path class="k" d="M150 48 L600 166"/>
+        <circle class="solid" cx="600" cy="175" r="9"/>
+        <path class="b" d="M300 159 L150 48" style="stroke-width:5"/>
+        <circle class="fb" cx="150" cy="48" r="5"/>
+        <path class="a" d="M214 36 A150 150 0 0 1 287 9.6" marker-end="url(#ah1)"/>
+        <path class="a" d="M100 6 L36 6" marker-end="url(#ah1)"/>
+        <path class="t" d="M676 104 L608 168"/>
+        <text x="110" y="11">forward</text>
+        <text x="296" y="2">arm swings back</text>
+        <text class="big" x="200" y="128" text-anchor="end">lever arm</text>
+        <text class="big" x="452" y="104" text-anchor="middle">line</text>
+        <text x="315" y="204" text-anchor="middle">trap (spring pivot)</text>
+        <text x="470" y="204" text-anchor="middle">frame</text>
+        <text class="big" x="690" y="96" text-anchor="middle">drive axle</text>
+      </svg>
+    </div>
+    <figcaption><b>Figure 1.</b> Typical construction. The spring turns the lever arm, the arm pulls the line, and the line unwinds from the drive axle.</figcaption>
+  </figure>
+
+  <p>This approach has several problems. The first is the angle the line makes with the lever arm. The torque equation, <span data-tex="\tau = rF\sin\theta">τ = rF sin θ</span>, contains a <span data-tex="\sin\theta">sin θ</span> term, which means that for the same force the torque is greatest when that angle is 90°.</p>
+  <p>As the arm rotates, the angle is constantly changing. The spring's torque has to be balanced by the line, so when the angle changes, the tension in the line also changes. This is a major problem because the car must be tuned to the minimum tension. Wherever the tension is higher than that minimum, which is most of the rotation, a significant amount of energy is wasted.</p>
+
+  <figure class="figure">
+    <div class="frame"><div class="pair" id="f2"></div></div>
+    <figcaption><b>Figure 2.</b> The angle θ between the lever arm and the line at two points in the rotation. Only the part of the line's pull at 90° to the arm makes torque, so the moment arm is <span data-tex="L\sin\theta">L sin θ</span>.</figcaption>
+  </figure>
+
+  <figure class="figure">
+    <div class="frame"><div class="fig" id="f3"><svg aria-label="Chart of line tension against line pulled for a straight lever arm compared with a constant tuned tension"></svg></div></div>
+    <div class="key"><span>Straight lever arm</span><span class="tune">Tuned (minimum) tension</span><span class="fill">Wasted energy</span></div>
+    <figcaption><b>Figure 3.</b> Line tension through the pull for a straight lever arm, compared with the constant tension the car is tuned to. Because the horizontal axis is line pulled, area on this chart is energy, so the shaded area is the energy above what the tuned car needs. <span id="f3note"></span> Illustrative model: lever length L, axle 1.5 L behind the pivot at the same height, spring torque falling to half over the stroke.</figcaption>
+  </figure>
+
+  <p>The solution to this problem is to replace the lever arm with a cam shaped like a half circle. With this shape, the line always leaves the cam at 90° to the radius, so the angle never changes and neither does the moment arm.</p>
+
+  <figure class="figure">
+    <div class="frame">
+      <svg class="dia" viewBox="0 0 600 300" role="img" aria-label="A half-circle cam on its pivot with the line leaving tangentially, always at 90 degrees to the radius">
+        <defs><marker id="ah4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path class="ah" d="M0 0 L10 5 L0 10 z"/></marker></defs>
+        <path class="fb" d="M190 45 A105 105 0 0 0 190 255 Z"/>
+        <path class="k" d="M190 45 L532 45"/>
+        <circle class="solid" cx="540" cy="45" r="8"/>
+        <path class="s" d="M190 150 L190 45"/>
+        <path class="r" d="M190 61 H206 V45"/>
+        <circle class="solid" cx="190" cy="150" r="5"/>
+        <path class="a" d="M75.4 191.7 A122 122 0 0 1 75.4 108.3" marker-end="url(#ah4)"/>
+        <text class="big" x="200" y="104">R</text>
+        <text x="216" y="80">90°, always</text>
+        <text x="365" y="34" text-anchor="middle">line to axle</text>
+        <text x="200" y="172">pivot</text>
+        <text x="540" y="80" text-anchor="middle">axle</text>
+        <text x="40" y="150" text-anchor="middle">turns</text>
+        <text class="big" x="150" y="288" text-anchor="middle">half-circle cam</text>
+      </svg>
+    </div>
+    <figcaption><b>Figure 4.</b> A half-circle cam. The line unwraps from the edge and always leaves at 90° to the radius, so the moment arm stays equal to R through the whole 180° turn.</figcaption>
+  </figure>
+
+  <p>The second problem with a lever arm is Hooke's law, which states that a spring's force changes with its displacement. As the trap unwinds, its torque drops, which is another source of uneven force and therefore losses. The solution is to take the half-circle cam described above and stretch it so its radius follows the spring's torque. The math is more complicated than this description, but the idea stands.</p>
+
+  <h3>Cam equations</h3>
+  <p>Here are the equations for generating a correct cam:</p>
+  <dl class="vars">
+    <dt data-tex="\theta">θ</dt><dd>cam rotation, from 0 to π (180°)</dd>
+    <dt data-tex="\tau_0">τ₀</dt><dd>spring torque at the start of the rotation</dd>
+    <dt data-tex="k">k</dt><dd>torsion constant of the spring</dd>
+    <dt data-tex="T">T</dt><dd>line tension, held constant</dd>
+    <dt data-tex="h(\theta)">h(θ)</dt><dd>moment arm: perpendicular distance from the pivot to the line</dd>
+    <dt data-tex="h_0">h₀</dt><dd>moment arm chosen for the start of the rotation</dd>
+    <dt data-tex="S">S</dt><dd>total length of line pulled off the cam</dd>
+  </dl>
+  <div class="math">
+    <div class="eq"><span>Hooke's law (torsion spring)</span><div class="tex" data-tex="\tau(\theta) = \tau_0 - k\theta, \qquad 0 \le \theta \le \pi" data-display>τ(θ) = τ₀ − kθ</div></div>
+    <div class="eq"><span>Constant tension</span><div class="tex" data-tex="T\,h(\theta) = \tau(\theta) \;\Longrightarrow\; h(\theta) = \frac{\tau_0 - k\theta}{T}" data-display>T·h(θ) = τ(θ)</div></div>
+    <div class="eq"><span>Pick the starting size</span><div class="tex" data-tex="T = \frac{\tau_0}{h_0} \;\Longrightarrow\; h(\theta) = h_0\left(1 - \frac{k}{\tau_0}\,\theta\right)" data-display>T = τ₀ / h₀</div></div>
+    <div class="eq"><span>Cam profile</span><div class="tex" data-tex="\begin{aligned} x(\theta) &amp;= h\cos\theta - h'\sin\theta \\ y(\theta) &amp;= h\sin\theta + h'\cos\theta \end{aligned} \qquad h' = \frac{dh}{d\theta} = -\frac{k\,h_0}{\tau_0}" data-display>x = h cos θ − h′ sin θ, y = h sin θ + h′ cos θ</div></div>
+    <div class="eq"><span>Line pulled</span><div class="tex" data-tex="S = \int_0^{\pi} h\,d\theta = \pi h_0\left(1 - \frac{k\pi}{2\tau_0}\right)" data-display>S = π h₀ (1 − kπ / 2τ₀)</div></div>
+  </div>
+  <p class="note">The profile equations trace the cam edge with θ as the direction of the line's normal, measured in the cam's own frame. They assume the line leaves in a fixed direction, which holds when the axle is far from the cam compared with the cam's size. When the axle is close, the line's angle shifts as it unwinds and the profile needs a correction.</p>
+
+  <figure class="figure">
+    <div class="tool">
+      <div class="frame" style="padding:0"><div class="fig" id="f5" style="min-height:360px"><svg aria-label="Constant-tension cam profile compared with a half circle"></svg></div></div>
+      <div class="ctl">
+        <label for="rho">Spring torque at end ÷ at start</label>
+        <div class="val" id="rhoV">0.50</div>
+        <input id="rho" type="range" min="0.3" max="1" step="0.01" value="0.5">
+        <div class="out">Moment arm at end: <b id="o1"></b> of the start</div>
+        <div class="out">Line pulled: <b id="o2"></b> of the half circle's</div>
+        <button type="button" id="rhoReset">Reset to 0.50</button>
+      </div>
+    </div>
+    <div class="key"><span>Stretched cam</span><span class="dash">Half circle with the same starting radius</span></div>
+    <figcaption><b>Figure 5.</b> The stretched cam from the equations above. Dots mark where the line leaves the cam after 0°, 90° and 180° of rotation. Move the slider to see how a weaker or stronger drop in spring torque changes the shape; at 1.00 it becomes the half circle.</figcaption>
+  </figure>
+
+  <p>The final problem in cam design is inertia. The car needs additional torque at the start of its movement to build up its rotational and linear momentum. This creates a problem, because the car needs additional force to create that momentum. The solution is to stretch the cam again to match the target force.</p>
+
+  <figure class="figure">
+    <div class="frame">
+      <svg class="dia" viewBox="0 0 760 320" role="img" aria-label="Line tension over the rotation: it starts at k times F, is held briefly, fades back to F and then stays constant">
+        <path d="M90.0 82.8 L91.7 82.8 L93.4 82.8 L95.2 82.8 L96.9 82.8 L98.6 82.8 L100.3 82.8 L102.1 82.8 L103.8 82.8 L105.5 82.8 L107.2 82.8 L108.9 88.6 L110.7 94.0 L112.4 99.2 L114.1 104.2 L115.8 109.0 L117.6 113.5 L119.3 117.9 L121.0 122.1 L122.7 126.1 L124.4 129.9 L126.2 133.6 L127.9 137.2 L129.6 140.6 L131.3 143.9 L133.1 147.0 L134.8 150.1 L136.5 153.0 L138.2 155.8 L139.9 158.6 L141.7 161.2 L143.4 163.7 L145.1 166.2 L146.8 168.5 L148.6 170.8 L150.3 173.0 L152.0 175.2 L153.7 177.2 L155.4 179.2 L157.2 181.1 L158.9 183.0 L160.6 184.8 L162.3 186.5 L164.1 188.2 L165.8 189.9 L167.5 191.4 L169.2 193.0 L170.9 194.5 L172.7 195.9 L174.4 197.3 L176.1 198.6 L177.8 199.9 L179.6 201.2 L181.3 202.4 L183.0 203.6 L184.7 204.7 L186.4 205.8 L188.2 206.9 L189.9 207.9 L191.6 208.9 L193.3 209.8 L195.1 210.8 L196.8 211.7 L198.5 212.5 L200.2 213.3 L201.9 214.1 L203.7 214.9 L205.4 215.7 L207.1 216.4 L208.8 217.0 L210.6 217.7 L212.3 218.3 L214.0 218.9 L215.7 219.5 L217.4 220.1 L219.2 220.6 L220.9 221.1 L222.6 221.5 L224.3 222.0 L226.1 222.4 L227.8 222.8 L229.5 223.2 L231.2 223.5 L232.9 223.9 L234.7 224.2 L236.4 224.5 L238.1 224.7 L239.8 225.0 L241.6 225.2 L243.3 225.4 L245.0 225.6 L246.7 225.7 L248.4 225.8 L250.2 225.9 L251.9 226.0 L253.6 226.1 L255.3 226.1 L257.1 226.2 L258.8 226.2 L260.5 226.2 L262.2 226.2 L263.9 226.2 L265.7 226.2 L267.4 226.2 L269.1 226.2 L270.8 226.2 L272.6 226.2 L274.3 226.2 L276.0 226.2 L277.7 226.2 L279.4 226.2 L281.2 226.2 L282.9 226.2 L284.6 226.2 L286.3 226.2 L288.1 226.2 L289.8 226.2 L291.5 226.2 L293.2 226.2 L294.9 226.2 L296.7 226.2 L298.4 226.2 L300.1 226.2 L301.8 226.2 L303.6 226.2 L305.3 226.2 L307.0 226.2 L308.7 226.2 L310.4 226.2 L312.2 226.2 L313.9 226.2 L315.6 226.2 L317.3 226.2 L319.1 226.2 L320.8 226.2 L322.5 226.2 L324.2 226.2 L325.9 226.2 L327.7 226.2 L329.4 226.2 L331.1 226.2 L332.8 226.2 L334.6 226.2 L336.3 226.2 L338.0 226.2 L339.7 226.2 L341.4 226.2 L343.2 226.2 L344.9 226.2 L346.6 226.2 L348.3 226.2 L350.1 226.2 L351.8 226.2 L353.5 226.2 L355.2 226.2 L356.9 226.2 L358.7 226.2 L360.4 226.2 L362.1 226.2 L363.8 226.2 L365.6 226.2 L367.3 226.2 L369.0 226.2 L370.7 226.2 L372.4 226.2 L374.2 226.2 L375.9 226.2 L377.6 226.2 L379.3 226.2 L381.1 226.2 L382.8 226.2 L384.5 226.2 L386.2 226.2 L387.9 226.2 L389.7 226.2 L391.4 226.2 L393.1 226.2 L394.8 226.2 L396.6 226.2 L398.3 226.2 L400.0 226.2 L401.7 226.2 L403.4 226.2 L405.2 226.2 L406.9 226.2 L408.6 226.2 L410.3 226.2 L412.1 226.2 L413.8 226.2 L415.5 226.2 L417.2 226.2 L418.9 226.2 L420.7 226.2 L422.4 226.2 L424.1 226.2 L425.8 226.2 L427.6 226.2 L429.3 226.2 L431.0 226.2 L432.7 226.2 L434.4 226.2 L436.2 226.2 L437.9 226.2 L439.6 226.2 L441.3 226.2 L443.1 226.2 L444.8 226.2 L446.5 226.2 L448.2 226.2 L449.9 226.2 L451.7 226.2 L453.4 226.2 L455.1 226.2 L456.8 226.2 L458.6 226.2 L460.3 226.2 L462.0 226.2 L463.7 226.2 L465.4 226.2 L467.2 226.2 L468.9 226.2 L470.6 226.2 L472.3 226.2 L474.1 226.2 L475.8 226.2 L477.5 226.2 L479.2 226.2 L480.9 226.2 L482.7 226.2 L484.4 226.2 L486.1 226.2 L487.8 226.2 L489.6 226.2 L491.3 226.2 L493.0 226.2 L494.7 226.2 L496.4 226.2 L498.2 226.2 L499.9 226.2 L501.6 226.2 L503.3 226.2 L505.1 226.2 L506.8 226.2 L508.5 226.2 L510.2 226.2 L511.9 226.2 L513.7 226.2 L515.4 226.2 L517.1 226.2 L518.8 226.2 L520.6 226.2 L522.3 226.2 L524.0 226.2 L525.7 226.2 L527.4 226.2 L529.2 226.2 L530.9 226.2 L532.6 226.2 L534.3 226.2 L536.1 226.2 L537.8 226.2 L539.5 226.2 L541.2 226.2 L542.9 226.2 L544.7 226.2 L546.4 226.2 L548.1 226.2 L549.8 226.2 L551.6 226.2 L553.3 226.2 L555.0 226.2 L556.7 226.2 L558.4 226.2 L560.2 226.2 L561.9 226.2 L563.6 226.2 L565.3 226.2 L567.1 226.2 L568.8 226.2 L570.5 226.2 L572.2 226.2 L573.9 226.2 L575.7 226.2 L577.4 226.2 L579.1 226.2 L580.8 226.2 L582.6 226.2 L584.3 226.2 L586.0 226.2 L587.7 226.2 L589.4 226.2 L591.2 226.2 L592.9 226.2 L594.6 226.2 L596.3 226.2 L598.1 226.2 L599.8 226.2 L601.5 226.2 L603.2 226.2 L604.9 226.2 L606.7 226.2 L608.4 226.2 L610.1 226.2 L611.8 226.2 L613.6 226.2 L615.3 226.2 L617.0 226.2 L618.7 226.2 L620.4 226.2 L622.2 226.2 L623.9 226.2 L625.6 226.2 L627.3 226.2 L629.1 226.2 L630.8 226.2 L632.5 226.2 L634.2 226.2 L635.9 226.2 L637.7 226.2 L639.4 226.2 L641.1 226.2 L642.8 226.2 L644.6 226.2 L646.3 226.2 L648.0 226.2 L649.7 226.2 L651.4 226.2 L653.2 226.2 L654.9 226.2 L656.6 226.2 L658.3 226.2 L660.1 226.2 L661.8 226.2 L663.5 226.2 L665.2 226.2 L666.9 226.2 L668.7 226.2 L670.4 226.2 L672.1 226.2 L673.8 226.2 L675.6 226.2 L677.3 226.2 L679.0 226.2 L680.7 226.2 L682.4 226.2 L684.2 226.2 L685.9 226.2 L687.6 226.2 L689.3 226.2 L691.1 226.2 L692.8 226.2 L694.5 226.2 L696.2 226.2 L697.9 226.2 L699.7 226.2 L701.4 226.2 L703.1 226.2 L704.8 226.2 L706.6 226.2 L708.3 226.2 L710.0 226.2 L710.0 226.2 L90.0 226.2 Z" fill="color-mix(in srgb,var(--red) 22%,transparent)"/>
+        <line class="sk" x1="90.0" y1="226.2" x2="710.0" y2="226.2"/>
+        <path class="b" d="M90.0 82.8 L91.7 82.8 L93.4 82.8 L95.2 82.8 L96.9 82.8 L98.6 82.8 L100.3 82.8 L102.1 82.8 L103.8 82.8 L105.5 82.8 L107.2 82.8 L108.9 88.6 L110.7 94.0 L112.4 99.2 L114.1 104.2 L115.8 109.0 L117.6 113.5 L119.3 117.9 L121.0 122.1 L122.7 126.1 L124.4 129.9 L126.2 133.6 L127.9 137.2 L129.6 140.6 L131.3 143.9 L133.1 147.0 L134.8 150.1 L136.5 153.0 L138.2 155.8 L139.9 158.6 L141.7 161.2 L143.4 163.7 L145.1 166.2 L146.8 168.5 L148.6 170.8 L150.3 173.0 L152.0 175.2 L153.7 177.2 L155.4 179.2 L157.2 181.1 L158.9 183.0 L160.6 184.8 L162.3 186.5 L164.1 188.2 L165.8 189.9 L167.5 191.4 L169.2 193.0 L170.9 194.5 L172.7 195.9 L174.4 197.3 L176.1 198.6 L177.8 199.9 L179.6 201.2 L181.3 202.4 L183.0 203.6 L184.7 204.7 L186.4 205.8 L188.2 206.9 L189.9 207.9 L191.6 208.9 L193.3 209.8 L195.1 210.8 L196.8 211.7 L198.5 212.5 L200.2 213.3 L201.9 214.1 L203.7 214.9 L205.4 215.7 L207.1 216.4 L208.8 217.0 L210.6 217.7 L212.3 218.3 L214.0 218.9 L215.7 219.5 L217.4 220.1 L219.2 220.6 L220.9 221.1 L222.6 221.5 L224.3 222.0 L226.1 222.4 L227.8 222.8 L229.5 223.2 L231.2 223.5 L232.9 223.9 L234.7 224.2 L236.4 224.5 L238.1 224.7 L239.8 225.0 L241.6 225.2 L243.3 225.4 L245.0 225.6 L246.7 225.7 L248.4 225.8 L250.2 225.9 L251.9 226.0 L253.6 226.1 L255.3 226.1 L257.1 226.2 L258.8 226.2 L260.5 226.2 L262.2 226.2 L263.9 226.2 L265.7 226.2 L267.4 226.2 L269.1 226.2 L270.8 226.2 L272.6 226.2 L274.3 226.2 L276.0 226.2 L277.7 226.2 L279.4 226.2 L281.2 226.2 L282.9 226.2 L284.6 226.2 L286.3 226.2 L288.1 226.2 L289.8 226.2 L291.5 226.2 L293.2 226.2 L294.9 226.2 L296.7 226.2 L298.4 226.2 L300.1 226.2 L301.8 226.2 L303.6 226.2 L305.3 226.2 L307.0 226.2 L308.7 226.2 L310.4 226.2 L312.2 226.2 L313.9 226.2 L315.6 226.2 L317.3 226.2 L319.1 226.2 L320.8 226.2 L322.5 226.2 L324.2 226.2 L325.9 226.2 L327.7 226.2 L329.4 226.2 L331.1 226.2 L332.8 226.2 L334.6 226.2 L336.3 226.2 L338.0 226.2 L339.7 226.2 L341.4 226.2 L343.2 226.2 L344.9 226.2 L346.6 226.2 L348.3 226.2 L350.1 226.2 L351.8 226.2 L353.5 226.2 L355.2 226.2 L356.9 226.2 L358.7 226.2 L360.4 226.2 L362.1 226.2 L363.8 226.2 L365.6 226.2 L367.3 226.2 L369.0 226.2 L370.7 226.2 L372.4 226.2 L374.2 226.2 L375.9 226.2 L377.6 226.2 L379.3 226.2 L381.1 226.2 L382.8 226.2 L384.5 226.2 L386.2 226.2 L387.9 226.2 L389.7 226.2 L391.4 226.2 L393.1 226.2 L394.8 226.2 L396.6 226.2 L398.3 226.2 L400.0 226.2 L401.7 226.2 L403.4 226.2 L405.2 226.2 L406.9 226.2 L408.6 226.2 L410.3 226.2 L412.1 226.2 L413.8 226.2 L415.5 226.2 L417.2 226.2 L418.9 226.2 L420.7 226.2 L422.4 226.2 L424.1 226.2 L425.8 226.2 L427.6 226.2 L429.3 226.2 L431.0 226.2 L432.7 226.2 L434.4 226.2 L436.2 226.2 L437.9 226.2 L439.6 226.2 L441.3 226.2 L443.1 226.2 L444.8 226.2 L446.5 226.2 L448.2 226.2 L449.9 226.2 L451.7 226.2 L453.4 226.2 L455.1 226.2 L456.8 226.2 L458.6 226.2 L460.3 226.2 L462.0 226.2 L463.7 226.2 L465.4 226.2 L467.2 226.2 L468.9 226.2 L470.6 226.2 L472.3 226.2 L474.1 226.2 L475.8 226.2 L477.5 226.2 L479.2 226.2 L480.9 226.2 L482.7 226.2 L484.4 226.2 L486.1 226.2 L487.8 226.2 L489.6 226.2 L491.3 226.2 L493.0 226.2 L494.7 226.2 L496.4 226.2 L498.2 226.2 L499.9 226.2 L501.6 226.2 L503.3 226.2 L505.1 226.2 L506.8 226.2 L508.5 226.2 L510.2 226.2 L511.9 226.2 L513.7 226.2 L515.4 226.2 L517.1 226.2 L518.8 226.2 L520.6 226.2 L522.3 226.2 L524.0 226.2 L525.7 226.2 L527.4 226.2 L529.2 226.2 L530.9 226.2 L532.6 226.2 L534.3 226.2 L536.1 226.2 L537.8 226.2 L539.5 226.2 L541.2 226.2 L542.9 226.2 L544.7 226.2 L546.4 226.2 L548.1 226.2 L549.8 226.2 L551.6 226.2 L553.3 226.2 L555.0 226.2 L556.7 226.2 L558.4 226.2 L560.2 226.2 L561.9 226.2 L563.6 226.2 L565.3 226.2 L567.1 226.2 L568.8 226.2 L570.5 226.2 L572.2 226.2 L573.9 226.2 L575.7 226.2 L577.4 226.2 L579.1 226.2 L580.8 226.2 L582.6 226.2 L584.3 226.2 L586.0 226.2 L587.7 226.2 L589.4 226.2 L591.2 226.2 L592.9 226.2 L594.6 226.2 L596.3 226.2 L598.1 226.2 L599.8 226.2 L601.5 226.2 L603.2 226.2 L604.9 226.2 L606.7 226.2 L608.4 226.2 L610.1 226.2 L611.8 226.2 L613.6 226.2 L615.3 226.2 L617.0 226.2 L618.7 226.2 L620.4 226.2 L622.2 226.2 L623.9 226.2 L625.6 226.2 L627.3 226.2 L629.1 226.2 L630.8 226.2 L632.5 226.2 L634.2 226.2 L635.9 226.2 L637.7 226.2 L639.4 226.2 L641.1 226.2 L642.8 226.2 L644.6 226.2 L646.3 226.2 L648.0 226.2 L649.7 226.2 L651.4 226.2 L653.2 226.2 L654.9 226.2 L656.6 226.2 L658.3 226.2 L660.1 226.2 L661.8 226.2 L663.5 226.2 L665.2 226.2 L666.9 226.2 L668.7 226.2 L670.4 226.2 L672.1 226.2 L673.8 226.2 L675.6 226.2 L677.3 226.2 L679.0 226.2 L680.7 226.2 L682.4 226.2 L684.2 226.2 L685.9 226.2 L687.6 226.2 L689.3 226.2 L691.1 226.2 L692.8 226.2 L694.5 226.2 L696.2 226.2 L697.9 226.2 L699.7 226.2 L701.4 226.2 L703.1 226.2 L704.8 226.2 L706.6 226.2 L708.3 226.2 L710.0 226.2"/>
+        <line class="l" style="stroke-width:1.5" x1="90.0" y1="262.0" x2="710.0" y2="262.0"/>
+        <line class="l" style="stroke-width:1.5" x1="90.0" y1="262.0" x2="90.0" y2="47.0"/>
+        <line class="t" x1="90.0" y1="262.0" x2="90.0" y2="268.0"/><text x="90.0" y="286.0" text-anchor="middle">0°</text><line class="t" x1="193.3" y1="262.0" x2="193.3" y2="268.0"/><text x="193.3" y="286.0" text-anchor="middle">30°</text><line class="t" x1="296.7" y1="262.0" x2="296.7" y2="268.0"/><text x="296.7" y="286.0" text-anchor="middle">60°</text><line class="t" x1="400.0" y1="262.0" x2="400.0" y2="268.0"/><text x="400.0" y="286.0" text-anchor="middle">90°</text><line class="t" x1="503.3" y1="262.0" x2="503.3" y2="268.0"/><text x="503.3" y="286.0" text-anchor="middle">120°</text><line class="t" x1="606.7" y1="262.0" x2="606.7" y2="268.0"/><text x="606.7" y="286.0" text-anchor="middle">150°</text><line class="t" x1="710.0" y1="262.0" x2="710.0" y2="268.0"/><text x="710.0" y="286.0" text-anchor="middle">180°</text>
+        <text class="big" x="80.0" y="88.8" text-anchor="end">k × F</text>
+        <text class="big" x="80.0" y="232.2" text-anchor="end">F</text>
+        <circle cx="107.2" cy="82.8" r="5" fill="var(--red)"/>
+        <circle cx="258.1" cy="226.2" r="5" fill="var(--red)"/>
+        <text class="big" x="121.2" y="72.8">k × F held to start the car moving</text>
+        <path class="t" d="M193.3 176.0 L145.1 176.0"/>
+        <text x="196.8" y="181.0">extra force for momentum</text>
+        <text x="268.1" y="252.2">back to F</text>
+        <text x="710.0" y="214.2" text-anchor="end">constant tension F for the rest of the turn</text>
+        <text x="400.0" y="314" text-anchor="middle">rotation from the start</text>
+      </svg>
+    </div>
+    <figcaption><b>Figure 6.</b> The target force for the stretched cam. The line starts at k × F to get the car moving, holds it briefly, then fades back to F and stays constant; the shaded area is the extra force at the start. Example: k = 1.2 held for 5°, back to F at 48.8°, from my cam designer's test case.</figcaption>
+  </figure>
+
+  <div class="credit">
+    <p>For the idea of the stretched cam, I must give credit to Dirk, the current world record holder, though I believe his cams are a little different from mine. His webpage: <a href="https://dirksmodellbauseite2.jimdofree.com/mausefallenautos/">dirksmodellbauseite2.jimdofree.com/mausefallenautos</a></p>
+  </div>
+</template>
+
+<div id="view-calculator" hidden>
+  <section class="calcv">
+    <div class="wrap">
+      <h2>Calculation Tools</h2>
+      <p class="lead">These three tools size the drive of the car. The <b>cam designer</b> turns the spring's torque into a constant-tension cam profile and exports it for CAD. The <b>run tuner</b> takes one measured run and predicts how long a longer run will take, or how far the car could go in a set time, and how much the drive force at the wheel drops as a result. The <b>distance calculator</b> works out how far one run carries the car from the cam's line length, the axle, the reduction and the wheel size, and can send that distance to the run tuner as a target.</p>
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Tool">
+          <button type="button" id="pick-cam" aria-pressed="true">Cam designer</button>
+          <button type="button" id="pick-run" aria-pressed="false">Run tuner</button>
+          <button type="button" id="pick-dist" aria-pressed="false">Distance calculator</button>
+        </div>
+      </div>
+
+      <div id="tool-cam">
+        <div class="calc">
+          <form class="form" id="camForm" novalidate>
+            <h4>Cam and spring</h4>
+            <div class="field"><label for="cd-L">Axle distance</label><input id="cd-L" inputmode="decimal" autocomplete="off"><div class="hint">Distance from the cam's axis of rotation to the axle the line runs to.</div></div>
+            <p class="cap" style="margin:0">Spring torque over the 180° it is wound: beginning = least wound (lower), ending = fully wound (higher).</p>
+            <div class="field"><label for="cd-tl">Beginning spring torque</label><input id="cd-tl" inputmode="decimal" autocomplete="off"><div class="hint">Least wound. The cam finishes its turn here.</div></div>
+            <div class="field"><label for="cd-th">Ending spring torque</label><input id="cd-th" inputmode="decimal" autocomplete="off"><div class="hint">Fully wound. The cam starts its turn here.</div></div>
+            <h4>Line tension</h4>
+            <div class="field"><label for="cd-F">Target tension F</label><input id="cd-F" inputmode="decimal" autocomplete="off"><div class="hint" id="cd-Fhint">Must be more than the minimum workable tension.</div><button type="button" class="btn link" id="cd-Fmin" style="margin-top:8px">Use the lowest tension that works</button></div>
+            <div class="field"><label for="cd-k">Force multiplier at the start</label><input id="cd-k" inputmode="decimal" autocomplete="off"><div class="hint">k × F at the start to overcome static friction and inertia. 1 means no boost.</div></div>
+            <div class="field"><label for="cd-R">Multiplier range (degrees)</label><input id="cd-R" inputmode="decimal" autocomplete="off"><div class="hint">How long k × F is held before it fades back to F. 0 fades right away.</div></div>
+            <h4>Output</h4>
+            <div class="field"><label for="cd-n">Points along the surface</label><input id="cd-n" inputmode="numeric" autocomplete="off"></div>
+            <label class="check"><input type="checkbox" id="cd-close" checked> Close the profile back to the pivot</label>
+            <div class="field"><label for="cd-name">File name</label><input id="cd-name" autocomplete="off"></div>
+            <p class="cap" style="margin:0">Units must be consistent: torque = force unit × length unit. The cam comes out in the length unit of the axle distance.</p>
+          </form>
+          <div class="res" aria-live="polite">
+            <div class="charts" style="margin-top:0">
+              <div class="chart"><h4>Cam profile</h4><div class="frame" style="padding:0"><div class="fig" style="min-height:330px"><svg id="camP" aria-label="Cam profile at the start of its turn"></svg></div></div></div>
+              <div class="chart"><h4>Line tension over the rotation</h4><div class="frame" style="padding:0"><div class="fig" style="min-height:330px"><svg id="camT" aria-label="Line tension against spring rotation"></svg></div></div></div>
+            </div>
+            <div id="camOut"></div>
+            <p class="status" id="camStatus"></p>
+            <div class="actions" id="camDlRow" hidden>
+              <button type="button" class="btn primary" id="camDlDxf">Download DXF</button>
+              <button type="button" class="btn" id="camDlXyz">Download XYZ</button>
+              <button type="button" class="btn" id="camDlBoost" hidden>Download boost XYZ</button>
+              <button type="button" class="btn" id="camDlSum">Download summary</button>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" id="camCpDxf">Copy DXF</button>
+              <button type="button" class="btn" id="camCpXyz">Copy XYZ</button>
+              <button type="button" class="btn link" id="camUse">Use line pulled as cam length in the distance calculator</button>
+              <button type="button" class="btn link" id="camReset">Clear all</button>
+              <span class="toast" id="camToast"></span>
+            </div>
+            <p class="status fine">Files are in the start orientation: pivot at (0, 0), axle at (L, 0) to the right. The DXF holds the whole profile as one polyline (plain surface, flat and boost surface), the optional closing lines to the pivot, a point at the pivot and a point on layer LINE_ANCHOR at the string connection point. The XYZ file is the plain F-surface (x y z, z = 0); the boost XYZ file holds the boost surface when the multiplier range is above 0, and the flat between them is a straight line you draw yourself. Pages can only save certain file types, so the DXF downloads ending in <b>.dxf.txt</b>; remove the .txt before opening it in CAD, or copy it into a new .dxf file.</p>
+          </div>
+        </div>
+        <details class="help">
+          <summary>Details</summary>
+          <p>A mousetrap spring turns a cam 180°. A thin line is fixed to the cam, wraps onto it as it turns, and runs in a straight line to an axle. The cam's axis of rotation is at the origin and the axle is at (L, 0). The cam is shaped so the line tension stays at the target F for the whole turn, with an optional boost at the start. It assumes an ideal thin line, no friction and a spring whose torque changes linearly with angle.</p>
+          <h5>Spring torque</h5>
+          <p>t is the spring angle in radians: t = π at the start of the cam's turn and t = 0 at the end.</p>
+          <div class="math"><div class="tex" data-tex="\tau(t) = M t + B, \qquad B = \tau_{\text{low}}, \qquad M = \frac{\tau_{\text{high}} - \tau_{\text{low}}}{\pi}" data-display>τ(t) = M t + B</div></div>
+          <h5>Constant-tension cam</h5>
+          <p>For a tension T (F normally, k × F on the boost surface), each angle needs a moment arm p. Each angle then gives one straight line that passes through the axle at distance p from the pivot, and the cam is the envelope of all those lines.</p>
+          <div class="math">
+            <div class="eq"><span>Moment arm</span><div class="tex" data-tex="p(t) = \frac{\tau(t)}{T}, \qquad p' = \frac{M}{T}" data-display>p = τ / T</div></div>
+            <div class="eq"><span>Line from the axle</span><div class="tex" data-tex="g = \sqrt{L^2 - p^2}, \qquad n = t - \frac{\pi}{2} + \arccos\frac{p}{L}" data-display>g = √(L² − p²), n = t − π/2 + arccos(p/L)</div></div>
+            <div class="eq"><span>Touch point</span><div class="tex" data-tex="w = \frac{p'\,g}{g - p'}" data-display>w = p′g / (g − p′)</div></div>
+            <div class="eq"><span>Surface point</span><div class="tex" data-tex="\begin{aligned} x &amp;= p\cos n - w\sin n \\ y &amp;= p\sin n + w\cos n \end{aligned}" data-display>x = p cos n − w sin n, y = p sin n + w cos n</div></div>
+            <div class="eq"><span>Polar form</span><div class="tex" data-tex="r = \sqrt{p^2 + w^2}, \qquad \theta = n + \arctan\frac{w}{p}" data-display>r = √(p² + w²), θ = n + arctan(w/p)</div></div>
+          </div>
+          <p>No closed-form r(θ) exists because θ(t) can't be inverted; the parametric pair is the exact answer.</p>
+          <h5>Minimum workable tension</h5>
+          <p>The envelope only exists if g &gt; p′ at every angle, that is p² + p′² &lt; L², so F must be more than</p>
+          <div class="math"><div class="tex" data-tex="F_{\min} = \max_{t}\frac{\sqrt{\tau(t)^2 + M^2}}{L} = \frac{\sqrt{\tau_{\text{high}}^2 + M^2}}{L}" data-display>F min = √(τ high² + M²) / L</div></div>
+          <h5>Start boost</h5>
+          <p>A wrapped line can't drop its tension instantly, so after the boost the tension fades from k × F to F. The boost surface is the cam built with T = k × F, held for the multiplier range R. At the end of the hold the line lies along one straight line that cuts across the plain cam; where the plain surface crosses that line is the corner K. The finished profile runs: plain F-surface up to K, a straight flat from K to the boost surface, then the boost surface to the line anchor. While the line pivots on K the tension falls from k × F to F, never below F, which is the shortest possible fade. With R = 0 there is no boost surface or flat and the line is fixed at the corner. With R of 180° or more the whole cam is built at k × F.</p>
+          <h5>Orientation and check</h5>
+          <p>Everything is computed with the cam halfway through its turn, then shown at the start of its turn (a quarter turn clockwise). In that view the cam turns counter-clockwise through 180° as the spring unwinds. Line pulled is the integral of the moment arm over the turn, equal to the spring work divided by the tension. The check rotates the finished profile through the turn, finds the line from the axle that just touches it, and compares torque ÷ perpendicular distance with the design tension.</p>
+        </details>
+      </div>
+
+      <div id="tool-run" hidden>
+        <div class="calc">
+          <form class="form" id="runForm" novalidate>
+            <h4>Current run</h4>
+            <p class="cap">From a measured run. The car is assumed to stop when the string runs out (no coasting). Times can be typed as m:ss (30:00), h:mm:ss or plain seconds.</p>
+            <div class="field"><label for="re-d0">Distance (m)</label><input id="re-d0" inputmode="decimal" autocomplete="off"><div class="hint">How far the car went on the measured run, in meters.</div></div>
+            <div class="field"><label for="re-t0">Time (m:ss)</label><input id="re-t0" autocomplete="off"><div class="hint">How long the measured run took: m:ss, h:mm:ss or seconds.</div></div>
+            <h4>Target</h4>
+            <div>
+              <div class="seg sm" role="group" aria-label="Target type"><button type="button" id="mode-d" aria-pressed="true">Distance</button><button type="button" id="mode-t" aria-pressed="false">Time</button></div>
+              <div class="hint" style="font-size:13px;color:var(--mute);margin-top:6px">Choose whether you give a target distance or a target run time.</div>
+            </div>
+            <div class="field" id="f-dt"><label for="re-dt">Target distance (m)</label><input id="re-dt" inputmode="decimal" autocomplete="off"><div class="hint">The distance you want the car to reach.</div></div>
+            <div class="field" id="f-tt" hidden><label for="re-tt">Target time (m:ss)</label><input id="re-tt" autocomplete="off"><div class="hint">The run time you want: m:ss, h:mm:ss or seconds.</div></div>
+            <h4>Losses (optional)</h4>
+            <p class="cap">Extra losses the new car will have compared with the current one. Use a negative number for an improvement (for example −10 for 10% less loss).</p>
+            <div class="field"><label for="re-p">Additional losses (%)</label><input id="re-p" inputmode="decimal" autocomplete="off"><div class="hint">Percent more (or, if negative, less) loss than the current car.</div></div>
+          </form>
+          <div class="res" aria-live="polite">
+            <div id="runOut"></div>
+            <p class="status" id="runStatus"></p>
+            <div class="actions">
+              <button type="button" class="btn" id="runCopy">Copy results</button>
+              <button type="button" class="btn link" id="runReset">Clear all</button>
+              <span class="toast" id="runToast"></span>
+            </div>
+          </div>
+        </div>
+        <div class="charts">
+          <div class="chart"><h4>Run time vs. distance</h4><div class="frame" style="padding:0"><div class="fig"><svg id="runC1" aria-label="Run time against run distance"></svg></div></div></div>
+          <div class="chart"><h4>Average speed vs. distance</h4><div class="frame" style="padding:0"><div class="fig"><svg id="runC2" aria-label="Average speed against run distance"></svg></div></div></div>
+        </div>
+        <details class="help">
+          <summary>Details</summary>
+          <p>Estimates how long a longer run will take, or how far the car could go in a chosen time, from one measured run. Use it to judge whether bigger wheels or a bigger cam are worth it.</p>
+          <h5>What it assumes</h5>
+          <p>The car is driven by the spring for the whole run and stops when the string runs out, so all of the spring's energy goes into losses. The new car uses the same spring energy, with the wheels, cam, axle or reduction changed so the string lasts for the target distance.</p>
+          <h5>Speed-dependent losses</h5>
+          <p>If the loss force grows with speed (<span data-tex="F = c\,v">F = c·v</span>), the energy lost over a run is <span data-tex="E = c\,v\,d">E = c·v·d</span>. Using <span data-tex="v = d/t">v = d / t</span> gives <span data-tex="t = c\,d^2/E">t = c·d² / E</span>, so the new run time is</p>
+          <div class="math"><div class="tex" data-tex="t_{\text{new}} = t\left(\frac{d_{\text{target}}}{d}\right)^{2}\left(1 + \frac{p}{100}\right)" data-display>t new = t × (d target ÷ d)² × (1 + p ÷ 100)</div></div>
+          <p>With the same energy, going twice as far means averaging half the speed, so the run takes four times as long. Extra losses (p, in percent) add the same percentage to the time; a negative p for an improvement shortens it.</p>
+          <h5>Target time instead of target distance</h5>
+          <p>Solving the same relation for distance gives how far the car could go in a chosen run time:</p>
+          <div class="math"><div class="tex" data-tex="d_{\text{new}} = d\sqrt{\frac{T_{\text{target}}}{t\left(1 + \frac{p}{100}\right)}}" data-display>d new = d × √( T target ÷ ( t × (1 + p ÷ 100) ) )</div></div>
+          <h5>Sizing the drive</h5>
+          <p>With no coasting, the distance of one run is set by the drive: how much line the cam pulls in, the axle it wraps on, the reduction and the wheel size. To reach the target, the drive has to cover more ground per turn of the spring by the size factor shown, for example 1.5× larger wheels, or the same change made with the cam, axle or reduction. The distance calculator works this out from the drive dimensions.</p>
+          <p>The spring's energy is spread over the longer run, so the drive force at the wheel drops by the same factor:</p>
+          <div class="math"><div class="tex" data-tex="F_{\text{new}} = F\,\frac{d}{d_{\text{target}}}" data-display>F new = F × d ÷ d target</div></div>
+          <p>This is what limits how far you can push it. If the car's fixed friction (bearings, gear mesh, rolling) is more than the reduced force, it will not start or will stall partway, which the run-time estimate cannot show.</p>
+          <h5>Settings</h5>
+          <dl>
+            <dt>Distance</dt><dd>How far the car went on the measured run, in meters.</dd>
+            <dt>Time</dt><dd>How long the measured run took. Type m:ss (30:00), h:mm:ss (1:05:00) or plain seconds (1800).</dd>
+            <dt>Target</dt><dd>Choose Distance to get a run time, or Time to get a distance.</dd>
+            <dt>Additional losses</dt><dd>Percent more loss the new car will have than the current one. Use a negative number for less loss.</dd>
+          </dl>
+          <h5>Limits</h5>
+          <ul>
+            <li>Real cars have a mix of fixed friction and speed-dependent losses. If the drive force falls below the fixed friction, the car stalls; this calculator cannot detect that.</li>
+            <li>Any coasting after the string runs out is ignored.</li>
+            <li>The estimate is only as good as the measured distance and time. Average a few runs if you can.</li>
+          </ul>
+        </details>
+      </div>
+
+      <div id="tool-dist" hidden>
+        <div class="calc">
+          <form class="form" id="distForm" novalidate>
+            <h4>Units</h4>
+            <div>
+              <div class="seg sm" role="group" aria-label="Units"><button type="button" id="unit-mm" aria-pressed="true">mm</button><button type="button" id="unit-in" aria-pressed="false">in</button></div>
+              <div class="hint" style="font-size:13px;color:var(--mute);margin-top:6px">Used for the cam length and all diameters. Switching converts the numbers already typed in. Distance is shown in meters and feet.</div>
+            </div>
+            <h4>Cam and axle</h4>
+            <div class="field"><label for="dc-camL">Cam length (<span class="u">mm</span>)</label><input id="dc-camL" inputmode="decimal" autocomplete="off"><div class="hint">Length of line the cam pulls in over its full rotation.</div></div>
+            <div class="field"><label for="dc-axD">Driven axle diameter (<span class="u">mm</span>)</label><input id="dc-axD" inputmode="decimal" autocomplete="off"><div class="hint">Diameter of the axle the line wraps around.</div></div>
+            <h4>Drive and wheels</h4>
+            <div class="field"><label for="dc-red">Reduction ratio</label><input id="dc-red" inputmode="decimal" autocomplete="off"><div class="hint">Wheel turns per turn of the driven axle.</div></div>
+            <div class="field"><label for="dc-whD">Wheel diameter (<span class="u">mm</span>)</label><input id="dc-whD" inputmode="decimal" autocomplete="off"><div class="hint">Outside diameter of the drive wheels.</div></div>
+          </form>
+          <div class="res" aria-live="polite">
+            <div id="distOut"></div>
+            <p class="status" id="distStatus"></p>
+            <div class="actions">
+              <button type="button" class="btn primary" id="distUse">Use as target distance in the run tuner</button>
+              <button type="button" class="btn" id="distCopy">Copy results</button>
+              <button type="button" class="btn link" id="distReset">Clear all</button>
+              <span class="toast" id="distToast"></span>
+            </div>
+          </div>
+        </div>
+        <div class="charts">
+          <div class="chart"><h4>Distance vs. wheel diameter</h4><div class="frame" style="padding:0"><div class="fig"><svg id="distC1" aria-label="Distance per run against wheel diameter"></svg></div></div></div>
+          <div class="chart"><h4>Distance vs. driven axle diameter</h4><div class="frame" style="padding:0"><div class="fig"><svg id="distC2" aria-label="Distance per run against driven axle diameter"></svg></div></div></div>
+        </div>
+        <details class="help">
+          <summary>Details</summary>
+          <p>Works out how far one run carries the car from the drive dimensions, assuming the car keeps running until the cam has pulled in all of its line (no coasting, no wheel slip).</p>
+          <h5>Turns of the driven axle</h5>
+          <p>Each turn of the driven axle takes up one circumference of line:</p>
+          <div class="math"><div class="tex" data-tex="N_{\text{axle}} = \frac{L_{\text{cam}}}{\pi\,d_{\text{axle}}}" data-display>N axle = L cam ÷ (π × d axle)</div></div>
+          <h5>Turns of the wheel</h5>
+          <div class="math"><div class="tex" data-tex="N_{\text{wheel}} = N_{\text{axle}}\,R" data-display>N wheel = N axle × R</div></div>
+          <p>R is the reduction: wheel turns per driven-axle turn, from gears, cord drives or belt drives.</p>
+          <h5>Distance per run</h5>
+          <div class="math"><div class="tex" data-tex="d = N_{\text{wheel}}\,\pi D_{\text{wheel}} = \frac{L_{\text{cam}}\,R\,D_{\text{wheel}}}{d_{\text{axle}}}" data-display>d = L cam × R × D wheel ÷ d axle</div></div>
+          <p>Distance grows in direct proportion to the cam length, the reduction and the wheel diameter, and in inverse proportion to the axle diameter. A smaller axle gains distance quickly, as the axle chart shows.</p>
+          <h5>Settings</h5>
+          <dl>
+            <dt>Cam length</dt><dd>Length of line the cam pulls in over its full rotation (the line pulled in over the 180°).</dd>
+            <dt>Reduction ratio</dt><dd>Wheel turns per turn of the driven axle, from gears, cord drives or belt drives. For a 1:111 gearbox enter 111; enter 1 if the wheels are on the driven axle.</dd>
+            <dt>Use as target distance</dt><dd>Copies this distance into the run tuner's target distance and switches to it, so you can see the run time and the drive force left.</dd>
+          </dl>
+          <h5>Limits</h5>
+          <ul>
+            <li>This is how far the drive geometry carries the car. Whether the spring has enough force to turn it the whole way depends on friction; the drive force at the wheel falls as the distance per run grows.</li>
+            <li>The line's own thickness is ignored. If it winds over itself in several layers, the wrap diameter grows as it winds and the real distance is shorter.</li>
+            <li>Wheel slip and tire squish are ignored.</li>
+          </ul>
+        </details>
+      </div>
+
+      <div class="log"><h4>Change log</h4><ul><li><time datetime="2026-12-10">Dec 10, 2026</time><span>Added the cam designer, run tuner and distance calculator.</span></li><li><time datetime="2026-12-11">Dec 11, 2026</time><span>Inputs now start empty, with example values shown as hints.</span></li></ul></div>
+    </div>
+  </section>
+</div>
+
+<footer class="foot"><div class="wrap">Mousetrap Car Project · build log and design tools</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+  /* Charts snap to the 24 px backdrop grid of their frame, so the drawn ticks sit on its lines */
+  const G = 24;
+  const gridOff = svg => { const fr = svg.closest(".frame"); if (!fr) return [0, 0]; const a = fr.getBoundingClientRect(), b = svg.getBoundingClientRect(); return [b.left - a.left - 1, b.top - a.top - 1]; };
+  const stepsFrom = raw => { const out = []; let q = Math.pow(10, Math.floor(Math.log10(raw)) - 1); for (let i = 0; i < 8; i++) { for (const f of [1, 2, 2.5, 5]) out.push(f*q); q *= 10; } return out.filter(v => v >= raw*0.999); };
+  const snapAxis = (lo, hi, avail, target, list) => {
+    const range = Math.max(hi - lo, 1e-12), cands = (list || stepsFrom(range/Math.max(1, target*2))).slice(0, 10);
+    let best = null;
+    for (const st of cands) {
+      const l = Math.floor(lo/st + 1e-9)*st, n = Math.max(1, Math.ceil((hi - l)/st - 1e-9)), m = Math.floor(avail/(n*G));
+      if (m < 1 || n > Math.max(target*2, 3) || n < Math.max(2, Math.round(target*0.6))) continue;
+      const cov = n*m*G/avail, score = cov - 0.04*Math.abs(n - target);
+      if (!best || score > best.score) best = {lo:l, step:st, n, px:m*G, hi:l + n*st, score};
+    }
+    if (best) return best;
+    const st = cands[cands.length - 1], l = Math.floor(lo/st)*st, n = Math.max(1, Math.ceil((hi - l)/st));
+    return {lo:l, step:st, n, px:G, hi:l + n*st};
+  };
+  const plotBox = (svg, W, H, mL, mR, mT, mB) => {
+    const [ox, oy] = gridOff(svg), gx = k => G*k - 0.5 - ox, gy = k => G*k - 0.5 - oy;
+    const x0 = gx(Math.ceil((mL + ox + 0.5)/G)), x1 = gx(Math.floor((W - mR + ox + 0.5)/G));
+    const yt = gy(Math.ceil((mT + oy + 0.5)/G)), yb = gy(Math.floor((H - mB + oy + 0.5)/G));
+    return {x0, x1, yt, yb};
+  };
+
+  const sections = [
+    {t:"Project intro", log:[["2026-12-10","Wrote the background, goal and rules."],["2026-12-11","Added a description of what a mousetrap car is."]]},
+    {t:"Cam", log:[["2026-12-10","Wrote the lever arm problems, the half-circle cam and the stretched-cam equations."],["2026-12-11","Added inertia and the start boost, with a force graph."]]},
+    {t:"Cars", log:[["2026-12-10","Section created."]]},
+    {t:"Overall geometry", log:[["2026-12-10","Section created."],["2026-12-11","Wrote the two-wheeled design, its drawbacks and the side and front view drawing."]]},
+    {t:"Reduction", log:[["2026-12-10","Section created."],["2026-12-11","Wrote gears (involute and cycloidal teeth), belts and cord drives, with five drawings."]]},
+    {t:"Scaling", log:[["2026-12-10","Section created."],["2026-12-13","Wrote what scaling is, and the scaling of wheels and the lever arm."]]},
+    {t:"Test Rig", log:[["2026-12-10","Section created."]]},
+    {t:"Wheels", log:[["2026-12-10","Section created."]]}
+  ];
+  const M = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const fmt = d => { const [y,m,day] = d.split("-").map(Number); return `${M[m-1]} ${day}, ${y}`; };
+  const id = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-");
+  const body = s => { const t = document.getElementById("t-" + id(s)); return t ? t.innerHTML : ""; };
+  const logHtml = l => `<div class="log"><h4>Change log</h4><ul>${l.map(([d,n]) => `<li><time datetime="${d}">${fmt(d)}</time><span>${n}</span></li>`).join("")}</ul></div>`;
+  const TOP = ["Project intro","Cars"], OPEN = ["Cars"];
+  const topS = TOP.map(t => sections.find(s => s.t === t)), subS = sections.filter(s => !TOP.includes(s.t));
+  const subsLog = [["2026-12-11","Created to group the subsystem sections."]];
+  const subN = topS.length + 1;
+  document.getElementById("secs").innerHTML = topS.map((s,i) =>
+    `<section class="sec" id="${id(s.t)}"><details class="fold"${OPEN.includes(s.t) ? " open" : ""}><summary><span class="num">${i + 1}</span><h2>${s.t}</h2></summary><div class="body">${body(s.t)}</div>${logHtml(s.log)}</details></section>`
+  ).join("") +
+    `<section class="sec" id="subsystems"><details class="fold"><summary><span class="num">${subN}</span><h2>Subsystems</h2></summary><div class="subs">` +
+    subS.map((s,i) => `<section class="sub" id="${id(s.t)}"><details class="fold"><summary><span class="num">${subN}.${i + 1}</span><h3>${s.t}</h3></summary><div class="body">${body(s.t)}</div>${logHtml(s.log)}</details></section>`).join("") +
+    `</div>${logHtml(subsLog)}</details></section>`;
+
+  // Typeset math
+  if (window.katex) {
+    for (const el of document.querySelectorAll("[data-tex]")) {
+      try { katex.render(el.getAttribute("data-tex"), el, {displayMode: el.hasAttribute("data-display"), throwOnError:false}); } catch (e) {}
+    }
+  }
+
+  // Figure 2: lever angle at two positions
+  const f2 = document.getElementById("f2");
+  if (f2) {
+    const P = [150,170], Lp = 130, A = [345,170];
+    const panel = (phi, name) => {
+      const r = phi*Math.PI/180;
+      const tip = [P[0]+Lp*Math.cos(r), P[1]-Lp*Math.sin(r)];
+      const a1 = Math.atan2(P[1]-tip[1], P[0]-tip[0]);
+      const a2 = Math.atan2(A[1]-tip[1], A[0]-tip[0]);
+      let d = a2 - a1;
+      while (d > Math.PI) d -= 2*Math.PI;
+      while (d < -Math.PI) d += 2*Math.PI;
+      const th = Math.abs(d);
+      const arc = Array.from({length:21}, (_,i) => { const a = a1 + d*i/20; return `${(tip[0]+30*Math.cos(a)).toFixed(1)},${(tip[1]+30*Math.sin(a)).toFixed(1)}`; }).join(" ");
+      const lr = th < 0.6 ? 90 : 52, am = a1 + d/2;
+      const lx = tip[0]+lr*Math.cos(am), ly = tip[1]+lr*Math.sin(am);
+      return `<figure><svg class="dia" viewBox="0 0 400 222" role="img" aria-label="${name}">
+        <line class="t" x1="16" y1="186" x2="384" y2="186"/>
+        <rect class="f" x="${P[0]-40}" y="${P[1]}" width="80" height="16" rx="2"/>
+        <path class="k" d="M${tip[0].toFixed(1)} ${tip[1].toFixed(1)} L${A[0]} ${A[1]}"/>
+        <path class="b" style="stroke-width:5" d="M${P[0]} ${P[1]} L${tip[0].toFixed(1)} ${tip[1].toFixed(1)}"/>
+        <polyline class="r" points="${arc}"/>
+        <circle class="f" cx="${P[0]}" cy="${P[1]}" r="6"/>
+        <circle class="solid" cx="${A[0]}" cy="${A[1]}" r="7"/>
+        <text class="big" x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle">θ</text>
+        <text x="${P[0]}" y="210" text-anchor="middle">pivot</text>
+        <text x="${A[0]}" y="210" text-anchor="middle">axle</text>
+      </svg><figcaption>${name}: θ ≈ ${Math.round(th*180/Math.PI)}°, moment arm ≈ ${Math.sin(th).toFixed(2)} L</figcaption></figure>`;
+    };
+    f2.innerHTML = panel(150, "Early in the rotation") + panel(70, "Later in the rotation");
+  }
+
+  // Figure 3: tension vs line pulled for a straight lever
+  const f3 = document.getElementById("f3");
+  if (f3) {
+    const s3 = f3.querySelector("svg");
+    const deg = Math.PI/180, Lv = 1, D = 1.5, p0 = 175*deg, p1 = 5*deg, N = 400, dphi = (p0-p1)/N;
+    let s = 0, E = 0;
+    const raw = [];
+    for (let i = 0; i <= N; i++) {
+      const phi = p0 - dphi*i;
+      const rot = Math.PI - phi;
+      const tau = 1 - 0.5*rot/Math.PI;
+      const m = Lv*D*Math.sin(phi)/Math.hypot(D - Lv*Math.cos(phi), Lv*Math.sin(phi));
+      if (i > 0) { s += m*dphi; E += tau*dphi; }
+      raw.push([s, tau/m]);
+    }
+    const Tmin = Math.min(...raw.map(p => p[1]));
+    const waste = 1 - Tmin*s/E;
+    const pts = raw.map(([x,y]) => [x/s, y/Tmin]);
+    document.getElementById("f3note").textContent = `In this example about ${Math.round(waste*100)}% of the spring's energy is above the tuned tension.`;
+    const draw3 = () => {
+      const W = s3.clientWidth, H = s3.clientHeight;
+      if (!W || !H) return;
+      const narrow = W < 520;
+      const B = plotBox(s3, W, H, 44, 12, 30, 48);
+      const ax = snapAxis(0, 1, B.x1 - B.x0, 4, narrow ? [0.5, 1] : [0.25, 0.5, 1]);
+      const ay = snapAxis(0, 4, B.yb - B.yt, 4, [1]);
+      const ymax = ay.hi, xr = B.x0 + ax.n*ax.px, yt = B.yb - ay.n*ay.px;
+      const X = x => B.x0 + x/ax.step*ax.px, Y = y => B.yb - Math.min(y, ymax)/ay.step*ay.px;
+      let g = "";
+      for (let k = 0; k <= ay.n; k++) g += `<text x="${B.x0 - 8}" y="${Y(k*ay.step) + 5}" text-anchor="end">${k*ay.step}×</text>`;
+      for (let k = 0; k <= ax.n; k++) { const t = k*ax.step; g += `<text x="${X(t)}" y="${B.yb + 20}" text-anchor="${t === 0 ? "start" : t >= 1 ? "end" : "middle"}">${Math.round(t*100)}%</text>`; }
+      const curve = pts.map((p,i) => `${i?"L":"M"}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join("");
+      const area = curve + `L${X(1)} ${Y(1)}L${X(0)} ${Y(1)}Z`;
+      const at = x => pts.reduce((b,p) => Math.abs(p[0]-x) < Math.abs(b[0]-x) ? p : b);
+      const pm = at(0.5), pw = at(0.09);
+      const wy = (1 + Math.min(pw[1],ymax))/2;
+      s3.innerHTML = g +
+        `<path d="${area}" fill="color-mix(in srgb,var(--warn) 28%,transparent)"/>` +
+        `<line x1="${X(0)}" x2="${X(1)}" y1="${Y(1)}" y2="${Y(1)}" stroke="var(--black)" stroke-width="2"/>` +
+        `<path d="${curve}" fill="none" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>` +
+        `<line x1="${B.x0}" x2="${xr}" y1="${B.yb}" y2="${B.yb}" stroke="var(--black)"/><line x1="${B.x0}" x2="${B.x0}" y1="${yt}" y2="${B.yb}" stroke="var(--black)"/>` +
+        `<text x="${B.x0}" y="16">Line tension (× tuned)</text>` +
+        `<text x="${(B.x0 + xr)/2}" y="${H-8}" text-anchor="middle">Line pulled, start to finish</text>` +
+        `<text class="ink" x="${X(0.5)}" y="${Y(pm[1]+0.45)}" text-anchor="middle">straight lever arm</text>` +
+        `<text x="${X(0.5)}" y="${Y(0.55)}" text-anchor="middle">tuned tension</text>` +
+        `<line x1="${X(0.34)}" y1="${Y(3.1)}" x2="${X(pw[0])}" y2="${Y(wy)}" stroke="var(--black)"/>` +
+        `<text class="ink" x="${X(0.35)}" y="${Y(3.2)}">wasted energy</text>` +
+        `<text x="${X(0.09)}" y="${yt + 16}">↑ off scale</text>`;
+    };
+    const ro3 = new ResizeObserver(draw3);
+    ro3.observe(s3);
+  }
+
+  // Figure 5: stretched cam profile
+  const f5 = document.getElementById("f5");
+  if (f5) {
+    const s5 = f5.querySelector("svg"), rho = document.getElementById("rho");
+    const rv = document.getElementById("rhoV"), o1 = document.getElementById("o1"), o2 = document.getElementById("o2");
+    const draw5 = () => {
+      const W = s5.clientWidth, H = s5.clientHeight;
+      if (!W || !H) return;
+      const r = +rho.value;
+      rv.textContent = r.toFixed(2);
+      o1.textContent = Math.round(r*100) + "%";
+      o2.textContent = Math.round((1+r)/2*100) + "%";
+      const R0 = Math.min(H*0.38, W*0.3), cx = W*(W < 520 ? 0.4 : 0.36), cy = H/2 + 6;
+      const b = (1 - r)/Math.PI, hp = -R0*b;
+      const pt = th => { const ps = Math.PI/2 + th, h = R0*(1 - b*th); return [cx + h*Math.cos(ps) - hp*Math.sin(ps), cy - (h*Math.sin(ps) + hp*Math.cos(ps))]; };
+      const prof = Array.from({length:121}, (_,i) => pt(Math.PI*i/120));
+      const shape = `M${cx} ${cy}` + prof.map(p => `L${p[0].toFixed(1)} ${p[1].toFixed(1)}`).join("") + "Z";
+      const c0 = prof[0], c1 = prof[60], c2 = prof[120];
+      s5.innerHTML =
+        `<path d="M${cx} ${cy-R0} A${R0} ${R0} 0 0 0 ${cx} ${cy+R0}" fill="none" stroke="var(--blue)" stroke-width="1.5" stroke-dasharray="6 5"/>` +
+        `<path d="${shape}" fill="var(--soft)" stroke="var(--blue)" stroke-width="3" stroke-linejoin="round"/>` +
+        `<line x1="${c0[0]}" y1="${c0[1]}" x2="${W-22}" y2="${c0[1]}" stroke="var(--red)" stroke-width="1.8"/>` +
+        `<circle cx="${W-22}" cy="${c0[1]}" r="6" fill="var(--black)"/>` +
+        `<text x="${W-22}" y="${c0[1]+26}" text-anchor="end">to axle</text>` +
+        `<circle cx="${cx}" cy="${cy}" r="5" fill="var(--black)"/>` +
+        [[c0,"0°",0,-12,"middle"],[c1,"90°",-12,5,"end"],[c2,"180°",0,24,"middle"]].map(([p,l,dx,dy,an]) =>
+          `<circle cx="${p[0]}" cy="${p[1]}" r="5" fill="var(--warn)"/><text class="ink" x="${p[0]+dx}" y="${p[1]+dy}" text-anchor="${an}">${l}</text>`).join("");
+    };
+    rho.addEventListener("input", draw5);
+    document.getElementById("rhoReset").addEventListener("click", () => { rho.value = 0.5; draw5(); });
+    const ro5 = new ResizeObserver(draw5);
+    ro5.observe(s5);
+  }
+
+  /* ---------- Calculator ---------- */
+  const $ = i => document.getElementById(i);
+  const esc = v => String(v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const store = {
+    get(k){ try { return JSON.parse(localStorage.getItem("mtc2." + k)); } catch (e) { return null; } },
+    set(k,v){ try { localStorage.setItem("mtc2." + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const clean = s => String(s ?? "").trim().replace(/−|–/g, "-").replace(/,/g, "");
+  const num = s => { const c = clean(s); return /^[+-]?(\d+\.?\d*|\.\d+)(e[+-]?\d+)?$/i.test(c) ? parseFloat(c) : NaN; };
+  const tim = s => {
+    const c = clean(s);
+    if (!c) return NaN;
+    if (!c.includes(":")) return num(c);
+    const parts = c.split(":");
+    if (parts.length > 3) return NaN;
+    let t = 0;
+    for (const p of parts) {
+      const v = p.trim() ? num(p.trim()) : 0;
+      if (!(v >= 0)) return NaN;
+      t = t*60 + v;
+    }
+    return t;
+  };
+  const sig = (x, n) => {
+    if (!isFinite(x)) return "—";
+    const a = Math.abs(x);
+    if (a >= 1000) return Math.round(x).toLocaleString("en-US");
+    if (a === 0) return "0";
+    const dec = Math.min(6, Math.max(0, n - 1 - Math.floor(Math.log10(a))));
+    let s = x.toFixed(dec);
+    if (s.includes(".")) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    return s;
+  };
+  const pad = v => String(v).padStart(2, "0");
+  const clock = s => { const r = Math.round(s), h = Math.floor(r/3600), m = Math.floor(r%3600/60), x = r%60; return h > 0 ? `${h}:${pad(m)}:${pad(x)}` : `${m}:${pad(x)}`; };
+  const tstr = s => isFinite(s) ? `${clock(s)} (${sig(s,4)} s)` : "—";
+  const dstr = m => sig(m,4) + " m";
+  const vstr = v => sig(v*100,4) + " cm/s";
+  const signed = (v, f) => (v > 0 ? "+" : v < 0 ? "−" : "") + f(Math.abs(v));
+  const plain = v => String(Number(v.toPrecision(5)));
+  const rowsHtml = rows => `<table>${rows.map(([a,b]) => `<tr><th scope="row">${esc(a)}</th><td>${esc(b)}</td></tr>`).join("")}</table>`;
+  const flash = (el, msg) => { el.textContent = msg; clearTimeout(el._t); el._t = setTimeout(() => { el.textContent = ""; }, 2500); };
+  const copyText = (text, toast) => {
+    try {
+      navigator.clipboard.writeText(text).then(() => flash(toast, "Results copied to the clipboard."), () => flash(toast, "The clipboard is busy. Try again."));
+    } catch (e) { flash(toast, "The clipboard is busy. Try again."); }
+  };
+  const setPressed = (a, b, first) => { a.setAttribute("aria-pressed", String(first)); b.setAttribute("aria-pressed", String(!first)); };
+
+  // Generic chart drawn at pixel size
+  const niceStep = (range, n) => { const raw = range/Math.max(1,n), p = Math.pow(10, Math.floor(Math.log10(raw))), f = raw/p; return (f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10)*p; };
+  const chart = (svg, c) => {
+    const W = svg.clientWidth, H = svg.clientHeight;
+    if (!W || !H) return;
+    if (!c) { svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle">Waiting for valid numbers</text>`; return; }
+    const narrow = W < 520;
+    const B = plotBox(svg, W, H, 54, 12, 30, 46);
+    const ax = snapAxis(c.xmin, c.xmax, B.x1 - B.x0, narrow ? 4 : 6), ay = snapAxis(c.ymin, c.ymax, B.yb - B.yt, 5);
+    const xr = B.x0 + ax.n*ax.px, yt = B.yb - ay.n*ay.px;
+    const X = x => B.x0 + (x - ax.lo)/ax.step*ax.px, Y = y => B.yb - (y - ay.lo)/ay.step*ay.px;
+    let g = "";
+    for (let k = 0; k <= ay.n; k++) { const v = ay.lo + k*ay.step; g += `<text x="${B.x0 - 8}" y="${Y(v) + 5}" text-anchor="end">${sig(v,3)}</text>`; }
+    const every = ax.px < 48 ? 2 : 1;
+    for (let k = 0; k <= ax.n; k += every) { const v = ax.lo + k*ax.step; g += `<text x="${X(v)}" y="${B.yb + 20}" text-anchor="middle">${sig(v,3)}</text>`; }
+    const cid = "clip-" + svg.id;
+    const lines = c.lines.map(L => `<path d="${L.map((p,i) => `${i?"L":"M"}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join("")}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round" clip-path="url(#${cid})"/>`).join("");
+    const pts = c.points.map(p => {
+      const px = X(p.x), py = Y(Math.min(p.y, ay.hi)), col = p.ink ? "var(--black)" : "var(--red)";
+      const right = px > xr - 150;
+      const an = right ? "end" : "start", tx = right ? px - 10 : px + 10;
+      const ls = p.label.split("\n");
+      let ty = p.above ? py - 12 - (ls.length - 1)*17 : py + 22;
+      ty = Math.max(yt + 12, Math.min(ty, B.yb - 6 - (ls.length - 1)*17));
+      return `<line x1="${px}" x2="${px}" y1="${py}" y2="${B.yb}" stroke="${col}" stroke-dasharray="4 4" opacity=".6"/>` +
+        `<line x1="${B.x0}" x2="${px}" y1="${py}" y2="${py}" stroke="${col}" stroke-dasharray="4 4" opacity=".6"/>` +
+        `<circle cx="${px}" cy="${py}" r="6" fill="${col}" stroke="var(--bg)" stroke-width="2"/>` +
+        `<text text-anchor="${an}">${ls.map((l,i) => `<tspan x="${tx}" y="${ty + i*17}" ${i===0?'class="ink"':""}>${esc(l)}</tspan>`).join("")}</text>`;
+    }).join("");
+    svg.innerHTML = `<defs><clipPath id="${cid}"><rect x="${B.x0}" y="${yt}" width="${xr - B.x0}" height="${B.yb - yt}"/></clipPath></defs>` + g +
+      `<line x1="${B.x0}" x2="${xr}" y1="${B.yb}" y2="${B.yb}" stroke="var(--black)"/>` +
+      `<line x1="${B.x0}" x2="${B.x0}" y1="${yt}" y2="${B.yb}" stroke="var(--black)"/>` + lines + pts +
+      `<text x="${B.x0}" y="16">${esc(c.yl)}</text><text x="${(B.x0 + xr)/2}" y="${H-8}" text-anchor="middle">${esc(c.xl)}</text>`;
+  };
+
+  const PH = {"re-d0":"e.g. 1000", "re-t0":"e.g. 30:00", "re-dt":"e.g. 1500", "re-tt":"e.g. 60:00", "re-p":"0 if left blank",
+    "dc-camL":"e.g. 150", "dc-axD":"e.g. 4", "dc-red":"e.g. 111", "dc-whD":"e.g. 250",
+    "cd-L":"e.g. 80", "cd-tl":"e.g. 2", "cd-th":"e.g. 6", "cd-F":"e.g. 0.07668", "cd-k":"1 if left blank", "cd-R":"0 if left blank", "cd-n":"200 if left blank", "cd-name":"cam_profile"};
+  for (const [k,v] of Object.entries(PH)) { const el = $(k); if (el) el.placeholder = v; }
+
+  /* Run estimator */
+  const RUN_DEF = {d0:"", t0:"", dt:"", tt:"", p:"", mode:"distance"};
+  const run = Object.assign({}, RUN_DEF, store.get("run") || {});
+  let runRes = null;
+  const runIds = ["d0","t0","dt","tt","p"];
+  const showMode = () => {
+    const isD = run.mode !== "time";
+    setPressed($("mode-d"), $("mode-t"), isD);
+    $("f-dt").hidden = !isD; $("f-tt").hidden = isD;
+  };
+  const runCompute = () => {
+    for (const k of runIds) run[k] = $("re-" + k).value;
+    store.set("run", run);
+    const isD = run.mode !== "time";
+    const errs = [], missing = [];
+    const blank = k => !String(run[k] ?? "").trim();
+    const chk = (k, v, ok, name, msg) => { const b = blank(k); $("re-" + k).closest(".field").classList.toggle("bad", !ok && !b); if (!ok) (b ? missing : errs).push(`${name} ${msg}`); return v; };
+    const d0 = num(run.d0), t0 = tim(run.t0), p = blank("p") ? 0 : num(run.p);
+    chk("d0", d0, d0 > 0, "Distance", "must be a positive number.");
+    chk("t0", t0, t0 > 0, "Time", "must be positive: m:ss, h:mm:ss or seconds.");
+    let x = NaN;
+    if (isD) { x = num(run.dt); chk("dt", x, x > 0, "Target distance", "must be a positive number."); $("re-tt").closest(".field").classList.remove("bad"); }
+    else { x = tim(run.tt); chk("tt", x, x > 0, "Target time", "must be positive: m:ss, h:mm:ss or seconds."); $("re-dt").closest(".field").classList.remove("bad"); }
+    chk("p", p, p > -100, "Additional losses", "must be a number greater than −100.");
+    if (errs.length || missing.length) {
+      runRes = null;
+      $("runOut").innerHTML = `<div class="empty"><b>Your estimate will appear here</b>Type a measured run and a target on the left.</div>`;
+      $("runStatus").textContent = errs.length ? errs[0] : "Fill in the values on the left to see an estimate."; $("runStatus").className = errs.length ? "status bad" : "status";
+      drawRun(); return;
+    }
+    const k = 1 + p/100;
+    let dNew, tNew;
+    if (isD) { dNew = x; tNew = t0*Math.pow(x/d0, 2)*k; } else { tNew = x; dNew = d0*Math.sqrt(x/(t0*k)); }
+    const v0 = d0/t0, v1 = dNew/tNew, f = dNew/d0;
+    const rows = [];
+    if (isD) { rows.push(["Estimated run time", tstr(tNew)], ["Change from the current run", signed(tNew - t0, tstr)]); }
+    else { rows.push(["Estimated distance", dstr(dNew)], ["Change from the current run", signed(dNew - d0, dstr)]); }
+    rows.push(["Average speed (now → new)", vstr(v0) + " → " + vstr(v1)]);
+    rows.push([isD ? "Wheel / cam size factor needed" : "Wheel / cam size factor", sig(f,4) + "×"]);
+    rows.push(["Drive force at the wheel", sig(100/f,3) + "% of now"]);
+    rows.push(["Additional losses", p === 0 ? "none" : (p > 0 ? "+" : "") + sig(p,4) + "%"]);
+    runRes = {d0, t0, p, k, dNew, tNew, v0, v1, isD, x, rows};
+    const head = isD ? clock(tNew) : dstr(dNew);
+    const sub = isD ? `${sig(tNew,4)} s to cover ${dstr(dNew)}` : `in a run of ${clock(tNew)}`;
+    $("runOut").innerHTML = `<p class="kicker">${isD ? "Estimated run time" : "Estimated distance"}</p><div class="head">${esc(head)}</div><p class="sub">${esc(sub)}</p>` + rowsHtml(rows.slice(1));
+    $("runStatus").textContent = (isD ? "Estimated run time: " + tstr(tNew) : "Estimated distance: " + dstr(dNew)) + ".";
+    $("runStatus").className = "status";
+    drawRun();
+  };
+  const drawRun = () => {
+    const r = runRes;
+    if (!r) { chart($("runC1"), null); chart($("runC2"), null); return; }
+    const xmax = Math.max(r.d0, r.dNew)*1.3;
+    const tl = [], vl = [];
+    for (let i = 0; i <= 200; i++) {
+      const d = xmax*i/200, t = r.t0*Math.pow(d/r.d0, 2)*r.k;
+      tl.push([d, t/60]);
+      if (i > 0) vl.push([d, d/t*100]);
+    }
+    const vMax = Math.max(r.v0, r.v1)*100*1.6;
+    chart($("runC1"), {xl:"Run distance (m)", yl:"Run time (min)", xmin:0, xmax, ymin:0, ymax:Math.max(r.tNew, r.t0)/60*1.25, lines:[tl],
+      points:[{x:r.d0, y:r.t0/60, ink:true, label:`Current run\n${sig(r.d0,4)} m, ${clock(r.t0)}`, above:false},
+              {x:r.dNew, y:r.tNew/60, label:`Target\n${sig(r.dNew,4)} m, ${clock(r.tNew)}`, above:true}]});
+    chart($("runC2"), {xl:"Run distance (m)", yl:"Average speed (cm/s)", xmin:0, xmax, ymin:0, ymax:vMax, lines:[vl.filter(p => p[1] <= vMax*3)],
+      points:[{x:r.d0, y:r.v0*100, ink:true, label:`Current\n${vstr(r.v0)}`, above:true},
+              {x:r.dNew, y:r.v1*100, label:`Target\n${vstr(r.v1)}`, above:false}]});
+  };
+  const runText = () => {
+    const r = runRes; if (!r) return "";
+    return [`Mousetrap Car Calculator - Run tuner`, `Current run: ${sig(r.d0,4)} m in ${clock(r.t0)}`,
+      r.isD ? `Target distance: ${sig(r.x,4)} m` : `Target time: ${clock(r.x)}`, `Additional losses: ${sig(r.p,4)}%`, ``,
+      ...r.rows.map(([a,b]) => `${a.replace("→","->")}: ${b.replace(/→/g,"->")}`)].join("\r\n");
+  };
+  const runLoad = () => { for (const k of runIds) $("re-" + k).value = run[k]; showMode(); };
+  runLoad();
+  for (const k of runIds) $("re-" + k).addEventListener("input", runCompute);
+  $("mode-d").addEventListener("click", () => { run.mode = "distance"; showMode(); runCompute(); });
+  $("mode-t").addEventListener("click", () => { run.mode = "time"; showMode(); runCompute(); });
+  $("runReset").addEventListener("click", () => { Object.assign(run, RUN_DEF); runLoad(); runCompute(); });
+  $("runCopy").addEventListener("click", () => { if (runRes) copyText(runText(), $("runToast")); else flash($("runToast"), "Fix the highlighted values first."); });
+  $("runForm").addEventListener("submit", e => e.preventDefault());
+
+  /* Distance calculator */
+  const DIST_DEF = {camL:"", axD:"", red:"", whD:"", unit:"mm"};
+  const dist = Object.assign({}, DIST_DEF, store.get("dist") || {});
+  let distRes = null;
+  const distIds = ["camL","axD","red","whD"], lenIds = ["camL","axD","whD"];
+  const showUnit = () => { setPressed($("unit-mm"), $("unit-in"), dist.unit === "mm"); for (const u of document.querySelectorAll("#tool-dist .u")) u.textContent = dist.unit; };
+  const distCompute = () => {
+    for (const k of distIds) dist[k] = $("dc-" + k).value;
+    store.set("dist", dist);
+    const v = {}, errs = [], missing = [];
+    const names = {camL:"Cam length", axD:"Driven axle diameter", red:"Reduction", whD:"Wheel diameter"};
+    for (const k of distIds) {
+      const b = !String(dist[k] ?? "").trim();
+      v[k] = num(dist[k]);
+      const ok = v[k] > 0;
+      $("dc-" + k).closest(".field").classList.toggle("bad", !ok && !b);
+      if (!ok) (b ? missing : errs).push(`${names[k]} must be a positive number.`);
+    }
+    if (errs.length || missing.length) {
+      distRes = null;
+      $("distOut").innerHTML = `<div class="empty"><b>Your distance will appear here</b>Type the drive dimensions on the left.</div>`;
+      $("distStatus").textContent = errs.length ? errs[0] : "Fill in the values on the left to see the distance."; $("distStatus").className = errs.length ? "status bad" : "status";
+      drawDist(); return;
+    }
+    const u = dist.unit, toM = u === "mm" ? 0.001 : 0.0254;
+    const wrap = v.axD, nAx = v.camL/(Math.PI*wrap), nWh = nAx*v.red;
+    const distM = v.camL*v.red*v.whD/wrap*toM, perTurn = v.red*Math.PI*v.whD*toM;
+    const rows = [
+      ["Distance per run", `${dstr(distM)} (${sig(distM/0.3048,4)} ft)`],
+      ["Driven axle turns", sig(nAx,4)],
+      ["Wheel turns", sig(nWh,4)],
+      ["Distance per driven-axle turn", perTurn < 10 ? sig(perTurn*100,4) + " cm" : dstr(perTurn)],
+      ["Wheel circumference", `${sig(Math.PI*v.whD,4)} ${u}`]
+    ];
+    distRes = Object.assign({distM, toM, wrap, u, rows}, v);
+    $("distOut").innerHTML = `<p class="kicker">Distance per run</p><div class="head">${esc(dstr(distM))}</div><p class="sub">${esc(sig(distM/0.3048,4))} ft, from ${esc(sig(nWh,4))} wheel turns</p>` + rowsHtml(rows.slice(1));
+    $("distStatus").textContent = "Distance per run: " + dstr(distM) + ".";
+    $("distStatus").className = "status";
+    drawDist();
+  };
+  const drawDist = () => {
+    const r = distRes;
+    if (!r) { chart($("distC1"), null); chart($("distC2"), null); return; }
+    const wMax = r.whD*2, l1 = [];
+    for (let i = 0; i <= 200; i++) { const w = wMax*i/200; l1.push([w, r.camL*r.red*w/r.wrap*r.toM]); }
+    const a0 = r.axD*0.3, a1 = r.axD*3, l2 = [];
+    let top = 0;
+    for (let i = 0; i <= 200; i++) { const a = a0 + (a1 - a0)*i/200, d = r.camL*r.red*r.whD/a*r.toM; top = Math.max(top, d); l2.push([a, d]); }
+    chart($("distC1"), {xl:`Wheel diameter (${r.u})`, yl:"Distance per run (m)", xmin:0, xmax:wMax, ymin:0, ymax:r.distM*2.2, lines:[l1],
+      points:[{x:r.whD, y:r.distM, label:`Current\n${sig(r.whD,4)} ${r.u}, ${dstr(r.distM)}`, above:true}]});
+    chart($("distC2"), {xl:`Driven axle diameter (${r.u})`, yl:"Distance per run (m)", xmin:0, xmax:a1, ymin:0, ymax:Math.min(top, r.distM*3.2)*1.05, lines:[l2],
+      points:[{x:r.axD, y:r.distM, label:`Current\n${sig(r.axD,4)} ${r.u}, ${dstr(r.distM)}`, above:false}]});
+  };
+  const distText = () => {
+    const r = distRes; if (!r) return "";
+    return [`Mousetrap Car Calculator - Distance calculator`, `Cam length: ${sig(r.camL,4)} ${r.u}`, `Driven axle diameter: ${sig(r.axD,4)} ${r.u}`,
+      `Reduction: ${sig(r.red,4)} : 1`, `Wheel diameter: ${sig(r.whD,4)} ${r.u}`, ``,
+      ...r.rows.map(([a,b]) => `${a}: ${b}`)].join("\r\n");
+  };
+  const distLoad = () => { for (const k of distIds) $("dc-" + k).value = dist[k]; showUnit(); };
+  const changeUnit = to => {
+    if (to === dist.unit) return;
+    const f = dist.unit === "mm" ? 1/25.4 : 25.4;
+    for (const k of lenIds) { const x = num($("dc-" + k).value); if (isFinite(x)) $("dc-" + k).value = plain(x*f); }
+    dist.unit = to; showUnit(); distCompute();
+  };
+  distLoad();
+  for (const k of distIds) $("dc-" + k).addEventListener("input", distCompute);
+  $("unit-mm").addEventListener("click", () => changeUnit("mm"));
+  $("unit-in").addEventListener("click", () => changeUnit("in"));
+  $("distReset").addEventListener("click", () => { Object.assign(dist, DIST_DEF); distLoad(); distCompute(); });
+  $("distCopy").addEventListener("click", () => { if (distRes) copyText(distText(), $("distToast")); else flash($("distToast"), "Fix the highlighted values first."); });
+  $("distUse").addEventListener("click", () => {
+    if (!distRes) { flash($("distToast"), "Fix the highlighted values first."); return; }
+    run.mode = "distance"; $("re-dt").value = String(Math.round(distRes.distM)); showMode(); runCompute();
+    location.hash = "run-tuner";
+  });
+  $("distForm").addEventListener("submit", e => e.preventDefault());
+
+  /* Cam designer (constant-tension, matches my cam designer program) */
+  const CAM_DEF = {L:"", tl:"", th:"", F:"", k:"", R:"", n:"", name:"", close:true};
+  const cam = Object.assign({}, CAM_DEF, store.get("cam2") || {});
+  let camRes = null;
+  const camIds = ["L","tl","th","F","k","R","n","name"];
+  const CAM_BLANK = {k:1, R:0, n:200};
+  const fileBase = () => (String(cam.name || "").trim() || "cam_profile").replace(/[^A-Za-z0-9 _.-]+/g, "_");
+  const camDesign = (L, tl, th, F, k, Rdeg, N, d) => {
+    const PI = Math.PI, M = (th - tl)/PI, B = tl, tau = t => M*t + B;
+    const surf = (t, T) => { const p = tau(t)/T, pp = M/T, g = Math.sqrt(L*L - p*p), n = t - PI/2 + Math.acos(p/L), w = pp*g/(g - pp), ps = p - d/2; return [ps*Math.cos(n) - w*Math.sin(n), ps*Math.sin(n) + w*Math.cos(n)]; };
+    const lineAt = (t, T) => { const p = tau(t)/T, n = t - PI/2 + Math.acos(p/L); return [Math.cos(n), Math.sin(n), p - d/2]; };
+    const grid = (a, b, m, T) => Array.from({length:m}, (_,i) => surf(a + (b - a)*i/(m - 1), T));
+    let plain, boost = [], tr = null, tb = PI, K = null, Tc = F;
+    if (k <= 1 || Rdeg >= 180) {
+      Tc = k > 1 ? k*F : F;
+      plain = grid(0, PI, N, Tc);
+    } else {
+      const Rr = Rdeg*PI/180; tb = PI - Rr;
+      const [nx, ny, pb] = lineAt(tb, k*F);
+      const s = t => { const P = surf(t, F); return nx*P[0] + ny*P[1] - pb; };
+      const step = PI/2000;
+      let t = tb, st = s(t), a = null, b = null;
+      while (t > 0) {
+        const t2 = Math.max(0, t - step), s2 = s(t2);
+        if ((s2 > 0) !== (st > 0)) { a = t2; b = t; break; }
+        t = t2; st = s2;
+      }
+      if (a === null) return {err:"The tension can't fade back to F inside the 180°. Lower the force multiplier or the multiplier range, or raise F."};
+      const sa = s(a) > 0;
+      for (let i = 0; i < 80; i++) { const m = (a + b)/2; if ((s(m) > 0) === sa) a = m; else b = m; }
+      tr = (a + b)/2;
+      plain = grid(0, tr, Math.max(10, Math.round(N*tr/PI)), F);
+      K = plain[plain.length - 1];
+      if (Rr > 0) boost = grid(tb, PI, Math.max(5, Math.round(N*Rr/PI)), k*F);
+    }
+    const Tat = phi => {
+      const t = PI - phi*PI/180;
+      if (tr === null) return Tc;
+      if (t >= tb - 1e-12) return k*F;
+      if (t > tr) { const A = [L*Math.cos(t - PI/2), L*Math.sin(t - PI/2)]; return tau(t)/(Math.abs(K[0]*A[1] - K[1]*A[0])/Math.hypot(A[0] - K[0], A[1] - K[1]) + d/2); }
+      return F;
+    };
+    const prof = plain.concat(boost);
+    const tens = Array.from({length:361}, (_,i) => [i/2, Tat(i/2)]);
+    let pulled = 0;
+    for (let i = 1; i < tens.length; i++) { const t0 = PI - tens[i-1][0]*PI/180, t1 = PI - tens[i][0]*PI/180; pulled += 0.5*(tau(t0)/tens[i-1][1] + tau(t1)/tens[i][1])*(t0 - t1); }
+    let worst = 0;
+    for (let phi = 1; phi < 180; phi += 2) {
+      const t = PI - phi*PI/180, A = [L*Math.cos(t - PI/2), L*Math.sin(t - PI/2)];
+      let best = -Infinity;
+      for (const V of prof) { const dx = V[0] - A[0], dy = V[1] - A[1]; const sd = (A[0]*dy - A[1]*dx)/Math.hypot(dx, dy); if (sd > best) best = sd; }
+      const T = Tat(phi);
+      worst = Math.max(worst, Math.abs(tau(t)/(best + d/2) - T)/T);
+    }
+    const out = P => [P[1], -P[0]];
+    const O = prof.map(out), Op = plain.map(out), Ob = boost.map(out);
+    const rs = prof.map(P => Math.hypot(P[0], P[1]));
+    const gap = Math.min(...O.map(P => Math.hypot(P[0] - L, P[1])));
+    const back = tr === null ? (Tc === F ? 0 : null) : 180 - tr*180/PI;
+    return {O, Op, Ob, tens, pulled, worst, rmin:Math.min(...rs), rmax:Math.max(...rs), gap, back, conn:O[O.length - 1], Fmin:Math.sqrt(th*th + M*M)/L, Tstart:Tat(0)};
+  };
+  // smallest F (above the minimum) whose cam stays inside the axle distance, for the current settings
+  const camFclear = v => {
+    const Fmin = Math.sqrt(v.th*v.th + ((v.th - v.tl)/Math.PI)**2)/v.L;
+    const ok = F => { const r = camDesign(v.L, v.tl, v.th, F, v.k, v.R, Math.min(v.n, 120), 0); return !r.err && r.rmax < v.L; };
+    let lo = Fmin*(1 + 1e-7), hi = Fmin*1.02;
+    if (ok(lo)) return lo;
+    let guard = 0;
+    while (!ok(hi) && guard++ < 40) { lo = hi; hi *= 1.25; }
+    if (guard >= 40) return NaN;
+    for (let i = 0; i < 40; i++) { const m = (lo + hi)/2; if (ok(m)) hi = m; else lo = m; }
+    return hi;
+  };
+  const camCompute = () => {
+    for (const k of camIds) cam[k] = $("cd-" + k).value;
+    cam.close = $("cd-close").checked;
+    store.set("cam2", cam);
+    const blank = k => !String(cam[k] ?? "").trim();
+    const v = {};
+    for (const k of ["L","tl","th","F","k","R","n"]) v[k] = blank(k) && k in CAM_BLANK ? CAM_BLANK[k] : num(cam[k]);
+    const errs = [], missing = [], bad = new Set();
+    const need = (ok, k, msg) => { if (!ok) { if (blank(k) && !(k in CAM_BLANK)) missing.push(msg); else { bad.add(k); errs.push(msg); } } };
+    need(v.L > 0, "L", "Axle distance must be a positive number.");
+    need(v.tl > 0, "tl", "Beginning spring torque must be a positive number.");
+    need(v.th > 0 && !(v.th < v.tl), "th", "Ending spring torque must be at least the beginning spring torque.");
+    const Fmin = v.L > 0 && v.tl > 0 && v.th >= v.tl ? Math.sqrt(v.th**2 + ((v.th - v.tl)/Math.PI)**2)/v.L : NaN;
+    $("cd-Fhint").textContent = isFinite(Fmin) ? `Must be more than the minimum workable tension, ${sig(Fmin,4)}.` : "Must be more than the minimum workable tension.";
+    need(v.F > 0 && (!isFinite(Fmin) || v.F > Fmin), "F", isFinite(Fmin) ? `Target tension must be more than the minimum workable tension (${sig(Fmin,5)}).` : "Target tension must be a positive number.");
+    need(v.k >= 1, "k", "Force multiplier must be 1 or more.");
+    need(v.R >= 0, "R", "Multiplier range must be 0 or more degrees.");
+    need(v.n >= 20 && v.n <= 5000 && Number.isInteger(v.n), "n", "Points along the surface must be a whole number from 20 to 5000.");
+    for (const k of ["L","tl","th","F","k","R","n"]) $("cd-" + k).closest(".field").classList.toggle("bad", bad.has(k));
+    let r = null;
+    if (!errs.length && !missing.length) { r = camDesign(v.L, v.tl, v.th, v.F, v.k, v.R, v.n, 0); if (r.err) { errs.push(r.err); r = null; } }
+    if (r && !(r.rmax < v.L)) {
+      const fc = camFclear(v);
+      errs.push(`At this tension the cam would reach past the axle (largest radius ${sig(r.rmax,4)}, axle distance ${sig(v.L,4)}). ` +
+        (isFinite(fc) ? `Raise the target tension F to at least ${sig(fc,4)}` : "Raise the target tension F") + (v.k > 1 ? "." : ", or add a force multiplier at the start."));
+      $("cd-F").closest(".field").classList.add("bad");
+      r = null;
+    }
+    if (!r) {
+      camRes = null;
+      $("camOut").innerHTML = `<div class="empty"><b>Your cam will appear here</b>Type the axle distance, spring torques and target tension on the left.</div>`;
+      $("camStatus").textContent = errs.length ? errs[0] : "Fill in the values on the left to generate a cam."; $("camStatus").className = errs.length ? "status bad" : "status";
+      $("camDlBoost").hidden = true;
+      drawCam(); return;
+    }
+    camRes = Object.assign(r, v, {close:cam.close});
+    const pt = P => `(${P[0].toFixed(3)}, ${P[1].toFixed(3)})`;
+    const rows = [
+      ["Minimum workable tension", sig(r.Fmin,4)],
+      ["Tension at the start", `${sig(r.Tstart,5)}${v.k > 1 ? ` (${sig(v.k,4)} × F)` : ""}`],
+      ["Cam radius, smallest / largest", `${sig(r.rmin,4)} / ${sig(r.rmax,4)}`],
+      ["Tension is back to F at", v.k <= 1 ? "no boost" : r.back === null ? "held at k × F" : `${r.back.toFixed(1)}° of rotation`],
+      ["String connection point", pt(r.conn)],
+      ["Line pulled in over the 180°", sig(r.pulled,5)],
+      ["Gap between cam and axle center", sig(r.gap,4)],
+      ["Check against the finished profile", `within ${r.worst < 1e-5 ? "0.001" : sig(r.worst*100,2)}% of the design`]
+    ];
+    camRes.rows = rows;
+    $("camOut").innerHTML = `<dl class="kv">${rows.map(([a,b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`;
+    $("camStatus").textContent = `Cam ready: ${sig(r.pulled,5)} of line pulled in at a tension of ${sig(v.F,5)}.`;
+    $("camStatus").className = "status";
+    $("camDlBoost").hidden = !r.Ob.length;
+    drawCam();
+  };
+  const axisTicks = (lo, hi, n) => { const st = niceStep(hi - lo, n), out = []; for (let x = Math.ceil(lo/st)*st; x <= hi + 1e-9; x += st) out.push(Math.abs(x) < st*1e-9 ? 0 : x); return out; };
+  const drawCam = () => {
+    const sp = $("camP"), st = $("camT");
+    for (const svg of [sp, st]) { const W = svg.clientWidth, H = svg.clientHeight; if (W && H && !camRes) svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle">Waiting for valid numbers</text>`; }
+    const r = camRes;
+    if (!r) return;
+    // profile
+    {
+      const W = sp.clientWidth, H = sp.clientHeight;
+      if (W && H) {
+        const pts = r.O.concat([[0,0]]);
+        const dx0 = Math.min(...pts.map(p => p[0])), dx1 = Math.max(...pts.map(p => p[0])), dy0 = Math.min(...pts.map(p => p[1])), dy1 = Math.max(...pts.map(p => p[1]));
+        const B = plotBox(sp, W, H, 46, 10, 14, 40);
+        const availX = B.x1 - B.x0, availY = B.yb - B.yt, span = Math.max(dx1 - dx0, dy1 - dy0);
+        let fit = null;
+        for (const st of stepsFrom(span/12).slice(0, 10)) {
+          const lx = Math.floor(dx0/st + 1e-9)*st, ly = Math.floor(dy0/st + 1e-9)*st;
+          const nx = Math.max(1, Math.ceil((dx1 - lx)/st - 1e-9)), ny = Math.max(1, Math.ceil((dy1 - ly)/st - 1e-9));
+          const m = Math.min(Math.floor(availX/(nx*G)), Math.floor(availY/(ny*G)));
+          if (m < 1 || Math.max(nx, ny) > 10) continue;
+          const cov = Math.max(nx*m*G/availX, ny*m*G/availY);
+          if (!fit || cov > fit.cov) fit = {st, lx, ly, nx, ny, px:m*G, cov};
+        }
+        if (!fit) fit = {st:span, lx:dx0, ly:dy0, nx:1, ny:1, px:G};
+        const x0 = fit.lx, x1 = fit.lx + fit.nx*fit.st, y0 = fit.ly, y1 = fit.ly + fit.ny*fit.st;
+        const ybot = B.yt + fit.ny*fit.px;
+        const X = x => B.x0 + (x - x0)/fit.st*fit.px, Y = y => ybot - (y - y0)/fit.st*fit.px;
+        const mL = B.x0, mT = B.yt, mB = H - ybot;
+        let g = "";
+        const evx = fit.px < 40 ? 2 : 1;
+        for (let k = 0; k <= fit.nx; k += evx) { const t = x0 + k*fit.st; g += `<text x="${X(t)}" y="${Y(y0) + 18}" text-anchor="middle">${sig(Math.abs(t) < fit.st*1e-9 ? 0 : t,3)}</text>`; }
+        for (let k = 0; k <= fit.ny; k += (fit.px < 30 ? 2 : 1)) { const t = y0 + k*fit.st; g += `<text x="${X(x0) - 6}" y="${Y(t) + 5}" text-anchor="end">${sig(Math.abs(t) < fit.st*1e-9 ? 0 : t,3)}</text>`; }
+        const prof = r.O.map((p,i) => `${i?"L":"M"}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join("");
+        const closed = r.close ? `${prof}L${X(0)} ${Y(0)}Z` : "";
+        const c = r.conn, cpx = X(c[0]), cpy = Y(c[1]);
+        // obstacles: profile and closing lines in screen space
+        const obs = r.O.map(q => [X(q[0]), Y(q[1])]);
+        if (r.close) for (const e of [r.O[0], r.O[r.O.length - 1]]) for (let i = 0; i <= 20; i++) obs.push([X(e[0]*i/20), Y(e[1]*i/20)]);
+        const placed = [];
+        const place = (px, py, lines) => {
+          const w = Math.max(...lines.map(l => l.length))*7.6 + 6, h = lines.length*17 + 4;
+          const cands = [[10,-12],[10,22],[-10,-12],[-10,22],[36,-36],[-36,-36],[36,40],[-36,40],[60,0],[-60,0],[0,-50],[0,56]];
+          let best = null, bestHits = Infinity;
+          for (const [dx,dy] of cands) {
+            const right = dx >= 0, bx0 = right ? px + dx : px + dx - w, by1 = py + dy + 4, by0 = by1 - h;
+            if (bx0 < mL + 4 || bx0 + w > W - 4 || by0 < mT || by1 > H - mB - 4) continue;
+            let hits = 0;
+            for (const q of obs) if (q[0] > bx0 - 3 && q[0] < bx0 + w + 3 && q[1] > by0 - 3 && q[1] < by1 + 3) hits++;
+            for (const b of placed) if (bx0 < b[2] && bx0 + w > b[0] && by0 < b[3] && by1 > b[1]) hits += 100;
+            if (hits < bestHits) { bestHits = hits; best = {dx, dy, right, box:[bx0, by0, bx0 + w, by1]}; }
+            if (hits === 0) break;
+          }
+          if (!best) best = {dx:10, dy:-12, right:true, box:[px + 10, py - 12 - h, px + 10 + w, py - 8]};
+          placed.push(best.box);
+          const tx = best.right ? px + best.dx : px + best.dx, an = best.right ? "start" : "end";
+          const y0 = py + best.dy - (lines.length - 1)*17;
+          const far = Math.abs(best.dx) > 20 || Math.abs(best.dy) > 30;
+          const lead = far ? `<line x1="${px}" y1="${py}" x2="${tx + (best.right ? -2 : 2)}" y2="${y0 + (best.dy < 0 ? (lines.length - 1)*17 + 4 : -12)}" stroke="var(--black)" stroke-width="1"/>` : "";
+          return lead + `<text text-anchor="${an}">${lines.map((l,i) => `<tspan x="${tx}" y="${y0 + i*17}" ${i === 0 ? 'class="ink"' : ""}>${esc(l)}</tspan>`).join("")}</text>`;
+        };
+        const connLbl = place(cpx, cpy, ["String connection point", `(${c[0].toFixed(3)}, ${c[1].toFixed(3)})`]);
+        const axLbl = place(X(0), Y(0), ["Axis of rotation", "(0, 0)"]);
+        sp.innerHTML = g +
+          `<line x1="${X(x0)}" x2="${X(x0)}" y1="${Y(y1)}" y2="${Y(y0)}" stroke="var(--black)"/><line x1="${X(x0)}" x2="${X(x1)}" y1="${Y(y0)}" y2="${Y(y0)}" stroke="var(--black)"/>` +
+          (r.close ? `<path d="${closed}" fill="var(--soft)" stroke="var(--blue)" stroke-width="1.5" stroke-linejoin="round"/>` : "") +
+          `<path d="${prof}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>` +
+          `<circle cx="${X(0)}" cy="${Y(0)}" r="5" fill="var(--black)"/>` +
+          `<circle cx="${cpx}" cy="${cpy}" r="5" fill="var(--red)"/>` + connLbl + axLbl;
+      }
+    }
+    // tension
+    {
+      const W = st.clientWidth, H = st.clientHeight;
+      if (W && H) {
+        const Ts = r.tens.map(p => p[1]), tmax = Math.max(...Ts), tmin = Math.min(...Ts);
+        let lo0 = Math.min(tmin, r.F), hi0 = tmax;
+        if (hi0 - lo0 < 1e-12*hi0) { lo0 = r.F*0.9; hi0 = r.F*1.1; } else { const pd = (hi0 - lo0)*0.12; lo0 -= pd; hi0 += pd*1.6; }
+        const B = plotBox(st, W, H, 58, 10, 14, 40);
+        const ax = snapAxis(0, 180, B.x1 - B.x0, 6, W >= 420 ? [30, 45, 60, 90] : [60, 90]);
+        const ay = snapAxis(lo0, hi0, B.yb - B.yt, 5);
+        const lo = ay.lo, hi = ay.hi, mL = B.x0, mR = W - (B.x0 + ax.n*ax.px), mT = B.yb - ay.n*ay.px;
+        const X = x => B.x0 + x/ax.step*ax.px, Y = y => B.yb - (y - lo)/ay.step*ay.px;
+        let g = "";
+        for (let k = 0; k <= ax.n; k++) g += `<text x="${X(k*ax.step)}" y="${B.yb + 18}" text-anchor="middle">${k*ax.step}</text>`;
+        for (let k = 0; k <= ay.n; k++) { const t = lo + k*ay.step; g += `<text x="${mL - 6}" y="${Y(t) + 5}" text-anchor="end">${sig(t,3)}</text>`; }
+        const curve = r.tens.map((p,i) => `${i?"L":"M"}${X(p[0]).toFixed(1)} ${Y(p[1]).toFixed(1)}`).join("");
+        let marks = `<line x1="${mL}" x2="${W - mR}" y1="${Y(r.F)}" y2="${Y(r.F)}" stroke="var(--black)" stroke-dasharray="5 4"/>` +
+          `<text x="${W - mR - 4}" y="${Y(r.F) - 8}" text-anchor="end">target F = ${esc(sig(r.F,5))}</text>`;
+        if (r.k > 1) marks += `<text class="ink" x="${X(0) + 10}" y="${Math.max(mT + 14, Y(r.Tstart) + 4)}">starts at ${esc(sig(r.k,4))} × F</text>`;
+        if (r.back !== null && r.back > 0) marks += `<circle cx="${X(r.back)}" cy="${Y(r.F)}" r="5" fill="var(--red)"/><text x="${X(r.back) + 8}" y="${Y(r.F) + 22}">back to F at ${r.back.toFixed(1)}°</text>`;
+        st.innerHTML = g +
+          `<line x1="${mL}" x2="${W - mR}" y1="${Y(lo)}" y2="${Y(lo)}" stroke="var(--black)"/><line x1="${mL}" x2="${mL}" y1="${mT}" y2="${Y(lo)}" stroke="var(--black)"/>` +
+          marks + `<path d="${curve}" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>` +
+          `<text x="${(mL + W - mR)/2}" y="${H - 6}" text-anchor="middle">Spring rotation from the start (degrees)</text>`;
+      }
+    }
+  };
+  const f6 = x => x.toFixed(6);
+  const xyzOf = pts => pts.map(p => `${f6(p[0])} ${f6(p[1])} 0`).join("\r\n") + "\r\n";
+  const dxfText = () => {
+    const r = camRes, L = [];
+    const add = (...kv) => { for (let i = 0; i < kv.length; i += 2) L.push(String(kv[i]), String(kv[i+1])); };
+    add(0,"SECTION",2,"HEADER",9,"$ACADVER",1,"AC1009",0,"ENDSEC");
+    add(0,"SECTION",2,"TABLES",0,"TABLE",2,"LAYER",70,3);
+    for (const [nm,col] of [["0",7],["CAM",5],["LINE_ANCHOR",1]]) add(0,"LAYER",2,nm,70,0,62,col,6,"CONTINUOUS");
+    add(0,"ENDTAB",0,"ENDSEC");
+    add(0,"SECTION",2,"ENTITIES");
+    add(0,"POLYLINE",8,"CAM",66,1,10,"0.0",20,"0.0",30,"0.0",70,0);
+    for (const p of r.O) add(0,"VERTEX",8,"CAM",10,f6(p[0]),20,f6(p[1]),30,"0.0");
+    add(0,"SEQEND",8,"CAM");
+    if (r.close) {
+      const a = r.O[0], b = r.O[r.O.length - 1];
+      add(0,"LINE",8,"CAM",10,f6(b[0]),20,f6(b[1]),30,"0.0",11,"0.0",21,"0.0",31,"0.0");
+      add(0,"LINE",8,"CAM",10,"0.0",20,"0.0",30,"0.0",11,f6(a[0]),21,f6(a[1]),31,"0.0");
+    }
+    add(0,"POINT",8,"CAM",10,"0.0",20,"0.0",30,"0.0");
+    add(0,"POINT",8,"LINE_ANCHOR",10,f6(r.conn[0]),20,f6(r.conn[1]),30,"0.0");
+    add(0,"ENDSEC",0,"EOF");
+    return L.join("\r\n") + "\r\n";
+  };
+  const summaryText = () => {
+    const r = camRes;
+    return ["Constant-tension cam - summary", "",
+      `Axle distance: ${r.L}`, `Beginning spring torque: ${r.tl}`, `Ending spring torque: ${r.th}`, `Target tension F: ${r.F}`,
+      `Force multiplier at the start: ${r.k}`, `Multiplier range: ${r.R} deg`, `Points along the surface: ${r.n}`,
+      `Close the profile back to the pivot: ${r.close ? "yes" : "no"}`, "", ...r.rows.map(([a,b]) => `${a}: ${b}`)].join("\r\n") + "\r\n";
+  };
+  let dl = null;
+  const camSave = (name, text) => {
+    if (!camRes) { flash($("camToast"), "Fix the highlighted values first."); return; }
+    if (!dl) { flash($("camToast"), "Downloads aren't available here. Use Copy instead."); return; }
+    dl.save({filename:name, data:text}).then(() => flash($("camToast"), "Saved " + name + "."), e => {
+      const c = e && e.code;
+      flash($("camToast"), c === "declined" ? "Download cancelled." : c === "rate_limited" ? "A download is already waiting. Try again in a moment." : "Downloads aren't available here. Use Copy instead.");
+      if (c === "unavailable" || c === "host_unavailable" || c === "not_granted") $("camDlRow").hidden = true;
+    });
+  };
+  (async () => {
+    if (window.claude && window.claude.use) { try { dl = await window.claude.use("downloads"); } catch (e) { dl = null; } }
+    else {
+      /* Outside Claude (e.g. the public site): an ordinary browser download */
+      dl = {save: ({filename, data}) => new Promise((ok, no) => { try {
+        const u = URL.createObjectURL(new Blob([data], {type:"text/plain"})), a = document.createElement("a");
+        a.href = u; a.download = filename.replace(/\.dxf\.txt$/i, ".dxf"); document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(u), 4000); ok();
+      } catch (e) { no({code:"unavailable"}); } })};
+    }
+    $("camDlRow").hidden = !dl;
+  })();
+  const camLoad = () => { for (const k of camIds) $("cd-" + k).value = cam[k]; $("cd-close").checked = cam.close !== false; };
+  camLoad();
+  for (const k of camIds) $("cd-" + k).addEventListener("input", camCompute);
+  $("cd-close").addEventListener("change", camCompute);
+  $("cd-Fmin").addEventListener("click", () => {
+    const L = num($("cd-L").value), tl = num($("cd-tl").value), th = num($("cd-th").value);
+    if (!(L > 0 && tl > 0 && th >= tl)) { flash($("camToast"), "Enter the axle distance and both spring torques first."); return; }
+    const kk = $("cd-k").value.trim() ? num($("cd-k").value) : 1, RR = $("cd-R").value.trim() ? num($("cd-R").value) : 0, nn = $("cd-n").value.trim() ? num($("cd-n").value) : 200;
+    let Fmin = Math.sqrt(th*th + ((th - tl)/Math.PI)**2)/L;
+    if (kk >= 1 && RR >= 0 && nn >= 20) { const fc = camFclear({L, tl, th, k:kk, R:RR, n:Math.round(nn)}); if (isFinite(fc)) Fmin = Math.max(Fmin, fc); }
+    const p = Math.pow(10, Math.floor(Math.log10(Fmin)) - 3);
+    $("cd-F").value = String(Number((Math.floor(Fmin/p + 1e-9) + 1)*p).toPrecision(5)).replace(/\.?0+$/, "");
+    camCompute();
+  });
+  $("camReset").addEventListener("click", () => { Object.assign(cam, CAM_DEF); camLoad(); camCompute(); });
+  $("camDlDxf").addEventListener("click", () => camRes && camSave(fileBase() + ".dxf.txt", dxfText()));
+  $("camDlXyz").addEventListener("click", () => camRes && camSave(fileBase() + "_xyz.txt", xyzOf(camRes.Op)));
+  $("camDlBoost").addEventListener("click", () => camRes && camRes.Ob.length && camSave(fileBase() + "_boost_xyz.txt", xyzOf(camRes.Ob)));
+  $("camDlSum").addEventListener("click", () => camRes && camSave(fileBase() + "_summary.txt", summaryText()));
+  $("camCpXyz").addEventListener("click", () => { if (camRes) copyText(xyzOf(camRes.Op), $("camToast")); else flash($("camToast"), "Fix the highlighted values first."); });
+  $("camCpDxf").addEventListener("click", () => { if (camRes) copyText(dxfText(), $("camToast")); else flash($("camToast"), "Fix the highlighted values first."); });
+  $("camUse").addEventListener("click", () => {
+    if (!camRes) { flash($("camToast"), "Fix the highlighted values first."); return; }
+    $("dc-camL").value = String(Number(camRes.pulled.toPrecision(5))); distCompute();
+    location.hash = "distance-calculator";
+  });
+  $("camForm").addEventListener("submit", e => e.preventDefault());
+
+  const roCalc = new ResizeObserver(() => { drawRun(); drawDist(); drawCam(); });
+  for (const i of ["runC1","runC2","distC1","distC2","camP","camT"]) roCalc.observe($(i));
+
+  /* Tabs and tools, routed on the hash */
+  const pickTool = t => {
+    if (!["cam","run","dist"].includes(t)) t = "cam";
+    for (const k of ["cam","run","dist"]) { $("tool-" + k).hidden = k !== t; $("pick-" + k).setAttribute("aria-pressed", String(k === t)); }
+    store.set("tool", t);
+  };
+  $("pick-cam").addEventListener("click", () => { location.hash = "cam-designer"; });
+  $("pick-run").addEventListener("click", () => { location.hash = "run-tuner"; });
+  $("pick-dist").addEventListener("click", () => { location.hash = "distance-calculator"; });
+  const openTo = el => {
+    const own = el.querySelector(":scope > .fold");
+    if (own) own.open = true;
+    for (let n = el.parentElement; n; n = n.parentElement) if (n.tagName === "DETAILS") n.open = true;
+  };
+  const route = () => {
+    const h = location.hash.slice(1);
+    const calc = ["calculator","cam-designer","run-tuner","run-estimator","distance-calculator"].includes(h);
+    $("view-log").hidden = calc; $("view-calculator").hidden = !calc;
+    if (calc) { $("tab-calculator").setAttribute("aria-current", "page"); $("tab-log").removeAttribute("aria-current"); }
+    else { $("tab-log").setAttribute("aria-current", "page"); $("tab-calculator").removeAttribute("aria-current"); }
+    if (h === "cam-designer") pickTool("cam");
+    else if (h === "run-tuner" || h === "run-estimator") pickTool("run");
+    else if (h === "distance-calculator") pickTool("dist");
+    else if (calc) pickTool(store.get("tool") || "cam");
+    if (!calc && h && h !== "log") { const el = document.getElementById(h); if (el) { openTo(el); el.scrollIntoView(); } }
+  };
+  window.addEventListener("hashchange", route);
+  runCompute(); distCompute(); camCompute(); route();
+}
+</script>
+</body>
+</html>
