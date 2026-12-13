@@ -21,7 +21,8 @@ After any change to the page (in the artifact or here):
 ## Rules for page edits (so the public site keeps working)
 
 - Keep the head tags for search: meta description, canonical (`https://mousetrapcars.github.io/`), Open Graph,
-  JSON-LD and the `claude:search` meta. Update the description and JSON-LD if the page's scope changes.
+  JSON-LD, the `claude:search` meta, and the `google-site-verification` meta (removing it un-verifies
+  Google Search Console). Update the description and JSON-LD if the page's scope changes.
 - The page must work both inside Claude and on a normal website:
   - Downloads use `window.claude.use("downloads")` inside Claude and fall back to a normal browser download
     elsewhere (the fallback saves `*.dxf.txt` as `*.dxf`). Keep both paths.
