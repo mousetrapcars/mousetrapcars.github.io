@@ -98,7 +98,14 @@ h1,h2,h3,h4,h5{font-family:var(--head);font-weight:650;margin:0;line-height:1.15
 
 /* change log */
 .log{max-width:66ch;margin:22px 0 26px;font:15px/1.5 var(--sans);color:var(--mute)}
-.log h4{font:500 14px var(--sans);color:var(--ink);margin:0 0 4px}
+.log h4{font:500 14px var(--sans);color:var(--ink);margin:0}
+.log>summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;padding:10px 0}
+.log>summary::-webkit-details-marker{display:none}
+.log>summary::after{content:"+";font:300 20px/1 var(--sans);color:var(--mute);margin-left:auto;width:1em;text-align:center}
+.log[open]>summary::after{content:"\2212"}
+.log>summary:hover h4{color:var(--blue)}
+.log>summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.log .upd{font-size:14px}
 .log ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule2)}
 .log li{display:grid;grid-template-columns:8.5em minmax(0,1fr);gap:12px;padding:5px 0;border-bottom:1px solid var(--rule2)}
 .log time{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -893,12 +900,12 @@ details.help[open]{padding-bottom:10px}
   const fmt = d => { const [y,m,day] = d.split("-").map(Number); return `${M[m-1]} ${day}, ${y}`; };
   const id = s => s.toLowerCase().replace(/[^a-z0-9]+/g,"-");
   const body = s => { const t = document.getElementById("t-" + id(s)); return t ? t.innerHTML : ""; };
-  /* Change logs: entries can be added in any order; same-day entries are merged and the newest day is shown first */
+  /* Change logs: collapsible; entries can be added in any order; same-day entries are merged and the newest day is shown first */
   const logHtml = l => {
     const days = new Map();
     for (const [d,n] of l) days.set(d, days.has(d) ? days.get(d) + " " + n : n);
     const rows = [...days].sort((a,b) => a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0);
-    return `<div class="log"><h4>Change log</h4><ul>${rows.map(([d,n]) => `<li><time datetime="${d}">${fmt(d)}</time><span>${n}</span></li>`).join("")}</ul></div>`;
+    return `<details class="log"><summary><h4>Change log</h4><span class="upd">Last updated ${rows.length ? fmt(rows[0][0]) : ""}</span></summary><ul>${rows.map(([d,n]) => `<li><time datetime="${d}">${fmt(d)}</time><span>${n}</span></li>`).join("")}</ul></details>`;
   };
   const toolsLog = [["2026-12-10","Added the cam designer, run tuner and distance calculator."],["2026-12-11","Inputs now start empty, with example values shown as hints."]];
   { const tl = document.getElementById("toolsLog"); if (tl) tl.outerHTML = logHtml(toolsLog); }
