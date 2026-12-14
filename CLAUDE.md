@@ -29,6 +29,9 @@ After any change to the page (in the artifact or here):
   - Browser storage stays wrapped in try/catch.
   - Only load scripts, styles and fonts from cdnjs.cloudflare.com and fonts.googleapis.com / fonts.gstatic.com
     (the artifact viewer blocks other hosts).
+- Change logs: add `["YYYY-MM-DD","Sentence."]` to the end of the section's `log` array (or `subsLog` /
+  `toolsLog` for the Subsystems group and the Calculation Tools tab). `logHtml` shows the newest day first and
+  merges entries from the same day into one row, so never pre-sort or pre-merge by hand.
 - Images must be embedded (data: URIs or inline SVG). The artifact viewer cannot load image files by URL.
 - Check phone widths (360 px, 412 px) for sideways overflow after layout changes.
 
