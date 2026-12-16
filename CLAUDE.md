@@ -33,8 +33,8 @@ After any change to the page (in the artifact or here):
   `toolsLog` for the Subsystems group and the Calculation Tools tab). `logHtml` draws each log as a collapsed `<details>`, shows the newest day first and
   merges entries from the same day into one row, so never pre-sort or pre-merge by hand. The header's
   "Last updated" date is computed from the newest date in any change log.
-- Text selection and tap highlight are greyscale (`::selection`, `-webkit-tap-highlight-color`); the header email
-  link uses the ink colour, not blue.
+- Section and change log headings turn grey (`--mute`), not blue, on hover; text selection uses the browser
+  default. The header email link uses the ink colour, not blue.
 - Images must be embedded (data: URIs or inline SVG). The artifact viewer cannot load image files by URL.
 - Check phone widths (360 px, 412 px) for sideways overflow after layout changes.
 

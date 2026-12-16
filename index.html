@@ -42,8 +42,6 @@
 html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip}
 a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
-::selection{background:#d4d4d4;color:#1d1d1b}
-html{-webkit-tap-highlight-color:rgba(0,0,0,.08)}
 .meta a{color:inherit;text-decoration-color:var(--rule)}
 .meta a:hover{text-decoration-color:currentColor}
 a:hover{text-decoration-thickness:2px}
@@ -78,7 +76,7 @@ h1,h2,h3,h4,h5{font-family:var(--head);font-weight:650;margin:0;line-height:1.15
 .fold>summary .num{font:500 15px var(--sans);color:var(--mute);font-variant-numeric:tabular-nums}
 .fold>summary::after{content:"+";font:300 26px/1 var(--sans);color:var(--mute);width:1em;text-align:center}
 .fold[open]>summary::after{content:"\2212"}
-.fold>summary:hover h2,.fold>summary:hover h3{color:var(--blue)}
+.fold>summary:hover h2,.fold>summary:hover h3{color:var(--mute)}
 .fold>summary:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
 .sec h2{font-size:clamp(25px,3vw,30px);letter-spacing:-.005em}
 .subs{margin-top:4px}
@@ -107,7 +105,7 @@ h1,h2,h3,h4,h5{font-family:var(--head);font-weight:650;margin:0;line-height:1.15
 .log>summary::-webkit-details-marker{display:none}
 .log>summary::after{content:"+";font:300 20px/1 var(--sans);color:var(--mute);margin-left:auto;width:1em;text-align:center}
 .log[open]>summary::after{content:"\2212"}
-.log>summary:hover h4{color:var(--blue)}
+.log>summary:hover h4{color:var(--mute)}
 .log>summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 .log .upd{font-size:14px}
 .log ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--rule2)}
@@ -263,7 +261,7 @@ details.help[open]{padding-bottom:10px}
     <dl class="meta">
       <div><dt>By</dt><dd>Owen Ross</dd></div>
       <div><dt>Email</dt><dd><a href="mailto:owen_mross@icloud.com">owen_mross@icloud.com</a></dd></div>
-      <div><dt>Project</dt><dd>Aug 16, 2025</dd></div>
+      <div><dt>Project started</dt><dd>Aug 16, 2025</dd></div>
       <div><dt>Log started</dt><dd><span id="d">Dec 10, 2026</span></dd></div>
       <div><dt>Last updated</dt><dd><span id="lu">Dec 14, 2026</span></dd></div>
     </dl>
