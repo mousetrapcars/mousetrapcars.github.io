@@ -42,6 +42,10 @@
 html{scroll-padding-top:24px;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--serif);overflow-x:clip}
 a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px}
+::selection{background:#d4d4d4;color:#1d1d1b}
+html{-webkit-tap-highlight-color:rgba(0,0,0,.08)}
+.meta a{color:inherit;text-decoration-color:var(--rule)}
+.meta a:hover{text-decoration-color:currentColor}
 a:hover{text-decoration-thickness:2px}
 h1,h2,h3,h4,h5{font-family:var(--head);font-weight:650;margin:0;line-height:1.15}
 .wrap{max-width:980px;margin:0 auto;padding-inline:max(5vw,18px)}
@@ -259,8 +263,9 @@ details.help[open]{padding-bottom:10px}
     <dl class="meta">
       <div><dt>By</dt><dd>Owen Ross</dd></div>
       <div><dt>Email</dt><dd><a href="mailto:owen_mross@icloud.com">owen_mross@icloud.com</a></dd></div>
-      <div><dt>Started project</dt><dd>Aug 16, 2025</dd></div>
+      <div><dt>Project</dt><dd>Aug 16, 2025</dd></div>
       <div><dt>Log started</dt><dd><span id="d">Dec 10, 2026</span></dd></div>
+      <div><dt>Last updated</dt><dd><span id="lu">Dec 14, 2026</span></dd></div>
     </dl>
     <nav class="tabs" aria-label="Page tabs">
       <a href="#log" id="tab-log" aria-current="page">Build log</a>
@@ -919,6 +924,9 @@ details.help[open]{padding-bottom:10px}
     `<section class="sec" id="subsystems"><details class="fold"><summary><span class="num">${subN}</span><h2>Subsystems</h2></summary><div class="subs">` +
     subS.map((s,i) => `<section class="sub" id="${id(s.t)}"><details class="fold"><summary><span class="num">${subN}.${i + 1}</span><h3>${s.t}</h3></summary><div class="body">${body(s.t)}</div>${logHtml(s.log)}</details></section>`).join("") +
     `</div>${logHtml(subsLog)}</details></section>`;
+  /* Last updated = newest date in any change log */
+  { const all = [...sections.flatMap(x => x.log || []), ...subsLog, ...toolsLog].map(e => e[0]).sort();
+    const lu = document.getElementById("lu"); if (lu && all.length) { lu.textContent = fmt(all[all.length - 1]); lu.setAttribute("title", all[all.length - 1]); } }
 
   // Typeset math
   if (window.katex) {
