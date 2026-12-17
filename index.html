@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mousetrap Car Project</title>
-<meta name="description" content="Engineering build log for a long-distance mousetrap car aiming for the world record: constant-tension cam design, gear, belt and cord-drive reduction, scaling, wheels, and free calculators for cam profiles, run time and drive distance.">
+<meta name="description" content="Engineering build log for a long-distance mousetrap car aiming for the world record: constant-tension cam design, gear, belt and cord-drive reduction, scaling, wheels, and free calculators for cam profiles, gears, run time and drive distance.">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Owen Ross">
 <meta name="google-site-verification" content="ZETbvXINB7lIPpRRQlz4XANAdswHme2aVIkpXwbYDdQ">
@@ -16,11 +16,11 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Mousetrap Cars">
 <meta property="og:title" content="Mousetrap Car Project: long-distance build log">
-<meta property="og:description" content="Engineering build log for a long-distance mousetrap car aiming for the world record: constant-tension cam design, gear, belt and cord-drive reduction, scaling, wheels, and free calculators for cam profiles, run time and drive distance.">
+<meta property="og:description" content="Engineering build log for a long-distance mousetrap car aiming for the world record: constant-tension cam design, gear, belt and cord-drive reduction, scaling, wheels, and free calculators for cam profiles, gears, run time and drive distance.">
 <meta property="og:url" content="https://mousetrapcars.github.io/">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Mousetrap Car Project", "name": "Mousetrap Car Project: long-distance mousetrap car build log", "description": "Engineering build log for a long-distance mousetrap car aiming for the world record: constant-tension cam design, gear, belt and cord-drive reduction, scaling, wheels, and free calculators for cam profiles, run time and drive distance.", "url": "https://mousetrapcars.github.io/", "inLanguage": "en", "dateCreated": "2026-12-10", "about": ["Mousetrap car", "Constant-tension cam", "Gear reduction", "Cord drive"], "isPartOf": {"@type": "WebSite", "name": "Mousetrap Cars", "url": "https://mousetrapcars.github.io/"}, "author": {"@type": "Person", "name": "Owen Ross"}}</script>
-<meta name="claude:search" content="An engineering build log for a long-distance mousetrap car, set like a workshop manual in slab-serif headings with numbered collapsible sections, figure plates and space for a photo of the car. It opens with a project intro (rules and a note on AI use) and a cars section, then a subsystems group holding the cam, overall geometry, reduction, scaling, test rig and wheels, each collapsible with a dated change log. A second Calculation Tools tab has a constant-tension cam designer with XYZ and DXF export, a run tuner and a drive distance calculator with charts. The cam section explains lever arm losses with diagrams, a tension chart, typeset equations and an interactive constant-tension cam profile.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Mousetrap Car Project", "name": "Mousetrap Car Project: long-distance mousetrap car build log", "description": "Engineering build log for a long-distance mousetrap car aiming for the world record: constant-tension cam design, gear, belt and cord-drive reduction, scaling, wheels, and free calculators for cam profiles, gears, run time and drive distance.", "url": "https://mousetrapcars.github.io/", "inLanguage": "en", "dateCreated": "2026-12-10", "about": ["Mousetrap car", "Constant-tension cam", "Gear reduction", "Involute, cycloidal and lantern gears", "Cord drive"], "isPartOf": {"@type": "WebSite", "name": "Mousetrap Cars", "url": "https://mousetrapcars.github.io/"}, "author": {"@type": "Person", "name": "Owen Ross"}}</script>
+<meta name="claude:search" content="An engineering build log for a long-distance mousetrap car, set like a workshop manual with numbered collapsible sections and figure plates. It opens with a project intro (rules and a note on AI use) and a cars section, then a subsystems group holding the cam, overall geometry, reduction, scaling, test rig and wheels, each collapsible with a dated change log. A second Calculation Tools tab has a constant-tension cam designer with XYZ and DXF export, a run tuner, a drive distance calculator and a gear designer for involute, cycloidal and lantern pairs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto+Flex:opsz,wght@8..144,100..1000&family=Roboto+Slab:wght@400..700&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
@@ -178,6 +178,11 @@ h1,h2,h3,h4,h5{font-family:var(--head);font-weight:650;margin:0;line-height:1.15
 .ctl button{align-self:flex-start;min-height:40px;border:0;background:none;color:var(--blue);padding:0;font:500 15px var(--sans);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .ctl button:focus-visible,.ctl input:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 @media(max-width:720px){.tool{grid-template-columns:minmax(0,1fr)}.ctl{border-left:0;border-top:1px solid var(--rule)}}
+
+/* gear designer: controls under the drawing */
+.gbar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px;font:15px var(--sans)}
+.gbar input{flex:1 1 140px;height:40px;accent-color:var(--ink)}
+.gbar :focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 
 /* calculation tools */
 .calcv{padding:clamp(28px,4vw,40px) 0 48px}
@@ -662,12 +667,13 @@ details.help[open]{padding-bottom:10px}
   <section class="calcv">
     <div class="wrap">
       <h2>Calculation Tools</h2>
-      <p class="lead">These three tools size the drive of the car. The <b>cam designer</b> turns the spring's torque into a constant-tension cam profile and exports it for CAD. The <b>run tuner</b> takes one measured run and predicts how long a longer run will take, or how far the car could go in a set time, and how much the drive force at the wheel drops as a result. The <b>distance calculator</b> works out how far one run carries the car from the cam's line length, the axle, the reduction and the wheel size, and can send that distance to the run tuner as a target.</p>
+      <p class="lead">These four tools size the drive of the car. The <b>cam designer</b> turns the spring's torque into a constant-tension cam profile and exports it for CAD. The <b>run tuner</b> takes one measured run and predicts how long a longer run will take, or how far the car could go in a set time, and how much the drive force at the wheel drops as a result. The <b>distance calculator</b> works out how far one run carries the car from the cam's line length, the axle, the reduction and the wheel size, and can send that distance to the run tuner as a target. The <b>gear designer</b> draws involute, cycloidal and lantern gear pairs, sized by reduction and axle distance or by module and tooth count, and exports them for CAD.</p>
       <div class="toolbar">
         <div class="seg" role="group" aria-label="Tool">
           <button type="button" id="pick-cam" aria-pressed="true">Cam designer</button>
           <button type="button" id="pick-run" aria-pressed="false">Run tuner</button>
           <button type="button" id="pick-dist" aria-pressed="false">Distance calculator</button>
+          <button type="button" id="pick-gear" aria-pressed="false">Gear designer</button>
         </div>
       </div>
 
@@ -860,6 +866,90 @@ details.help[open]{padding-bottom:10px}
         </details>
       </div>
 
+      <div id="tool-gear" hidden>
+        <div class="calc">
+          <form class="form" id="gearForm" novalidate>
+            <h4>Gear type</h4>
+            <div>
+              <div class="seg sm" role="group" aria-label="Gear type"><button type="button" id="gt-involute" aria-pressed="true">Involute</button><button type="button" id="gt-cycloidal" aria-pressed="false">Cycloidal</button><button type="button" id="gt-lantern" aria-pressed="false">Lantern</button></div>
+              <p class="cap" id="gd-about" style="margin:8px 0 0"></p>
+            </div>
+            <h4>Size the pair by</h4>
+            <div>
+              <div class="seg sm" role="group" aria-label="Size the pair by"><button type="button" id="gm-target" aria-pressed="true">Reduction, distance</button><button type="button" id="gm-module" aria-pressed="false">Module, teeth</button></div>
+            </div>
+            <div class="field" id="gf-i"><label for="gd-i">Desired reduction</label><input id="gd-i" inputmode="decimal" autocomplete="off"><div class="hint">Small gear turns per turn of the big gear, for this one pair.</div></div>
+            <div class="field" id="gf-C"><label for="gd-C">Distance between axles (mm)</label><input id="gd-C" inputmode="decimal" autocomplete="off"><div class="hint" id="gd-Chint"></div></div>
+            <div class="field" id="gf-m"><label for="gd-m">Module (mm)</label><input id="gd-m" inputmode="decimal" autocomplete="off"><div class="hint">Pitch diameter divided by tooth count. Both gears share it.</div></div>
+            <div class="field" id="gf-Z"><label for="gd-Z">Big gear teeth</label><input id="gd-Z" inputmode="numeric" autocomplete="off"></div>
+            <div class="field" id="gf-N"><label for="gd-N" id="gd-Nlab">Small gear teeth</label><input id="gd-N" inputmode="numeric" autocomplete="off"><div class="hint" id="gd-Nhint"></div></div>
+            <div class="field" id="gf-d"><label for="gd-d">Lantern rod diameter (mm)</label><input id="gd-d" inputmode="decimal" autocomplete="off"><div class="hint" id="gd-dhint"></div></div>
+            <h4>Fit</h4>
+            <div class="field"><label for="gd-play">Play between the teeth (mm)</label><input id="gd-play" inputmode="decimal" autocomplete="off"><div class="hint">Total slack along the pitch circle, so small making errors don't bind the gears.</div></div>
+            <div class="field" id="gf-a"><label for="gd-a">Pressure angle (degrees)</label><input id="gd-a" inputmode="decimal" autocomplete="off"><div class="hint">20 is the usual standard.</div></div>
+            <label class="check" id="gf-shift"><input type="checkbox" id="gd-shift" checked> Strengthen small tooth counts</label>
+          </form>
+          <div class="res" aria-live="polite">
+            <div class="chart"><h4 id="gearCap">Gear mesh</h4><div class="frame" style="padding:0"><div class="fig" style="min-height:380px"><svg id="gearV" aria-label="The two gears in mesh"></svg></div></div></div>
+            <div class="gbar">
+              <div class="seg sm" role="group" aria-label="View"><button type="button" id="gv-close" aria-pressed="true">Close-up</button><button type="button" id="gv-all" aria-pressed="false">Whole pair</button></div>
+              <button type="button" class="btn sm" id="gv-play">Play</button>
+              <label for="gv-turn">Turn</label><input id="gv-turn" type="range" min="0" max="1000" value="180">
+            </div>
+            <div id="gearOut"></div>
+            <p class="status" id="gearStatus"></p>
+            <div class="actions" id="gearDlRow" hidden>
+              <button type="button" class="btn primary" id="gearDlZip">Download both DXFs</button>
+              <button type="button" class="btn" id="gearDlBig">Big gear DXF</button>
+              <button type="button" class="btn" id="gearDlSmall">Small gear DXF</button>
+            </div>
+            <div class="actions">
+              <button type="button" class="btn" id="gearCpBig">Copy big gear DXF</button>
+              <button type="button" class="btn" id="gearCpSmall">Copy small gear DXF</button>
+              <button type="button" class="btn link" id="gearUse">Use this reduction in the distance calculator</button>
+              <button type="button" class="btn link" id="gearReset">Clear all</button>
+              <span class="toast" id="gearToast"></span>
+            </div>
+            <p class="status fine">Units are millimeters. Each gear is one closed outline, and a lantern is one circle per rod, with no center holes or plates. Each file's origin is its own axle center: put the big gear at (0, 0) and the small one at (axle distance, 0), and they mesh as imported. The zip holds two ordinary .dxf files. Inside Claude, single files can only be saved ending in .dxf.txt, so remove the .txt before importing.</p>
+          </div>
+        </div>
+        <details class="help">
+          <summary>Details</summary>
+          <p>The big gear is assumed to drive the small one, which is how a mousetrap car uses its gears. All three types hold a steady speed ratio; they differ in tooth shape, where the teeth touch and how well they cope with error.</p>
+          <h5>Size of the pair</h5>
+          <p>m is the module, Z the big gear's teeth and N the small gear's teeth or rods.</p>
+          <div class="math">
+            <div class="eq"><span>Reduction</span><div class="tex" data-tex="i = \frac{Z}{N}" data-display>i = Z / N</div></div>
+            <div class="eq"><span>Pitch radii</span><div class="tex" data-tex="R = \frac{mZ}{2}, \qquad r = \frac{mN}{2}" data-display>R = mZ / 2, r = mN / 2</div></div>
+            <div class="eq"><span>Axle distance</span><div class="tex" data-tex="C = R + r = \frac{m\,(Z + N)}{2}" data-display>C = m (Z + N) / 2</div></div>
+          </div>
+          <p>When sized by reduction and distance, the distance is held exactly and the tooth counts are rounded to the closest ratio, so the module is usually not a standard one.</p>
+          <h5>Involute</h5>
+          <p>Each flank is the curve traced by the end of a line unwinding from the base circle. α is the pressure angle and t the unwinding angle.</p>
+          <div class="math">
+            <div class="eq"><span>Base circle</span><div class="tex" data-tex="r_b = r\cos\alpha" data-display>r b = r cos α</div></div>
+            <div class="eq"><span>Flank</span><div class="tex" data-tex="\begin{aligned} x &amp;= r_b\,(\cos t + t\sin t) \\ y &amp;= r_b\,(\sin t - t\cos t) \end{aligned}" data-display>x = r b (cos t + t sin t), y = r b (sin t − t cos t)</div></div>
+          </div>
+          <p>The teeth have the standard height (1 m above the pitch circle, 1.25 m below) and the root shape a rack cutter would leave. With few teeth that cutter eats into the base of the tooth. "Strengthen small tooth counts" moves the small gear's teeth outward and the big gear's inward by the same amount, which avoids this without changing the axle distance. Turn it off to match store-bought gears.</p>
+          <h5>Cycloidal</h5>
+          <p>This is the form used in clocks: straight radial flanks inside the pitch circle and an epicycloid outside it. The epicycloid is traced by a circle of radius q rolling around the pitch circle, where q is half the other gear's pitch radius. For the big gear, with θ the angle rolled around it and φ the rolling circle's own turn:</p>
+          <div class="math"><div class="tex" data-tex="\begin{aligned} x &amp;= (R + q)\sin\theta - q\sin(\theta + \varphi) \\ y &amp;= (R + q)\cos\theta - q\cos(\theta + \varphi) \end{aligned} \qquad q = \frac{r}{2}, \quad R\,\theta = q\,\varphi" data-display>x = (R + q) sin θ − q sin(θ + φ), y = (R + q) cos θ − q cos(θ + φ)</div></div>
+          <p>The big gear's teeth are made as tall as they can be, so most of the contact happens after the teeth pass the line between the axles, where friction is smoother. The teeth still slide on each other away from that line.</p>
+          <h5>Lantern</h5>
+          <p>The small gear is a ring of round rods. The center of a rod traces an epicycloid on the big gear, so the tooth flank is that curve moved over by the rod's radius ρ:</p>
+          <div class="math"><div class="tex" data-tex="\begin{aligned} x &amp;= (R + r)\sin\theta - r\sin(\theta + \varphi) + \rho\cos\left(\theta + \tfrac{\varphi}{2}\right) \\ y &amp;= (R + r)\cos\theta - r\cos(\theta + \varphi) - \rho\sin\left(\theta + \tfrac{\varphi}{2}\right) \end{aligned} \qquad R\,\theta = r\,\varphi" data-display>x = (R + r) sin θ − r sin(θ + φ) + ρ cos(θ + φ/2), y = (R + r) cos θ − r cos(θ + φ) − ρ sin(θ + φ/2)</div></div>
+          <p>The rods are sized at about 42% of the tooth spacing when the tool chooses the count or the diameter. Nearly all the contact is after the line between the axles, but only if the toothed gear drives.</p>
+          <h5>Contact ratio</h5>
+          <p>The average number of teeth touching at once. It has to stay above 1, or one pair of teeth lets go before the next takes over. Pairs at or below about 1 are refused.</p>
+          <h5>Limits</h5>
+          <ul>
+            <li>Friction, tooth strength and bending are not calculated.</li>
+            <li>Cycloidal and lantern gears need an accurate axle distance. Involute gears keep a steady ratio even when it is slightly off.</li>
+            <li>The outlines are nominal. Allow for the error of your printer or cutter with the play setting.</li>
+          </ul>
+        </details>
+      </div>
+
       <div class="log" id="toolsLog"></div>
     </div>
   </section>
@@ -915,7 +1005,7 @@ details.help[open]{padding-bottom:10px}
     const rows = [...days].sort((a,b) => a[0] < b[0] ? 1 : a[0] > b[0] ? -1 : 0);
     return `<details class="log"><summary><h4>Change log</h4><span class="upd">Last updated ${rows.length ? fmt(rows[0][0]) : ""}</span></summary><ul>${rows.map(([d,n]) => `<li><time datetime="${d}">${fmt(d)}</time><span>${n}</span></li>`).join("")}</ul></details>`;
   };
-  const toolsLog = [["2026-12-10","Added the cam designer, run tuner and distance calculator."],["2026-12-11","Inputs now start empty, with example values shown as hints."]];
+  const toolsLog = [["2026-12-10","Added the cam designer, run tuner and distance calculator."],["2026-12-11","Inputs now start empty, with example values shown as hints."],["2026-12-17","Added the gear designer for involute, cycloidal and lantern gears."]];
   { const tl = document.getElementById("toolsLog"); if (tl) tl.outerHTML = logHtml(toolsLog); }
   const TOP = ["Project intro","Cars"], OPEN = [];
   const topS = TOP.map(t => sections.find(s => s.t === t)), subS = sections.filter(s => !TOP.includes(s.t));
@@ -1579,12 +1669,12 @@ details.help[open]{padding-bottom:10px}
     else {
       /* Outside Claude (e.g. the public site): an ordinary browser download */
       dl = {save: ({filename, data}) => new Promise((ok, no) => { try {
-        const u = URL.createObjectURL(new Blob([data], {type:"text/plain"})), a = document.createElement("a");
+        const u = URL.createObjectURL(new Blob([data], {type:data instanceof Blob ? data.type : "text/plain"})), a = document.createElement("a");
         a.href = u; a.download = filename.replace(/\.dxf\.txt$/i, ".dxf"); document.body.appendChild(a); a.click(); a.remove();
         setTimeout(() => URL.revokeObjectURL(u), 4000); ok();
       } catch (e) { no({code:"unavailable"}); } })};
     }
-    $("camDlRow").hidden = !dl;
+    $("camDlRow").hidden = !dl; $("gearDlRow").hidden = !dl;
   })();
   const camLoad = () => { for (const k of camIds) $("cd-" + k).value = cam[k]; $("cd-close").checked = cam.close !== false; };
   camLoad();
@@ -1614,18 +1704,399 @@ details.help[open]{padding-bottom:10px}
   });
   $("camForm").addEventListener("submit", e => e.preventDefault());
 
-  const roCalc = new ResizeObserver(() => { drawRun(); drawDist(); drawCam(); });
-  for (const i of ["runC1","runC2","distC1","distC2","camP","camT"]) roCalc.observe($(i));
+  /* Gear designer: involute, cycloidal and lantern pairs; the big gear drives */
+  const gearTool = (() => {
+    /* ---------- Geometry: a toothed gear driving a lantern pinion ---------- */
+    const PI = Math.PI, TAU = 2*Math.PI;
+    const PIN_SHARE = 0.42;                       // pin diameter as a share of the tooth spacing
+    const bisect = (f, a, b) => { const s = f(a) > 0; for (let i = 0; i < 70; i++) { const m = (a + b)/2; if ((f(m) > 0) === s) a = m; else b = m; } return (a + b)/2; };
+    /* Bulge (DXF arc) through A, M, B: positive = counterclockwise */
+    const bulge = (A, M, B) => {
+      const a = [A[0] - M[0], A[1] - M[1]], v = [B[0] - M[0], B[1] - M[1]];
+      const psi = Math.atan2(Math.abs(a[0]*v[1] - a[1]*v[0]), a[0]*v[0] + a[1]*v[1]);
+      const c = (B[0] - A[0])*(M[1] - A[1]) - (B[1] - A[1])*(M[0] - A[0]);
+      const u = Math.tan((PI - psi)/2);
+      return u < 1e-6 ? 0 : c < 0 ? u : -u;          // straight stays exactly straight
+    };
+    /* One pair with a given number of pins. i = reduction, C = axle distance, d = rod diameter, play = total pin play, all in mm */
+    const pairFor = (N, i, C, d, play) => {
+      const Z = Math.round(N*i), m = 2*C/(N + Z), r = m*N/2, R = m*Z/2, p = PI*m, rho = d/2, b = play/2;
+      const spin = TAU/N;
+      /* Flank: the path of a pin's center on the gear (an epicycloid), moved over by the pin radius.
+         f = how far the pinion has turned; returns [angle from the middle of the gap, radius] */
+      const flank = f => {
+        const t = f*r/R, a = t + f/2;
+        const x = (R + r)*Math.sin(t) - r*Math.sin(t + f) + rho*Math.cos(a);
+        const y = (R + r)*Math.cos(t) - r*Math.cos(t + f) - rho*Math.sin(a);
+        return [Math.atan2(x, y) + b/R, Math.hypot(x, y)];
+      };
+      const share = d/p, out = {N, Z, i:Z/N, m, r, R, p, d, C, play, rho, b, share, flank};
+      const sc = rho*(R + 2*r)/(4*r*(R + r));
+      if (!(sc < 0.35) || d + play > 0.62*p) return Object.assign(out, {ok:false});
+      const fc = 2*Math.asin(sc);
+      const f0 = bisect(f => flank(f)[1] - R, fc, Math.min(1.5, fc*3 + 0.02));
+      const land = f => { const [a, q] = flank(f); return 2*(PI/Z - a)*q; };
+      const landMin = 0.12*p, want = Math.max(f0*1.2, 1.25*spin);
+      if (land(f0) <= landMin) return Object.assign(out, {ok:false});
+      let f1 = want;
+      if (land(Math.min(want, 3)) < landMin) f1 = bisect(f => land(f) - landMin, f0, Math.min(want, 3));
+      const Ro = flank(f1)[1], h = Ro - R, depth = rho + b;
+      const overlap = f1/spin, shaft = 2*(r - h) - 0.4;
+      return Object.assign(out, {f0, f1, Ro, h, depth, overlap, tip:land(f1), tooth:land(f0), shaft, plate:2*r + 2*d, ok: overlap >= 1.05 && shaft > 0});
+    };
+    /* Pick the pin count: pins near 42% of the tooth spacing, with a ratio close to the one asked for */
+    const pickPair = (i, C, d, play) => {
+      let best = null;
+      for (let N = 6; N <= 160; N++) {
+        const q = pairFor(N, i, C, d, play);
+        if (!q.ok || q.share < 0.2 || q.share > 0.5) continue;
+        const score = Math.abs(q.share - PIN_SHARE)/PIN_SHARE + 10*Math.abs(q.i - i)/i + 0.12*Math.max(0, 8 - N);
+        if (!best || score < best.score) best = Object.assign(q, {score});
+      }
+      return best;
+    };
+    /* Gear outline: closed, counterclockwise, as [x, y, bulge]; a gap is centered on the +x axis */
+    const ARCS = 5;
+    const gearOutline = g => {
+      const at = (a, q) => [q*Math.cos(a), q*Math.sin(a)], V = [];
+      const fs = Array.from({length:2*ARCS + 1}, (_, k) => g.f0 + (g.f1 - g.f0)*k/(2*ARCS)), F = fs.map(g.flank);
+      for (let k = 0; k < g.Z; k++) {
+        const c = TAU*k/g.Z, L = F.map(([a, q]) => at(c - a, q)), U = F.map(([a, q]) => at(c + a, q));
+        for (let j = 2*ARCS; j > 0; j -= 2) V.push([...L[j], bulge(L[j], L[j-1], L[j-2])]);
+        V.push([...L[0], bulge(L[0], at(c, g.R - g.depth), U[0])]);
+        for (let j = 0; j < 2*ARCS; j += 2) V.push([...U[j], bulge(U[j], U[j+1], U[j+2])]);
+        V.push([...U[2*ARCS], Math.tan((TAU/g.Z - 2*F[2*ARCS][0])/4)]);
+      }
+      return V;
+    };
+    /* Pin centers around the pinion's axle; the first faces -x, so the files mesh when the pinion sits at (C, 0) */
+    const pinCenters = g => Array.from({length:g.N}, (_, k) => [g.r*Math.cos(PI + TAU*k/g.N), g.r*Math.sin(PI + TAU*k/g.N)]);
+    const f6 = x => (Math.abs(x) < 5e-7 ? 0 : x).toFixed(6);
+    const dxf = (layer, color, body) => {
+      const L = [], add = (...kv) => { for (let j = 0; j < kv.length; j += 2) L.push(String(kv[j]), String(kv[j+1])); };
+      add(0,"SECTION",2,"HEADER",9,"$ACADVER",1,"AC1009",0,"ENDSEC");
+      add(0,"SECTION",2,"TABLES",0,"TABLE",2,"LAYER",70,2);
+      for (const [n, c] of [["0",7],[layer,color]]) add(0,"LAYER",2,n,70,0,62,c,6,"CONTINUOUS");
+      add(0,"ENDTAB",0,"ENDSEC",0,"SECTION",2,"ENTITIES");
+      body(add);
+      add(0,"ENDSEC",0,"EOF");
+      return L.join("\r\n") + "\r\n";
+    };
+    const lanternDxf = g => dxf("PINS", 1, add => { for (const [x, y] of pinCenters(g)) add(0,"CIRCLE",8,"PINS",10,f6(x),20,f6(y),30,"0.0",40,f6(g.rho)); });
+    /* Fill in the missing one of reduction or axle distance, aiming for 8 pins */
+    const radius8 = d => 8*d/(PIN_SHARE*TAU);
+    const distanceFor = (i, d) => Math.round(radius8(d)*(1 + i)*10)/10;
+    const reductionFor = (C, d) => Math.round((C/radius8(d) - 1)*8)/8;
+    /* When nothing fits: the thickest rod and the shortest distance that would */
+    const fixes = (i, C, d, play) => {
+      let rod = null, dist = null;
+      for (let x = Math.floor(d*20)/20; x >= 0.1; x = Math.round((x - 0.05)*100)/100) if (x < d && pickPair(i, C, x, play)) { rod = x; break; }
+      for (let k = 1; k <= 400; k++) { const x = Math.ceil(C*Math.pow(1.02, k)*2)/2; if (pickPair(i, x, d, play)) { dist = x; break; } }
+      return {rod, dist};
+    };
+    /* ---------- Toothed pairs: involute and cycloidal ---------- */
+    const span = (a, b, k) => Array.from({length:k + 1}, (_, j) => a + (b - a)*j/k);
+    /* A toothed wheel is {Z, flank, root}: flank = pieces of [half-angle from the tooth's center, radius] from root to tip */
+    const toothOutline = (w, rot) => {
+      const V = [], at = (a, q) => [q*Math.cos(a + rot), q*Math.sin(a + rot)], half = PI/w.Z;
+      const last = w.flank[w.flank.length - 1], tip = last[last.length - 1], foot = w.flank[0][0];
+      for (let k = 0; k < w.Z; k++) {
+        const c = TAU*k/w.Z, lo = P => at(c - half + P[0], P[1]), hi = P => at(c + half - P[0], P[1]);
+        for (const pc of [...w.flank].reverse()) for (let j = pc.length - 1; j > 0; j -= 2) { const A = lo(pc[j]); V.push([...A, bulge(A, lo(pc[j-1]), lo(pc[j-2]))]); }
+        { const A = lo(foot); V.push([...A, bulge(A, at(c, w.root), hi(foot))]); }
+        for (const pc of w.flank) for (let j = 0; j < pc.length - 1; j += 2) { const A = hi(pc[j]); V.push([...A, bulge(A, hi(pc[j+1]), hi(pc[j+2]))]); }
+        V.push([...hi(tip), Math.tan(tip[0]/2)]);
+      }
+      return V;
+    };
+
+    /* Involute gear as a standard rack would cut it: dedendum 1.25 m, rounded rack tip, undercut included */
+    const rackTip = al => { const t = Math.tan(al), q = (PI/4 - 1.25*t)/(1/Math.cos(al) - t); return Math.min(0.38, 0.95*q); };
+    const shiftFree = (Z, al) => { const q = rackTip(al); return 1.25 - q + q*Math.sin(al) - Z/2*Math.sin(al)**2; };
+    const involuteWheel = (Z, m, al, x, play) => {
+      const rp = m*Z/2, rb = rp*Math.cos(al), inv = a => Math.tan(a) - a, thin = play/(4*rp);
+      const hInv = q => (PI/2 + 2*x*Math.tan(al))/Z + inv(al) - inv(Math.acos(Math.min(1, rb/q))) - thin;
+      const rho = rackTip(al)*m, e = (1.25 - x)*m - rho, wc = PI*m/4 - (1.25*m - rho)*Math.tan(al) - rho/Math.cos(al);
+      const tro = u => { const X = u, Y = rp - e, d = Math.hypot(u, e), Fx = X + rho*u/d, Fy = Y - rho*e/d; return [PI/Z - (Math.atan2(Fx, Fy) - (u - wc)/rp) - thin, Math.hypot(Fx, Fy)]; };
+      let u1 = e/Math.tan(al), under = e + rho*Math.sin(al) > rp*Math.sin(al)**2 + 1e-9, qf;
+      const atR = q => bisect(u => tro(u)[1] - q, 0, 6*m);
+      if (under) {
+        let a = rb, b = null;
+        for (const q of span(rb, rp + m*(1 + x), 400)) { if (tro(atR(q))[0] < hInv(q)) a = q; else if (q > a) { b = q; break; } }
+        if (b === null) return null;
+        qf = bisect(q => hInv(q) - tro(atR(q))[0], a, b); u1 = atR(qf);
+      } else qf = tro(u1)[1];
+      let Ro = rp + m*(1 + x); const land = q => 2*q*hInv(q);
+      if (land(Ro) < 0.2*m) Ro = bisect(q => land(q) - 0.2*m, rp, Ro);
+      if (!(Ro > qf)) return null;
+      const A = span(0, 1, 8).map(t => tro(u1*t*t)), a0 = Math.sqrt(Math.max(0, qf*qf - rb*rb)), a1 = Math.sqrt(Ro*Ro - rb*rb);
+      const B = span(a0, a1, 8).map(s => { const q = Math.hypot(rb, s); return [hInv(q), q]; });
+      B[0] = A[8];
+      return {Z, rp, rb, Ro, qf, root:rp - (1.25 - x)*m, flank:[A, B], under, x, land:land(Ro), tooth:2*rp*hInv(rp)};
+    };
+    const involutePair = (N, Z, m, play, deg = 20, shift = true) => {
+      const al = deg*PI/180, r = m*N/2, R = m*Z/2, need = shiftFree(N, al), room = -shiftFree(Z, al);
+      const x = shift && need > 0 ? Math.min(0.65, need <= room ? need : Math.max(0, (need + room)/2)) : 0;
+      const small = involuteWheel(N, m, al, x, play), big = involuteWheel(Z, m, al, -x, play);
+      const g = {kind:"involute", N, Z, i:Z/N, m, r, R, p:PI*m, C:r + R, play, b:play/2, x, deg, small, big};
+      if (!small || !big) return {...g, ok:false};
+      const s = (w, v) => Math.min(Math.sqrt(w.Ro**2 - w.rb**2) - w.rp*Math.sin(al), v.rp*Math.sin(al) - Math.sqrt(Math.max(0, v.qf**2 - v.rb**2)));
+      g.before = s(big, small)/(PI*m*Math.cos(al)); g.after = s(small, big)/(PI*m*Math.cos(al));
+      g.overlap = g.before + g.after; g.ok = g.overlap >= 1.02;
+      return g;
+    };
+
+    /* Cycloidal (clock form): straight radial flanks inside the pitch circle, epicycloids outside it.
+       s = length of pitch circle rolled past the line between the axles */
+    const epi = (A, q, s) => { const t = s/A, f = s/q, x = (A + q)*Math.sin(t) - q*Math.sin(t + f), y = (A + q)*Math.cos(t) - q*Math.cos(t + f); return [Math.atan2(x, y), Math.hypot(x, y)]; };
+    const cycloidPair = (N, Z, m, play) => {
+      const r = m*N/2, R = m*Z/2, p = PI*m, g = {kind:"cycloidal", N, Z, i:Z/N, m, r, R, p, C:r + R, play, b:play/2};
+      const leaf = N <= 10 ? 0.42 : N >= 20 ? 0.5 : 0.42 + 0.008*(N - 10);      // the small gear's share of the spacing
+      const wBig = (p*(1 - leaf) - play/2)/2, wSmall = (p*leaf - play/2)/2;
+      const cap = (A, q, w, want) => { const f = s => { const [a, u] = epi(A, q, s); return 2*(w/A - a)*u - 0.1*p; }; return f(want) >= 0 ? want : bisect(f, 0, want); };
+      if (wSmall <= 0.1*p) return {...g, ok:false};
+      const s1 = cap(R, r/2, wBig, 1.2*p), s2 = cap(r, R/2, wSmall, Math.max(0.15*p, 1.2*p - s1));
+      const wheel = (Z, A, q, w, s, depth) => {
+        const h0 = w/A, low = A - depth, gap = (PI/Z - h0)*low, root = low - Math.max(0.2*m, Math.min(0.5*m, 0.9*gap));
+        const up = span(0, 1, 10).map(t => { const [a, u] = epi(A, q, s*t); return [h0 - a, u]; }), top = up[10];
+        return {Z, rp:A, Ro:top[1], root, flank:[[[h0, low], [h0, (low + A)/2], [h0, A]], up], land:2*top[0]*top[1], tooth:2*w};
+      };
+      const hBig = epi(R, r/2, s1)[1] - R, hSmall = epi(r, R/2, s2)[1] - r;
+      g.big = wheel(Z, R, r/2, wBig, s1, Math.max(hSmall, R*(1 - Math.cos(s2/R))) + 0.05*m);
+      g.small = wheel(N, r, R/2, wSmall, s2, Math.max(hBig, r*(1 - Math.cos(s1/r))) + 0.05*m);
+      g.after = s1/p; g.before = s2/p; g.overlap = g.after + g.before;
+      g.ok = g.overlap >= 1.02 && g.small.root > 0.3*m;
+      return g;
+    };
+    /* Tooth counts for a wanted ratio: the closest match near a usual small-gear size */
+    const countsFor = (i, usual, lo, hi) => { let best = null; for (let N = lo; N <= hi; N++) { const Z = Math.round(N*i), s = 0.012*Math.abs(N - usual) + 10*Math.abs(Z/N - i)/i; if (!best || s < best.s) best = {N, Z, s}; } return best; };
+    const ABOUT = {involute:"The common type. Works with store-bought gears of the same module and pressure angle, and forgives a slightly wrong axle distance.",
+      cycloidal:"The clock and watch type. Most contact comes after the line between the axles. Needs an accurate axle distance.",
+      lantern:"The small gear is a ring of round rods. The toothed gear has to be the one driving."};
+    const KIND = {involute:"Involute", cycloidal:"Cycloidal", lantern:"Lantern"};
+    const STD = [0.1,0.12,0.15,0.2,0.25,0.3,0.4,0.5,0.6,0.7,0.8,1,1.25,1.5,2,2.5,3];
+    const IDS = ["i","C","m","Z","N","d","play","a"], DEF = {kind:"involute", mode:"target", i:"", C:"", m:"", Z:"", N:"", d:"", play:"", a:"", shift:true};
+    const S = Object.assign({}, DEF, store.get("gear") || {});
+    if (!KIND[S.kind]) S.kind = "involute";
+    let g = null, view = "close", turn = 0.18, run = 0, last = 0;
+    const n = (x, k = 2) => String(Number(x.toFixed(k))), mm = (x, k) => n(x, k) + " mm";
+
+    const showFields = () => {
+      const T = S.mode === "target", L = S.kind === "lantern";
+      for (const k of Object.keys(KIND)) $("gt-" + k).setAttribute("aria-pressed", String(k === S.kind));
+      setPressed($("gm-target"), $("gm-module"), T);
+      $("gf-i").hidden = $("gf-C").hidden = !T; $("gf-m").hidden = $("gf-Z").hidden = T;
+      $("gf-d").hidden = !L; $("gf-a").hidden = $("gf-shift").hidden = S.kind !== "involute";
+      $("gd-about").textContent = ABOUT[S.kind];
+      $("gd-Chint").textContent = L ? "Held exactly. Leave this or the reduction blank to have it filled in." : "Held exactly.";
+      $("gd-Nlab").textContent = L ? "Number of rods" : "Small gear teeth";
+      $("gd-Nhint").textContent = T ? "Leave blank to have it chosen for you." : "";
+      $("gd-Nhint").hidden = !T;
+      $("gd-dhint").textContent = T ? "Measure the real rod if you can." : "Leave blank to have it chosen for you.";
+      const ph = {i:"e.g. 10.5", C:"e.g. 34.5", m:"e.g. 0.75", Z:"e.g. 84", N:T ? "chosen if left blank" : L ? "e.g. 8" : "e.g. 12", d:T ? "e.g. 1" : "chosen if left blank", play:"0.1 if left blank", a:"20 if left blank"};
+      for (const k of IDS) $("gd-" + k).placeholder = ph[k];
+    };
+
+    /* ----- drawing ----- */
+    const pathOf = V => { let s = `M${V[0][0].toFixed(4)} ${V[0][1].toFixed(4)}`;
+      V.forEach(([x, y, u], j) => { const [X, Y] = V[(j + 1)%V.length], to = `${X.toFixed(4)} ${Y.toFixed(4)}`;
+        if (Math.abs(u) < 1e-7) { s += "L" + to; return; }
+        const q = Math.hypot(X - x, Y - y)*(1 + u*u)/(4*Math.abs(u)); s += `A${q.toFixed(4)} ${q.toFixed(4)} 0 0 ${u > 0 ? 1 : 0} ${to}`; });
+      return s + "Z"; };
+    const outerOf = g => g.kind === "lantern" ? {big:g.Ro, small:g.r + g.d, low:g.R - g.depth} : {big:g.big.Ro, small:g.small.Ro, low:g.big.root};
+    const bigOutline = g => g.kind === "lantern" ? gearOutline(g) : toothOutline(g.big, 0);
+    const smallOutline = g => toothOutline(g.small, PI + PI/g.N);
+    const pose = () => {
+      if (!g || !$("gv-big")) return;
+      const t = turn*360/g.i;
+      $("gv-big").setAttribute("transform", `rotate(${90 - t - g.b/g.R*180/PI})`);
+      $("gv-small").setAttribute("transform", `translate(0 ${g.C}) rotate(${90 + t*g.i})`);
+    };
+    const draw = () => {
+      const svg = $("gearV"), W = svg.clientWidth, H = svg.clientHeight;
+      if (!W || !H) return;
+      if (!g) { svg.removeAttribute("viewBox"); svg.innerHTML = `<text x="${W/2}" y="${H/2}" text-anchor="middle">Waiting for valid numbers</text>`; return; }
+      const o = outerOf(g), close = view === "close";
+      const lo = close ? o.low - 1.1*g.p : -o.big, hi = close ? Math.min(g.C + o.small, g.R + 8*g.p) : g.C + o.small, pad = (hi - lo)*0.05;
+      const h = hi - lo + 2*pad, w = Math.max(h*W/H, close ? 0 : 2.1*o.big), hh = w*H/W, mid = (hi + lo)/2, k = w*0.012;
+      const st = 'vector-effect="non-scaling-stroke"', cross = `M${-k} 0H${k}M0 ${-k}V${k}`, red = "color-mix(in srgb,var(--red) 16%,var(--bg))";
+      svg.setAttribute("viewBox", `${-w/2} ${-mid - hh/2} ${w} ${hh}`);
+      const part = g.kind === "lantern"
+        ? pinCenters(g).map(([x, y]) => `<circle ${st} cx="${x}" cy="${y}" r="${g.rho}" fill="${red}" stroke="var(--red)" stroke-width="2"/>`).join("")
+        : `<path ${st} d="${pathOf(smallOutline(g))}" fill="${red}" stroke="var(--red)" stroke-width="2" stroke-linejoin="round"/>`;
+      svg.innerHTML = `<g transform="scale(1 -1)">` +
+        (g.kind === "lantern" ? `<circle ${st} cy="${g.C}" r="${o.small}" fill="var(--bg)" fill-opacity=".7" stroke="var(--rule)"/>` : "") +
+        `<g id="gv-big"><path ${st} d="${pathOf(bigOutline(g))}" fill="var(--soft)" stroke="var(--blue)" stroke-width="2" stroke-linejoin="round"/></g><g id="gv-small">${part}</g>` +
+        `<circle ${st} r="${g.R}" fill="none" stroke="var(--blue)" stroke-dasharray="5 5" opacity=".6"/><circle ${st} cy="${g.C}" r="${g.r}" fill="none" stroke="var(--red)" stroke-dasharray="5 5" opacity=".6"/>` +
+        `<path ${st} d="${cross}" stroke="var(--black)" fill="none"/><path ${st} d="${cross}" transform="translate(0 ${g.C})" stroke="var(--black)" fill="none"/></g>`;
+      pose();
+    };
+
+    /* ----- inputs to a pair ----- */
+    const solve = (v, blank) => {
+      const T = S.mode === "target", L = S.kind === "lantern", play = v.play ?? 0.1, deg = v.a ?? 20, say = [];
+      const fail = (err, ...bad) => ({err, bad}), need = t => ({need:t});
+      if (play > 5) return fail("Play has to be 5 mm or less.", "play");
+      if (v.N !== null && !(Number.isInteger(v.N) && v.N >= 6 && v.N <= 400)) return fail(`The number of ${L ? "rods" : "small gear teeth"} has to be a whole number from 6 to 400.`, "N");
+      if (S.kind === "involute" && !(deg >= 14.5 && deg <= 25)) return fail("The pressure angle has to be from 14.5 to 25 degrees.", "a");
+      const make = (N, Z, m) => S.kind === "involute" ? involutePair(N, Z, m, play, deg, S.shift) : cycloidPair(N, Z, m, play);
+      const why = N => S.kind === "involute"
+        ? (N < 14 && !S.shift ? "With this few teeth, one tooth lets go before the next takes over. Turn on \u201cStrengthen small tooth counts\u201d, or use more teeth on the small gear." : "These teeth are too few, or the play too large, for one tooth to hand over to the next. Use more teeth on the small gear, or less play.")
+        : "These teeth don't work at this size. Use more teeth on the small gear, or less play.";
+      if (T) {
+        if (L) {
+          if (blank("d")) return need("Enter the rod diameter.");
+          if (v.i === null && v.C === null) return need("Enter a reduction, an axle distance, or both.");
+        } else if (v.i === null || v.C === null) return need("Enter the reduction and the axle distance.");
+        if (v.i !== null && (v.i < 1 || v.i > 60)) return fail("One pair can do a reduction from 1 to 60. For more, use two pairs and multiply their reductions.", "i");
+        if (!L) {
+          const usual = S.kind === "involute" ? [12, 10, 17] : [10, 8, 14];
+          const c = v.N === null ? countsFor(v.i, ...usual) : {N:v.N, Z:Math.round(v.N*v.i)}, m = 2*v.C/(c.N + c.Z), q = make(c.N, c.Z, m);
+          if (!q.ok) return fail(v.N === null ? "The gears come out too small for this much play. Use a longer axle distance, or less play." : why(c.N), v.N === null ? "C" : "N");
+          return {g:q, ask:v.i, say, module:true};
+        }
+        let i = v.i, C = v.C;
+        if (C === null) { C = distanceFor(i, v.d); say.push(`Axle distance filled in: ${mm(C)}.`); }
+        if (i === null) { i = reductionFor(C, v.d); say.push(`Reduction filled in: ${n(i, 3)} to 1.`); }
+        if (i < 1) return fail(`That distance is too short for ${mm(v.d)} rods. Use at least ${mm(distanceFor(1, v.d))}, or thinner rods.`, "C");
+        if (i > 60) return fail("That distance is too long to fill in a reduction. Enter the reduction you want.", "C");
+        const q = v.N === null ? pickPair(i, C, v.d, play) : pairFor(v.N, i, C, v.d, play);
+        if (q && q.ok) return {g:Object.assign(q, {kind:"lantern"}), ask:i, say};
+        if (v.N !== null) return fail(`${v.N} rods don't work at this size. Clear the number of rods to have it chosen for you.`, "N");
+        const f = fixes(i, C, v.d, play), or = [];
+        if (f.rod) or.push(`rods of ${mm(f.rod)} or thinner`);
+        if (f.dist) or.push(`an axle distance of about ${mm(f.dist)} or more`);
+        return fail("The rods are too thick for this reduction and distance." + (or.length ? ` Use ${or.join(", or ")}.` : " Use thinner rods or a longer distance."), "d", "C");
+      }
+      if (v.m === null || v.Z === null || v.N === null) return need(`Enter the module, the big gear's teeth and the ${L ? "number of rods" : "small gear's teeth"}.`);
+      if (v.m > 50) return fail("The module has to be 50 mm or less.", "m");
+      if (!(Number.isInteger(v.Z) && v.Z >= 6 && v.Z <= 1000)) return fail("The big gear's teeth have to be a whole number from 6 to 1000.", "Z");
+      if (v.Z < v.N) return fail(`The big gear needs at least ${v.N} teeth, as many as the small one.`, "Z", "N");
+      if (!L) { const q = make(v.N, v.Z, v.m); return q.ok ? {g:q, say} : fail(why(v.N), "N"); }
+      const C = v.m*(v.N + v.Z)/2; let d = v.d;
+      if (d === null) { d = Math.max(0.05, Math.round(PIN_SHARE*PI*v.m*20)/20); say.push(`Rod diameter filled in: ${mm(d)}.`); }
+      const q = pairFor(v.N, v.Z/v.N, C, d, play);
+      if (q.ok) return {g:Object.assign(q, {kind:"lantern"}), say};
+      let fit = null; for (let x = Math.floor(d*20 - 1)/20; x >= 0.05; x = Math.round(x*20 - 1)/20) if (pairFor(v.N, v.Z/v.N, C, x, play).ok) { fit = x; break; }
+      return fail(fit ? `The rods are too thick for this module. Use ${mm(fit)} or thinner.` : "These teeth don't work at this size. Use more rods, a larger module or less play.", fit ? "d" : "N");
+    };
+    const compute = () => {
+      for (const k of IDS) S[k] = $("gd-" + k).value;
+      S.shift = $("gd-shift").checked; store.set("gear", S);
+      const blank = k => !String(S[k] ?? "").trim(), v = {}, bad = new Set();
+      for (const k of IDS) { v[k] = blank(k) ? null : num(S[k]); if (v[k] !== null && !$("gd-" + k).closest(".field").hidden && !(v[k] > 0 || (k === "play" && v[k] === 0))) bad.add(k); }
+      const r = bad.size ? {err:"Use positive numbers in the highlighted boxes.", bad:[...bad]} : solve(v, blank);
+      for (const k of IDS) $("gd-" + k).closest(".field").classList.toggle("bad", (r.bad || []).includes(k));
+      g = r.g || null;
+      const L = S.kind === "lantern";
+      $("gearDlSmall").textContent = L ? "Lantern DXF" : "Small gear DXF"; $("gearCpSmall").textContent = L ? "Copy lantern DXF" : "Copy small gear DXF";
+      if (!g) {
+        $("gearOut").innerHTML = `<div class="empty" style="margin-top:14px"><b>Your gears will appear here</b>Type the sizes on the left.</div>`;
+        $("gearStatus").textContent = r.err || r.need; $("gearStatus").className = r.err ? "status bad" : "status"; draw(); return;
+      }
+      const say = r.say, off = r.ask ? (g.i - r.ask)/r.ask*100 : 0;
+      if (r.ask) say.push(Math.abs(off) < 0.005 ? "The reduction is exact." : `Teeth come in whole numbers, so the reduction is ${n(g.i, 3)} to 1 (${off > 0 ? "+" : "−"}${n(Math.abs(off), 2)}%).`);
+      if (S.kind === "involute") {
+        if (r.module && !STD.some(s => Math.abs(s - g.m) < 5e-4)) say.push("The module isn't a standard one, so both gears have to be made to match.");
+        else if (g.x > 0) say.push("The teeth are shifted, so both gears have to be made as a pair. Turn off \u201cStrengthen small tooth counts\u201d to match store-bought gears.");
+        if (g.small.under) say.push("The small gear's teeth are undercut at the base.");
+      }
+      const o = outerOf(g), tooth = L ? g.tooth : Math.min(g.big.tooth, g.small.tooth);
+      if (tooth < 0.5) say.push("The teeth are very small, so check that your printer or cutter can hold them.");
+      const rows = [["Reduction", `${n(g.i, 3)} to 1`], ["Distance between axles", mm(g.C, 3)], ["Module", mm(g.m, 4)], ["Big gear outside diameter", mm(2*o.big)]];
+      if (L) rows.push(["Rod diameter", mm(g.d, 3)], ["Rod circle diameter", mm(2*g.r, 3)], ["Tooth width at the pitch circle", mm(g.tooth)], ["Thickest lantern shaft that clears", mm(Math.floor(g.shaft*10)/10, 1)], ["Contact ratio", n(g.overlap)]);
+      else {
+        rows.push(["Small gear outside diameter", mm(2*o.small)], ["Small gear root diameter", mm(2*g.small.root)], ["Tooth width, big / small", `${n(g.big.tooth)} / ${mm(g.small.tooth)}`], ["Contact ratio", n(g.overlap)], ["Contact after the axle line", `${Math.round(g.after/g.overlap*100)}%`]);
+        if (S.kind === "involute") rows.push(["Tooth shift on the small gear", g.x > 0 ? mm(g.x*g.m, 3) : "none"]);
+      }
+      rows.push(["Two of these pairs in a row", `${n(g.i*g.i, 1)} to 1`]);
+      g.rows = rows;
+      $("gearOut").innerHTML = `<p class="kicker" style="margin-top:16px">${KIND[S.kind]} pair</p><div class="head" style="font-size:clamp(28px,3.6vw,38px)">${g.Z} teeth driving ${g.N}${L ? " rods" : ""}</div><dl class="kv" style="margin-top:12px">${rows.map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join("")}</dl>`;
+      $("gearStatus").textContent = say.join(" ") || "Gears ready."; $("gearStatus").className = "status";
+      draw();
+    };
+
+    /* ----- files ----- */
+    const outlineDxf = (layer, color, V) => dxf(layer, color, add => {
+      add(0,"POLYLINE",8,layer,66,1,10,"0.0",20,"0.0",30,"0.0",70,1);
+      for (const [x, y, u] of V) add(0,"VERTEX",8,layer,10,f6(x),20,f6(y),30,"0.0",42,u.toFixed(8));
+      add(0,"SEQEND",8,layer);
+    });
+    const files = () => {
+      const tail = `C${n(g.C, 3)}mm`, L = g.kind === "lantern";
+      return {big:[`${g.kind}_big_${g.Z}T_${tail}.dxf`, outlineDxf("BIG_GEAR", 5, bigOutline(g))],
+        small:L ? [`lantern_small_${g.N}x${n(g.d, 3)}mm_${tail}.dxf`, lanternDxf(g)] : [`${g.kind}_small_${g.N}T_${tail}.dxf`, outlineDxf("SMALL_GEAR", 1, smallOutline(g))],
+        zip:`${g.kind}_pair_${g.Z}-${g.N}_${tail}.zip`};
+    };
+    const crc = b => { let c = ~0; for (const x of b) { c ^= x; for (let j = 0; j < 8; j++) c = c >>> 1 ^ (c & 1 ? 0xEDB88320 : 0); } return ~c >>> 0; };
+    const zip = files => {
+      const enc = new TextEncoder(), out = [], dir = []; let at = 0;
+      const le = (v, k) => Array.from({length:k}, (_, j) => v >>> 8*j & 255), now = new Date();
+      const when = [...le(now.getHours() << 11 | now.getMinutes() << 5 | now.getSeconds() >> 1, 2), ...le((now.getFullYear() - 1980) << 9 | (now.getMonth() + 1) << 5 | now.getDate(), 2)];
+      for (const [name, text] of files) {
+        const nm = enc.encode(name), data = enc.encode(text), mid = [20,0, 0,0, 0,0, ...when, ...le(crc(data), 4), ...le(data.length, 4), ...le(data.length, 4), ...le(nm.length, 2), 0,0];
+        const head = Uint8Array.from([0x50,0x4b,3,4, ...mid, ...nm]);
+        out.push(head, data); dir.push(Uint8Array.from([0x50,0x4b,1,2, 20,0, ...mid, 0,0, 0,0, 0,0, 0,0,0,0, ...le(at, 4), ...nm])); at += head.length + data.length;
+      }
+      const size = dir.reduce((s, x) => s + x.length, 0);
+      return new Blob([...out, ...dir, Uint8Array.from([0x50,0x4b,5,6, 0,0,0,0, ...le(dir.length, 2), ...le(dir.length, 2), ...le(size, 4), ...le(at, 4), 0,0])], {type:"application/zip"});
+    };
+    const ready = () => { if (!g) flash($("gearToast"), "Fill in the sizes first."); return !!g; };
+    const save = (name, data) => {
+      if (!dl) { flash($("gearToast"), "Downloads aren't available here. Use Copy instead."); return; }
+      dl.save({filename:name, data}).then(() => flash($("gearToast"), "Saved " + (window.claude && window.claude.use ? name : name.replace(/\.dxf\.txt$/, ".dxf")) + "."), e => {
+        const c = e && e.code;
+        flash($("gearToast"), c === "declined" ? "Download cancelled." : c === "rate_limited" ? "A download is already waiting. Try again in a moment." : "Downloads aren't available here. Use Copy instead.");
+        if (c === "unavailable" || c === "host_unavailable" || c === "not_granted") $("gearDlRow").hidden = true;
+      });
+    };
+    $("gearDlZip").addEventListener("click", () => { if (ready()) { const f = files(); save(f.zip, zip([f.big, f.small])); } });
+    $("gearDlBig").addEventListener("click", () => { if (ready()) { const [a, b] = files().big; save(a + ".txt", b); } });
+    $("gearDlSmall").addEventListener("click", () => { if (ready()) { const [a, b] = files().small; save(a + ".txt", b); } });
+    $("gearCpBig").addEventListener("click", () => ready() && copyText(files().big[1], $("gearToast")));
+    $("gearCpSmall").addEventListener("click", () => ready() && copyText(files().small[1], $("gearToast")));
+    $("gearUse").addEventListener("click", () => { if (!ready()) return; $("dc-red").value = n(g.i, 4); distCompute(); location.hash = "distance-calculator"; });
+
+    /* ----- controls ----- */
+    const load = () => { for (const k of IDS) $("gd-" + k).value = S[k] ?? ""; $("gd-shift").checked = S.shift !== false; showFields(); };
+    load();
+    for (const k of IDS) $("gd-" + k).addEventListener("input", compute);
+    $("gd-shift").addEventListener("change", compute);
+    for (const k of Object.keys(KIND)) $("gt-" + k).addEventListener("click", () => { S.kind = k; showFields(); compute(); });
+    for (const k of ["target","module"]) $("gm-" + k).addEventListener("click", () => {
+      /* Carry the current pair over, so switching keeps the same gears on screen */
+      if (k !== S.mode && g) {
+        const q = g; S.mode = k;
+        if (k === "module") { $("gd-m").value = n(q.m, 4); $("gd-Z").value = q.Z; $("gd-N").value = q.N; }
+        else { $("gd-i").value = n(q.i, 4); $("gd-C").value = n(q.C, 4); $("gd-N").value = q.N; }
+        if (q.kind === "lantern") $("gd-d").value = n(q.d, 4);
+      }
+      S.mode = k; showFields(); compute();
+    });
+    $("gearReset").addEventListener("click", () => { Object.assign(S, DEF, {kind:S.kind, mode:S.mode}); load(); compute(); });
+    $("gearForm").addEventListener("submit", e => e.preventDefault());
+    const pick = m => { view = m; setPressed($("gv-close"), $("gv-all"), m === "close"); draw(); };
+    $("gv-close").addEventListener("click", () => pick("close"));
+    $("gv-all").addEventListener("click", () => pick("all"));
+    $("gv-turn").addEventListener("input", e => { turn = e.target.value/1000; pose(); });
+    const tick = t => { if (!run) return; if (last) { turn = (turn + (t - last)/9000)%1; $("gv-turn").value = turn*1000; pose(); } last = t; run = requestAnimationFrame(tick); };
+    $("gv-play").addEventListener("click", () => { if (run) { cancelAnimationFrame(run); run = 0; } else { last = 0; run = requestAnimationFrame(tick); } $("gv-play").textContent = run ? "Pause" : "Play"; });
+    return {compute, draw};
+  })();
+
+  const roCalc = new ResizeObserver(() => { drawRun(); drawDist(); drawCam(); gearTool.draw(); });
+  for (const i of ["runC1","runC2","distC1","distC2","camP","camT","gearV"]) roCalc.observe($(i));
 
   /* Tabs and tools, routed on the hash */
   const pickTool = t => {
-    if (!["cam","run","dist"].includes(t)) t = "cam";
-    for (const k of ["cam","run","dist"]) { $("tool-" + k).hidden = k !== t; $("pick-" + k).setAttribute("aria-pressed", String(k === t)); }
+    if (!["cam","run","dist","gear"].includes(t)) t = "cam";
+    for (const k of ["cam","run","dist","gear"]) { $("tool-" + k).hidden = k !== t; $("pick-" + k).setAttribute("aria-pressed", String(k === t)); }
     store.set("tool", t);
   };
   $("pick-cam").addEventListener("click", () => { location.hash = "cam-designer"; });
   $("pick-run").addEventListener("click", () => { location.hash = "run-tuner"; });
   $("pick-dist").addEventListener("click", () => { location.hash = "distance-calculator"; });
+  $("pick-gear").addEventListener("click", () => { location.hash = "gear-designer"; });
   const openTo = el => {
     const own = el.querySelector(":scope > .fold");
     if (own) own.open = true;
@@ -1633,18 +2104,19 @@ details.help[open]{padding-bottom:10px}
   };
   const route = () => {
     const h = location.hash.slice(1);
-    const calc = ["calculator","cam-designer","run-tuner","run-estimator","distance-calculator"].includes(h);
+    const calc = ["calculator","cam-designer","run-tuner","run-estimator","distance-calculator","gear-designer"].includes(h);
     $("view-log").hidden = calc; $("view-calculator").hidden = !calc;
     if (calc) { $("tab-calculator").setAttribute("aria-current", "page"); $("tab-log").removeAttribute("aria-current"); }
     else { $("tab-log").setAttribute("aria-current", "page"); $("tab-calculator").removeAttribute("aria-current"); }
     if (h === "cam-designer") pickTool("cam");
     else if (h === "run-tuner" || h === "run-estimator") pickTool("run");
     else if (h === "distance-calculator") pickTool("dist");
+    else if (h === "gear-designer") pickTool("gear");
     else if (calc) pickTool(store.get("tool") || "cam");
     if (!calc && h && h !== "log") { const el = document.getElementById(h); if (el) { openTo(el); el.scrollIntoView(); } }
   };
   window.addEventListener("hashchange", route);
-  runCompute(); distCompute(); camCompute(); route();
+  runCompute(); distCompute(); camCompute(); gearTool.compute(); route();
 }
 </script>
 </body>
