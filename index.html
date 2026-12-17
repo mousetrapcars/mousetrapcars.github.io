@@ -19,7 +19,7 @@
 <meta property="og:description" content="Engineering build log for a long-distance mousetrap car aiming for the world record: constant-tension cam design, gear, belt and cord-drive reduction, scaling, wheels, and free calculators for cam profiles, run time and drive distance.">
 <meta property="og:url" content="https://mousetrapcars.github.io/">
 <meta name="twitter:card" content="summary">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Mousetrap Car Project", "name": "Mousetrap Car Project: long-distance mousetrap car build log", "description": "Engineering build log for a long-distance mousetrap car aiming for the world record: constant-tension cam design, gear, belt and cord-drive reduction, scaling, wheels, and free calculators for cam profiles, run time and drive distance.", "url": "https://mousetrapcars.github.io/", "inLanguage": "en", "dateCreated": "2026-12-10", "about": ["Mousetrap car", "Constant-tension cam", "Gear reduction", "Cord drive"], "isPartOf": {"@type": "WebSite", "name": "Mousetrap Cars", "url": "https://mousetrapcars.github.io/"}, "author": {"@type": "Person", "name": "Owen Ross", "email": "mailto:owen_mross@icloud.com"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Mousetrap Car Project", "name": "Mousetrap Car Project: long-distance mousetrap car build log", "description": "Engineering build log for a long-distance mousetrap car aiming for the world record: constant-tension cam design, gear, belt and cord-drive reduction, scaling, wheels, and free calculators for cam profiles, run time and drive distance.", "url": "https://mousetrapcars.github.io/", "inLanguage": "en", "dateCreated": "2026-12-10", "about": ["Mousetrap car", "Constant-tension cam", "Gear reduction", "Cord drive"], "isPartOf": {"@type": "WebSite", "name": "Mousetrap Cars", "url": "https://mousetrapcars.github.io/"}, "author": {"@type": "Person", "name": "Owen Ross"}}</script>
 <meta name="claude:search" content="An engineering build log for a long-distance mousetrap car, set like a workshop manual in slab-serif headings with numbered collapsible sections, figure plates and space for a photo of the car. It opens with a project intro (rules and a note on AI use) and a cars section, then a subsystems group holding the cam, overall geometry, reduction, scaling, test rig and wheels, each collapsible with a dated change log. A second Calculation Tools tab has a constant-tension cam designer with XYZ and DXF export, a run tuner and a drive distance calculator with charts. The cam section explains lever arm losses with diagrams, a tension chart, typeset equations and an interactive constant-tension cam profile.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -263,7 +263,7 @@ details.help[open]{padding-bottom:10px}
     <h1>Mousetrap Car Project</h1>
     <dl class="meta">
       <div><dt>By</dt><dd>Owen Ross</dd></div>
-      <div><dt>Email</dt><dd><a href="mailto:owen_mross@icloud.com">owen_mross@icloud.com</a></dd></div>
+      <div><dt>Email</dt><dd><a id="em" href="#">Turn on JavaScript to see it</a></dd></div>
     </dl>
     <dl class="meta dates">
       <div><dt>Project started</dt><dd>Aug 16, 2025</dd></div>
@@ -927,6 +927,9 @@ details.help[open]{padding-bottom:10px}
     `<section class="sec" id="subsystems"><details class="fold"><summary><span class="num">${subN}</span><h2>Subsystems</h2></summary><div class="subs">` +
     subS.map((s,i) => `<section class="sub" id="${id(s.t)}"><details class="fold"><summary><span class="num">${subN}.${i + 1}</span><h3>${s.t}</h3></summary><div class="body">${body(s.t)}</div>${logHtml(s.log)}</details></section>`).join("") +
     `</div>${logHtml(subsLog)}</details></section>`;
+  /* Email: built at load time so the address never appears in the page source (keeps simple scrapers out) */
+  { const em = document.getElementById("em");
+    if (em) { const a = String.fromCharCode(...[109, 111, 99, 46, 100, 117, 111, 108, 99, 105, 64, 115, 115, 111, 114, 109, 95, 110, 101, 119, 111].reverse()); em.textContent = a; em.href = "mail" + "to:" + a; } }
   /* Last updated = newest date in any change log */
   { const all = [...sections.flatMap(x => x.log || []), ...subsLog, ...toolsLog].map(e => e[0]).sort();
     const lu = document.getElementById("lu"); if (lu && all.length) { lu.textContent = fmt(all[all.length - 1]); lu.setAttribute("title", all[all.length - 1]); } }

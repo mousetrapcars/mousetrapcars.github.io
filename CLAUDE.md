@@ -35,6 +35,8 @@ After any change to the page (in the artifact or here):
   "Last updated" date is computed from the newest date in any change log.
 - Section and change log headings turn grey (`--mute`), not blue, on hover; text selection uses the browser
   default. The header email link uses the ink colour, not blue.
+- Never write the email address as plain text anywhere in the page (HTML, JSON-LD, comments). The header link
+  `#em` is filled in at load time from reversed character codes so simple scrapers can't read it.
 - Images must be embedded (data: URIs or inline SVG). The artifact viewer cannot load image files by URL.
   Exception: the favicon files (`favicon.png` 192x192, `favicon.ico`, `apple-touch-icon.png`) are separate files,
   linked by relative path, and live in both the repo and the artifact (publish them with `publish_files` too).
