@@ -36,6 +36,9 @@ After any change to the page (in the artifact or here):
 - Section and change log headings turn grey (`--mute`), not blue, on hover; text selection uses the browser
   default. The header email link uses the ink colour, not blue.
 - Images must be embedded (data: URIs or inline SVG). The artifact viewer cannot load image files by URL.
+  Exception: the favicon files (`favicon.png` 192x192, `favicon.ico`, `apple-touch-icon.png`) are separate files,
+  linked by relative path, and live in both the repo and the artifact (publish them with `publish_files` too).
+  Google Search needs a crawlable, stable favicon URL, so never rename them or go back to a data: URI icon.
 - Check phone widths (360 px, 412 px) for sideways overflow after layout changes.
 
 ## Other files
