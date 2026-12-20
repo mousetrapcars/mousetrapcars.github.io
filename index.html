@@ -986,7 +986,7 @@ details.help[open]{padding-bottom:10px}
 
   const sections = [
     {t:"Project intro", log:[["2026-12-10","Wrote the background, goal and rules."],["2026-12-11","Added a description of what a mousetrap car is."],["2026-12-14","Stated in the AI use note that the writing is my own."]]},
-    {t:"Cam", log:[["2026-12-10","Wrote the lever arm problems, the half-circle cam and the stretched-cam equations."],["2026-12-11","Added inertia and the start boost, with a force graph."]]},
+    {t:"Cam", log:[["2026-12-10","Wrote the lever arm problems, the half-circle cam and the stretched-cam equations."],["2026-12-11","Added inertia and the start boost, with a force graph."],["2026-12-19","Fixed Figure 2 so the early and later arm positions are in the right order."]]},
     {t:"Cars", log:[["2026-12-10","Section created."],["2026-12-13","Wrote Cars 1 to 6 and added Car 7 as coming soon."],["2026-12-13","Noted that Car 6 was the first car with a cam."]]},
     {t:"Overall geometry", log:[["2026-12-10","Section created."],["2026-12-11","Wrote the two-wheeled design, its drawbacks and the side and front view drawing."]]},
     {t:"Scaling", log:[["2026-12-10","Section created."],["2026-12-13","Wrote what scaling is, and the scaling of wheels and the lever arm."],["2026-12-13","Added the driven axle."],["2026-12-13","Added a note pointing to the Reduction section."]]},
@@ -1060,7 +1060,7 @@ details.help[open]{padding-bottom:10px}
         <text x="${A[0]}" y="210" text-anchor="middle">axle</text>
       </svg><figcaption>${name}: θ ≈ ${Math.round(th*180/Math.PI)}°, moment arm ≈ ${Math.sin(th).toFixed(2)} L</figcaption></figure>`;
     };
-    f2.innerHTML = panel(150, "Early in the rotation") + panel(70, "Later in the rotation");
+    f2.innerHTML = panel(70, "Early in the rotation") + panel(150, "Later in the rotation");
   }
 
   // Figure 3: tension vs line pulled for a straight lever
