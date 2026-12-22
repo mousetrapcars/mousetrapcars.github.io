@@ -69,6 +69,7 @@ h1,h2,h3,h4,h5{font-family:var(--head);font-weight:650;margin:0;line-height:1.15
 .photo{margin:clamp(28px,4vw,44px) 0 8px;padding:0}
 .slot{display:flex;align-items:center;justify-content:center;height:clamp(190px,36vw,380px);background:var(--bg);border:1px solid var(--rule);color:var(--mute);font:15px var(--sans)}
 .slot img{width:100%;height:100%;object-fit:cover;display:block}
+.soon{display:flex;align-items:center;justify-content:center;min-height:110px;margin:4px 0 6px;padding:12px;background:var(--bg);border:1px dashed var(--rule);color:var(--mute);font:15px var(--sans);text-align:center}
 
 /* sections */
 #secs{padding-bottom:24px}
@@ -312,6 +313,8 @@ details.help[open]{padding-bottom:10px}
 </template>
 
 <template id="t-cars">
+  <div class="soon">Car pictures coming soon</div>
+
   <h3>Car 1</h3>
   <p class="note">*M1, initial car</p>
   <p>This car weighs xx&nbsp;g and goes about xx&nbsp;m. This was my first design, and it has a simple cord drive for its reduction. Its main flaw is its weight. Its geometry is simple: several components slid onto an aluminum rail.</p>
@@ -987,7 +990,7 @@ details.help[open]{padding-bottom:10px}
   const sections = [
     {t:"Project intro", log:[["2026-12-10","Wrote the background, goal and rules."],["2026-12-11","Added a description of what a mousetrap car is."],["2026-12-14","Stated in the AI use note that the writing is my own."]]},
     {t:"Cam", log:[["2026-12-10","Wrote the lever arm problems, the half-circle cam and the stretched-cam equations."],["2026-12-11","Added inertia and the start boost, with a force graph."],["2026-12-19","Fixed Figure 2 so the early and later arm positions are in the right order."]]},
-    {t:"Cars", log:[["2026-12-10","Section created."],["2026-12-13","Wrote Cars 1 to 6 and added Car 7 as coming soon."],["2026-12-13","Noted that Car 6 was the first car with a cam."]]},
+    {t:"Cars", log:[["2026-12-10","Section created."],["2026-12-13","Wrote Cars 1 to 6 and added Car 7 as coming soon."],["2026-12-13","Noted that Car 6 was the first car with a cam."],["2026-12-22","Added a placeholder for car pictures."]]},
     {t:"Overall geometry", log:[["2026-12-10","Section created."],["2026-12-11","Wrote the two-wheeled design, its drawbacks and the side and front view drawing."]]},
     {t:"Scaling", log:[["2026-12-10","Section created."],["2026-12-13","Wrote what scaling is, and the scaling of wheels and the lever arm."],["2026-12-13","Added the driven axle."],["2026-12-13","Added a note pointing to the Reduction section."]]},
     {t:"Reduction", log:[["2026-12-10","Section created."],["2026-12-11","Wrote gears (involute and cycloidal teeth), belts and cord drives, with five drawings."],["2026-12-14","Simplified the two tooth profile drawings to show only the gears."],["2026-12-17","Removed the rolling friction claim from cycloidal gears."],["2026-12-17","Added that cycloidal pinions can have fewer teeth."]]},
